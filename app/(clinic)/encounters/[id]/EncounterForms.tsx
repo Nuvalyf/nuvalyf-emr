@@ -35,7 +35,8 @@ export function VitalsDialog({ encounterId, primary = false }: { encounterId: st
           }}
         >
           <input type="hidden" name="encounterId" value={encounterId} />
-          <div className="grid gap-4 sm:grid-cols-4">
+          {/* Labels can wrap ("Respiratory rate (/min)"), so line the boxes up along the bottom. */}
+          <div className="grid gap-4 sm:grid-cols-4 sm:items-end">
             {VITAL_FIELDS.map((f) => (
               <Field key={f.key} label={`${f.label} (${f.unit})`} name={f.key}>
                 <TextInput name={f.key} inputMode="decimal" type="number" step={f.step} min={f.min} max={f.max} />
@@ -219,10 +220,10 @@ export function LabOrderForm({
         </div>
       )}
       <div className="grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-        <Field label="Test" name="testId" required>
+        <Field label="Test (optional)" name="testId">
           <SelectInput
             name="testId"
-            placeholder="Choose a test"
+            placeholder="No test needed"
             options={tests.map((t) => ({ value: t.id, label: t.sampleType ? `${t.name} · ${t.sampleType}` : t.name }))}
           />
         </Field>

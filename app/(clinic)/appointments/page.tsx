@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CalendarDays, CalendarPlus, ChevronLeft, ChevronRight } from "lucide-react";
+import { CalendarCheck, CalendarDays, CalendarPlus, ChevronLeft, ChevronRight, Clock, UserCheck, UserX } from "lucide-react";
 import { ButtonLink, buttonClass } from "@/components/app/buttons";
 import { EmptyState, PageHeader, PageShell, Panel, StatCard } from "@/components/app/page";
 import { DataTable } from "@/components/app/data-table";
@@ -64,7 +64,7 @@ export default async function AppointmentsPage({
         <Link href={dayLink(addDaysToDateString(date, -1))} className={buttonClass("secondary", "md")} aria-label="Previous day">
           <ChevronLeft className="h-4 w-4" />
         </Link>
-        <input type="date" name="date" defaultValue={date} className={cn(inputClass, "h-11 w-44")} aria-label="Date" />
+        <input key={date} type="date" name="date" defaultValue={date} className={cn(inputClass, "h-11 w-44")} aria-label="Date" />
         <Link href={dayLink(addDaysToDateString(date, 1))} className={buttonClass("secondary", "md")} aria-label="Next day">
           <ChevronRight className="h-4 w-4" />
         </Link>
@@ -87,10 +87,10 @@ export default async function AppointmentsPage({
       </form>
 
       <div className="grid gap-5 sm:grid-cols-4">
-        <StatCard label="Booked" value={active.length} icon={CalendarDays} />
-        <StatCard label="Checked in" value={rows.filter((r) => r.status === "checked_in" || r.status === "completed").length} icon={CalendarDays} />
-        <StatCard label="Still to arrive" value={rows.filter((r) => r.status === "booked").length} icon={CalendarDays} />
-        <StatCard label="No-shows" value={rows.filter((r) => r.status === "no_show").length} icon={CalendarDays} />
+        <StatCard label="Booked" value={active.length} icon={CalendarCheck} />
+        <StatCard label="Checked in" value={rows.filter((r) => r.status === "checked_in" || r.status === "completed").length} icon={UserCheck} />
+        <StatCard label="Still to arrive" value={rows.filter((r) => r.status === "booked").length} icon={Clock} />
+        <StatCard label="No-shows" value={rows.filter((r) => r.status === "no_show").length} icon={UserX} />
       </div>
 
       <Panel flush>

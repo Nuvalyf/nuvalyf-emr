@@ -18,7 +18,9 @@ export function SuppressionNote({ suppressed, threshold }: { suppressed: number;
   if (suppressed === 0) return null;
   return (
     <p className="text-xs text-zinc-500">
-      {suppressed} {suppressed === 1 ? "count is" : "counts are"} below {threshold} and hidden. Totals are not shown next to hidden counts.
+      To protect patient privacy, {suppressed === 1 ? "1 number" : `${suppressed} numbers`} smaller than {threshold} {suppressed === 1 ? "is" : "are"} hidden
+      and shown as &ldquo;&lt;{threshold}&rdquo;. Row and column totals that include a hidden number are left out, so the hidden
+      number cannot be worked out from them.
     </p>
   );
 }

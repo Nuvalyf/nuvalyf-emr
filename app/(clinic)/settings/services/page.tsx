@@ -1,4 +1,5 @@
-import { ClipboardList } from "lucide-react";
+import Link from "next/link";
+import { ClipboardList, FlaskConical } from "lucide-react";
 import { EmptyState, PageHeader, PageShell, Panel } from "@/components/app/page";
 import { DataTable } from "@/components/app/data-table";
 import { StatusBadge } from "@/components/app/status-badge";
@@ -26,6 +27,27 @@ export default async function ServicesPage() {
         description="What the clinic offers and how long each takes. Schedules and booking are built on these."
         actions={<CreateServiceDialog currency={settings.currency} />}
       />
+
+      <Panel>
+        <div className="flex items-start gap-3 text-sm text-zinc-600 dark:text-zinc-400">
+          <FlaskConical className="mt-0.5 h-4 w-4 shrink-0 text-(--accent-text)" aria-hidden />
+          {ctx.modules.has("lab") ? (
+            <p>
+              Lab tests are included in this clinic&apos;s plan. They are not listed here: doctors order them during a
+              consultation, and their names, prices and normal ranges are kept in the{" "}
+              <Link href="/settings/catalog?tab=lab" className="font-medium text-(--accent-text) hover:underline">
+                lab test catalogue
+              </Link>
+              .
+            </p>
+          ) : (
+            <p>
+              Lab tests are not part of this clinic&apos;s plan. Services here are the visits patients book. To order and
+              report lab tests, ask NuvaLyf to switch on the Lab module.
+            </p>
+          )}
+        </div>
+      </Panel>
 
       <Panel flush>
         <DataTable
