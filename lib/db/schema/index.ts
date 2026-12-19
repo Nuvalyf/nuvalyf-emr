@@ -12,6 +12,7 @@ export * from "./billing";
 export * from "./pharmacy";
 export * from "./pharmacy-documents";
 export * from "./inpatient";
+export * from "./hospital";
 export * from "./messaging";
 export * from "./ai";
 export * from "./analytics";

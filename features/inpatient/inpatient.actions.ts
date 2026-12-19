@@ -23,6 +23,9 @@ import {
   voidCharge,
 } from "./inpatient.service";
 import { draftSummary, saveSummary, signSummary } from "./summary.service";
+import { afterPayment, syncDoctorClearance } from "@/features/hospital/discharge.service";
+import { can } from "@/lib/auth/clinic-session";
+import { AppError } from "@/lib/errors";
 
 const MODULE = "inpatient" as const;
 const requiredMoney = (label: string) => z.string({ message: `${label} is required` }).trim().regex(/^\d{1,9}(\.\d{1,2})?$/, `${label}: enter an amount like 500 or 500.50`);
@@ -190,7 +193,10 @@ export const recordPaymentAction = clinicAction(
   },
   async ({ session, db, audit }, { admissionId, ...input }) =>
     db(async (tx) => {
+      // A refund needs a second person: it goes through the approvals inbox unless an approver records it.
+      if (input.kind === "refund" && !can(session, "approval:decide")) throw new AppError("Refunds go to the approvals inbox: use Refund on the bill.");
       const row = await recordAdmissionPayment(tx, session.clinicId, admissionId, input, session.userId, todayInTimeZone(session.timezone));
+      await afterPayment(tx, admissionId, session.userId);
       if (!row.replayed) {
         await audit(tx, { action: "ADMISSION_PAYMENT", targetType: "admission", targetId: admissionId, patientId: row.patientId, details: { number: row.number, kind: input.kind, amount: input.amount, method: input.method } });
       }
@@ -224,6 +230,7 @@ export const signSummaryAction = clinicAction(
     db(async (tx) => {
       await saveSummary(tx, input.admissionId, input.sections);
       await signSummary(tx, input.admissionId, { id: session.userId, name: staffName(session), registrationNumber: session.registrationNumber });
+      await syncDoctorClearance(tx, input.admissionId, session.userId);
       await audit(tx, { action: "CONSULTATION_DISCHARGE_SIGNED", targetType: "admission", targetId: input.admissionId });
     }),
 );

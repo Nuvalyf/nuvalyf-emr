@@ -45,6 +45,12 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 
+# 3D model patient points files (features/models3d/point-store.service.ts)
+/data/
+
 # database TLS certificates and keys (scripts/ops/make-db-certs.sh)
 /certs/
 docs/NuvaLyf Data Security.html
+
+# npm run local
+/.local-db
