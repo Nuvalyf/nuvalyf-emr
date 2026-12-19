@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, inArray, sql } from "drizzle-orm";
 import type { Tx } from "@/lib/db";
 import { clinicCounters, duplicateOverrides, patients, tasks, visits } from "@/lib/db/schema";
 import { AppError } from "@/lib/errors";
@@ -40,7 +40,7 @@ export async function nextCounter(tx: Tx, clinicId: string, key: string): Promis
   return row.value;
 }
 
-async function nextMrn(tx: Tx, clinicId: string): Promise<string> {
+export async function nextMrn(tx: Tx, clinicId: string): Promise<string> {
   return `P-${String(await nextCounter(tx, clinicId, "mrn")).padStart(6, "0")}`;
 }
 
@@ -103,6 +103,20 @@ export async function searchPatients(tx: Tx, query: string, today: string, limit
     .limit(limit);
 
   return rows.map((r) => toSummary({ ...r.patient, lastVisitDate: r.lastVisitDate }, today));
+}
+
+/** Every patient of the clinic, by record number, one page at a time. */
+export async function listPatientsPage(
+  tx: Tx,
+  today: string,
+  { offset = 0, limit = 50, ids }: { offset?: number; limit?: number; ids?: string[] } = {},
+): Promise<{ rows: PatientSummary[]; total: number }> {
+  if (ids && ids.length === 0) return { rows: [], total: 0 };
+  const where = ids ? inArray(patients.id, ids) : undefined;
+  const lastVisit = sql<string | null>`(select max(${visits.visitDate})::text from ${visits} where ${visits.patientId} = ${sql.raw('"patients"."id"')})`;
+  const rows = await tx.select({ patient: patients, lastVisitDate: lastVisit }).from(patients).where(where).orderBy(asc(patients.mrn)).limit(limit).offset(offset);
+  const [{ n }] = await tx.select({ n: count() }).from(patients).where(where);
+  return { rows: rows.map((r) => toSummary({ ...r.patient, lastVisitDate: r.lastVisitDate }, today)), total: Number(n) };
 }
 
 /** Existing patients who might be the person being registered. */

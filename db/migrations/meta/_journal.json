@@ -218,6 +218,34 @@
       "when": 1795763514086,
       "tag": "0030_role_account_limits",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1795763574086,
+      "tag": "0031_models_3d_permissions",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1797487651123,
+      "tag": "0032_hospital_ipd_er",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1797487685562,
+      "tag": "0033_hospital_roles",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1797488518983,
+      "tag": "0034_hospital_er_charges",
+      "breakpoints": true
     }
   ]
 }

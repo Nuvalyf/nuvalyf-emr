@@ -68,6 +68,25 @@ export const PERMISSIONS = {
   "inpatient:adjust": { label: "Change bed hours, rates and discounts on a bill", group: "Inpatient", module: "inpatient", adjustable: true },
   "discharge:sign": { label: "Sign discharge summaries", group: "Inpatient", module: "inpatient", adjustable: false },
 
+  // Hospital IPD and ER (docs/HOSPITAL_IPD_ER.md)
+  "er:read": { label: "View the emergency board and ER charts", group: "Emergency", module: "inpatient", adjustable: true },
+  "er:register": { label: "Register ER arrivals, triage and assign bays", group: "Emergency", module: "inpatient", adjustable: true },
+  "er:treat": { label: "Assess ER patients and decide disposition", group: "Emergency", module: "inpatient", adjustable: false },
+  "bed:manage": { label: "Reserve, allocate and block beds; run transfers", group: "Inpatient", module: "inpatient", adjustable: true },
+  "nursing:care": { label: "Record vitals, give medicines, accept patients, handover", group: "Nursing", module: "inpatient", adjustable: true },
+  "order:write": { label: "Write clinical orders and sign doctor notes", group: "Nursing", module: "inpatient", adjustable: false },
+  "insurance:manage": { label: "Run insurance and NHCX cases", group: "Insurance", module: "inpatient", adjustable: true },
+  "wardstock:use": { label: "Use ward stock and raise indents", group: "Ward stock", module: "inpatient", adjustable: true },
+  "wardstock:manage": { label: "Issue, receive, count and set up ward stock", group: "Ward stock", module: "inpatient", adjustable: true },
+  "housekeeping:work": { label: "Cleaning tasks, maintenance, linen and waste", group: "Housekeeping", module: "inpatient", adjustable: true },
+  "approval:decide": { label: "Approve discounts, refunds, reopens and write-offs", group: "Administration", module: "inpatient", adjustable: true },
+  "hospital:reports": { label: "View hospital reports (occupancy, ER, claims, stock)", group: "Administration", module: "inpatient", adjustable: true },
+
+  // 3D organ models: points carry clinical content (condition, notes), so
+  // they follow the clinical record's fixed rules.
+  "model3d:read": { label: "View 3D organ model points", group: "3D models", module: "models_3d", adjustable: false },
+  "model3d:write": { label: "Mark and update 3D organ model points", group: "3D models", module: "models_3d", adjustable: false },
+
   // Analytics & compliance
   "analytics:read": { label: "View de-identified analytics", group: "Analytics", module: "analytics", adjustable: true },
   "analytics:manage": { label: "Build cohorts and exports", group: "Analytics", module: "analytics", adjustable: true },

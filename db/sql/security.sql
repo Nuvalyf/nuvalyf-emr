@@ -569,3 +569,90 @@ BEGIN
     );
   END LOOP;
 END $$;
+
+-- ---------------------------------------------------------------------------
+-- Hospital IPD and ER (docs/HOSPITAL_IPD_ER.md)
+-- ---------------------------------------------------------------------------
+-- Ward stock is a ledger like the pharmacy's: a move row changes its batch,
+-- nothing else can, and quantity >= 0 stops issuing stock that is not there.
+CREATE OR REPLACE FUNCTION app.apply_ward_stock_move() RETURNS trigger
+  LANGUAGE plpgsql
+  AS $$
+BEGIN
+  UPDATE app.ward_batches SET quantity = quantity + NEW.delta
+   WHERE id = NEW.batch_id AND clinic_id = NEW.clinic_id;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Stock batch not found' USING ERRCODE = 'MFL01';
+  END IF;
+  RETURN NEW;
+END $$;
+
+CREATE OR REPLACE FUNCTION app.guard_ward_batch() RETURNS trigger
+  LANGUAGE plpgsql
+  AS $$
+BEGIN
+  IF TG_OP = 'DELETE' THEN
+    RAISE EXCEPTION 'Stock batches are never deleted' USING ERRCODE = 'MFL01';
+  END IF;
+  IF NEW.quantity IS DISTINCT FROM OLD.quantity AND pg_trigger_depth() < 2 THEN
+    RAISE EXCEPTION 'Ward stock changes only through stock moves' USING ERRCODE = 'MFL01';
+  END IF;
+  RETURN NEW;
+END $$;
+
+DROP TRIGGER IF EXISTS ward_stock_moves_apply ON app.ward_stock_moves;
+CREATE TRIGGER ward_stock_moves_apply AFTER INSERT ON app.ward_stock_moves
+  FOR EACH ROW EXECUTE FUNCTION app.apply_ward_stock_move();
+
+DROP TRIGGER IF EXISTS ward_batches_guard ON app.ward_batches;
+CREATE TRIGGER ward_batches_guard BEFORE UPDATE OR DELETE ON app.ward_batches
+  FOR EACH ROW EXECUTE FUNCTION app.guard_ward_batch();
+
+-- Timelines, payer correspondence, the stock ledger, linen and waste logs and
+-- deposits are permanent records.
+DO $$
+DECLARE tbl text;
+BEGIN
+  FOREACH tbl IN ARRAY ARRAY['hospital_events', 'insurance_case_events', 'ward_stock_moves', 'linen_waste_log', 'crash_cart_checks'] LOOP
+    EXECUTE format('DROP TRIGGER IF EXISTS %I ON app.%I', tbl || '_append_only', tbl);
+    EXECUTE format(
+      'CREATE TRIGGER %I BEFORE UPDATE OR DELETE ON app.%I FOR EACH ROW EXECUTE FUNCTION sys.reject_change()',
+      tbl || '_append_only', tbl
+    );
+  END LOOP;
+END $$;
+
+-- A deposit is permanent; the one change allowed is linking it, once, to the
+-- bill payment it became at admission.
+DROP TRIGGER IF EXISTS request_deposits_append_only ON app.request_deposits;
+CREATE OR REPLACE FUNCTION app.guard_request_deposit() RETURNS trigger
+  LANGUAGE plpgsql
+  AS $$
+BEGIN
+  IF TG_OP = 'UPDATE' AND OLD.payment_id IS NULL AND NEW.payment_id IS NOT NULL
+     AND (to_jsonb(NEW) - 'payment_id') = (to_jsonb(OLD) - 'payment_id') THEN
+    RETURN NEW;
+  END IF;
+  RAISE EXCEPTION '% on app.request_deposits is not allowed: deposits are permanent', TG_OP
+    USING ERRCODE = 'insufficient_privilege';
+END $$;
+
+DROP TRIGGER IF EXISTS request_deposits_guard ON app.request_deposits;
+CREATE TRIGGER request_deposits_guard BEFORE UPDATE OR DELETE ON app.request_deposits
+  FOR EACH ROW EXECUTE FUNCTION app.guard_request_deposit();
+
+-- A signed clinical note is final: corrections are addenda.
+CREATE OR REPLACE FUNCTION app.guard_clinical_note() RETURNS trigger
+  LANGUAGE plpgsql
+  AS $$
+BEGIN
+  IF OLD.status = 'signed' THEN
+    RAISE EXCEPTION 'A signed note cannot be changed; add an addendum' USING ERRCODE = 'MFL01';
+  END IF;
+  IF TG_OP = 'DELETE' THEN RETURN OLD; END IF;
+  RETURN NEW;
+END $$;
+
+DROP TRIGGER IF EXISTS clinical_notes_guard ON app.clinical_notes;
+CREATE TRIGGER clinical_notes_guard BEFORE UPDATE OR DELETE ON app.clinical_notes
+  FOR EACH ROW EXECUTE FUNCTION app.guard_clinical_note();

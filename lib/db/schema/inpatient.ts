@@ -171,7 +171,7 @@ export const admissionCharges = appSchema.table(
     foreignKey({ name: "admission_charges_admission_fk", columns: [t.clinicId, t.admissionId], foreignColumns: [admissions.clinicId, admissions.id] }),
     index("admission_charges_admission_idx").on(t.admissionId),
     uniqueIndex("admission_charges_source_idx").on(t.clinicId, t.sourceType, t.sourceId),
-    check("admission_charges_kind_check", sql`${t.kind} IN ('doctor', 'nursing', 'procedure', 'lab', 'pharmacy', 'other')`),
+    check("admission_charges_kind_check", sql`${t.kind} IN ('doctor', 'nursing', 'procedure', 'ot', 'lab', 'imaging', 'pharmacy', 'consumable', 'equipment', 'oxygen', 'blood', 'diet', 'ambulance', 'package', 'tax', 'other')`),
     check("admission_charges_amount_check", sql`${t.amount} = ${t.unitAmount} * ${t.quantity}`),
     check("admission_charges_quantity_check", sql`${t.quantity} > 0`),
     check("admission_charges_void_check", sql`${t.voidedAt} IS NULL OR ${t.voidReason} IS NOT NULL`),
@@ -204,7 +204,7 @@ export const admissionPayments = appSchema.table(
     index("admission_payments_received_idx").on(t.clinicId, t.receivedAt),
     check("admission_payments_kind_check", sql`${t.kind} IN ('advance', 'payment', 'refund')`),
     check("admission_payments_amount_check", sql`${t.amount} > 0`),
-    check("admission_payments_method_check", sql`${t.method} IN ('cash', 'upi', 'card', 'other')`),
+    check("admission_payments_method_check", sql`${t.method} IN ('cash', 'upi', 'card', 'bank', 'cheque', 'payer', 'deposit', 'other')`),
   ],
 );
 

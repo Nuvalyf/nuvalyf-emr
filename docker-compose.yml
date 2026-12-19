@@ -131,8 +131,12 @@ services:
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       SMTP_FROM: ${SMTP_FROM:-}
+      # 3D model module: one private JSON points file per patient. Not in the
+      # database, so back up the medflow_model_points volume as well.
+      MODEL_POINTS_DIR: /app/data/3d-model-points
     volumes:
       - *ca-mount
+      - medflow_model_points:/app/data
     depends_on:
       setup:
         condition: service_completed_successfully
@@ -162,3 +166,5 @@ volumes:
   # Not "postgres_data": that name belongs to the v1 stack, which used the same
   # project name. v2 keeps its data apart and never writes to the v1 volume.
   medflow_data:
+  # 3D model patient points files (web service, MODEL_POINTS_DIR).
+  medflow_model_points:

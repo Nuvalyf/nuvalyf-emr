@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
-import { ArrowLeft, FileDown, History, Lock, Paperclip, Pill, Printer, Stethoscope, TriangleAlert } from "lucide-react";
+import { ArrowLeft, Box, FileDown, History, Lock, Paperclip, Pill, Printer, Stethoscope, TriangleAlert } from "lucide-react";
 import { ButtonLink, buttonClass } from "@/components/app/buttons";
 import { EmptyState, PageHeader, PageShell, Panel } from "@/components/app/page";
 import { StatusBadge } from "@/components/app/status-badge";
@@ -592,6 +592,11 @@ export default async function EncounterPage({ params }: { params: Promise<{ id: 
         </div>
 
         <div className="min-w-0 space-y-6">
+          {hasModule(ctx, "models_3d") && can(ctx, "model3d:read") && (
+            <ButtonLink href={`/models-3d/${patient.id}`} size="lg" className="w-full uppercase tracking-wide">
+              <Box className="h-5 w-5" /> Open 3D model tab
+            </ButtonLink>
+          )}
           {!triageView && vitalsPanel}
           {!triageView && allergiesPanel}
 
