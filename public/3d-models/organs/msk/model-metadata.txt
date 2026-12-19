@@ -1,0 +1,4 @@
+Musculoskeletal reference model (organ key: msk)
+Source: Z-Anatomy, derived from BodyParts3D. Licence: CC BY-SA 4.0 (attribution required).
+Format: glTF binary, Draco-compressed (decoder in /3d-models/draco/).
+Mesh names: <B|M|J>~<Structure_name>~<L|R|M>. Units: metres, origin on the midline at sole level.

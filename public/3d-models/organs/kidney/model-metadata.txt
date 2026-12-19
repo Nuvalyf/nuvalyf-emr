@@ -1,0 +1,14 @@
+Kidney & urinary tract - reference anatomy model for the 3D chart.
+
+Source: Z-Anatomy (https://github.com/Z-Anatomy/Models-of-human-anatomy),
+CC BY-SA 4.0, as selected for the approved renal prototype: kidneys, renal
+pelvis, ureters, adrenal glands, bladder, prostate, male urethra, abdominal
+aorta, IVC, renal arteries and veins, intrarenal vessels. The female urethra
+is an illustrative tube (not scanned anatomy). Kidney reference credited to
+Lissie Cowley, CC BY-NC 4.0: clarify rights before commercial use.
+
+Units: metres. Origin: body midline at sole level (same frame as the
+musculoskeletal model). Axes: +X patient left, +Y superior, +Z anterior.
+Each mesh keeps its Z-Anatomy name in glTF extras "source" (e.g. Kidney.l),
+read by the kidney profile in features/models3d/organ-profiles.ts.
+Draco-compressed. To replace the model, keep these names, units and axes.
