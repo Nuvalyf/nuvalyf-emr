@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, ArrowLeft, BedDouble, CalendarPlus, FlaskConical, Receipt, Stethoscope, UserRound } from "lucide-react";
+import { AlertTriangle, ArrowLeft, BedDouble, Box, CalendarPlus, FlaskConical, Receipt, Stethoscope, UserRound } from "lucide-react";
 import { openAdmissionFor } from "@/features/inpatient/inpatient.service";
 import { z } from "zod";
 import { ButtonLink } from "@/components/app/buttons";
@@ -145,6 +145,11 @@ export default async function PatientPage({ params }: { params: Promise<{ id: st
             {hasModule(ctx, "lab") && can(ctx, "encounter:read") && (
               <ButtonLink href={`/lab/patients/${patient.id}`} variant="secondary">
                 <FlaskConical className="h-4 w-4" /> Lab results
+              </ButtonLink>
+            )}
+            {hasModule(ctx, "models_3d") && can(ctx, "model3d:read") && (
+              <ButtonLink href={`/models-3d/${patient.id}`} variant="secondary">
+                <Box className="h-4 w-4" /> 3D model
               </ButtonLink>
             )}
             {can(ctx, "appointment:manage") && (
