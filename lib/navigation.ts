@@ -20,6 +20,7 @@ const CLINIC_NAV: NavDef[] = [
   { label: "Today", href: "/today", icon: "home", exact: true },
   { label: "Queue", href: "/queue", icon: "queue", permission: "queue:read" },
   { label: "Appointments", href: "/appointments", icon: "calendar", permission: "appointment:read" },
+  { label: "My schedule", href: "/account/schedule", icon: "calendar", permission: "schedule:own" },
   { label: "Patients", href: "/patients", icon: "users", permission: "patient:read" },
   { label: "Inpatients", href: "/inpatient", icon: "bed", permission: "inpatient:read", module: "inpatient" },
   { label: "Lab", href: "/lab", icon: "lab", permission: "lab:result", module: "lab" },
