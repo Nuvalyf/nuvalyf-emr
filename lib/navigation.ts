@@ -22,6 +22,7 @@ const CLINIC_NAV: NavDef[] = [
   { label: "Appointments", href: "/appointments", icon: "calendar", permission: "appointment:read" },
   { label: "Patients", href: "/patients", icon: "users", permission: "patient:read" },
   { label: "Inpatients", href: "/inpatient", icon: "bed", permission: "inpatient:read", module: "inpatient" },
+  { label: "3D models", href: "/models-3d", icon: "box", permission: ["model3d:read", "patient:read"], module: "models_3d" },
   { label: "Lab", href: "/lab", icon: "lab", permission: "lab:result", module: "lab" },
   { label: "Billing", href: "/billing", icon: "billing", permission: "billing:read" },
   { label: "Analytics", href: "/analytics", icon: "analytics", module: "analytics", permission: "analytics:read" },

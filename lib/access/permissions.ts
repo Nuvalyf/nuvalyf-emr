@@ -68,6 +68,11 @@ export const PERMISSIONS = {
   "inpatient:adjust": { label: "Change bed hours, rates and discounts on a bill", group: "Inpatient", module: "inpatient", adjustable: true },
   "discharge:sign": { label: "Sign discharge summaries", group: "Inpatient", module: "inpatient", adjustable: false },
 
+  // 3D organ models: points carry clinical content (condition, notes), so
+  // they follow the clinical record's fixed rules.
+  "model3d:read": { label: "View 3D organ model points", group: "3D models", module: "models_3d", adjustable: false },
+  "model3d:write": { label: "Mark and update 3D organ model points", group: "3D models", module: "models_3d", adjustable: false },
+
   // Analytics & compliance
   "analytics:read": { label: "View de-identified analytics", group: "Analytics", module: "analytics", adjustable: true },
   "analytics:manage": { label: "Build cohorts and exports", group: "Analytics", module: "analytics", adjustable: true },

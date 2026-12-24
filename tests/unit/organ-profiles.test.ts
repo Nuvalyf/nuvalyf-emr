@@ -1,0 +1,87 @@
+import { describe, expect, it } from "vitest";
+import { ORGAN_KEYS } from "@/features/models3d/organ-catalog";
+import { ORGAN_PROFILES, structureWithSide } from "@/features/models3d/organ-profiles";
+
+describe("organ profiles", () => {
+  it("has one profile per organ, each with the shared viewer settings", () => {
+    for (const key of ORGAN_KEYS) {
+      const p = ORGAN_PROFILES[key];
+      expect(p.organKey).toBe(key);
+      expect(p.layers.length).toBeGreaterThan(0);
+      expect(p.views.map((v) => v.key)).toEqual(expect.arrayContaining(["front", "back", "left", "right", "top"]));
+      expect(p.mmPerUnit).toBeGreaterThan(0);
+    }
+  });
+
+  it("opens the dental chart with the gums fully see-through, and only that one", () => {
+    expect(ORGAN_PROFILES.dentistry.opacity).toMatchObject({ layer: "gum", min: 0, initial: 0 });
+    for (const [key, p] of Object.entries(ORGAN_PROFILES)) if (key !== "dentistry") expect(p.opacity?.initial).toBeUndefined();
+  });
+
+  it("reads musculoskeletal mesh names", () => {
+    const info = ORGAN_PROFILES.msk.classify("B~Manubrium_of_sternum~M", {});
+    expect(info).toMatchObject({ structure: "Manubrium of sternum", side: "M", layer: "bone", region: "thorax_abdomen" });
+    expect(ORGAN_PROFILES.msk.classify("Camera", {})).toBeNull();
+  });
+
+  it("reads heart structures and offers matching conditions", () => {
+    const lv = ORGAN_PROFILES.heart.classify("Left_ventricle", {})!;
+    expect(lv).toMatchObject({ structure: "Left ventricle", layer: "chamber" });
+    expect(ORGAN_PROFILES.heart.conditions({ layer: lv.layer, region: "", partKey: lv.partKey, structure: lv.structure })).toContain("Myocardial infarction / scar");
+    const lad = ORGAN_PROFILES.heart.classify("Anterior_interventricular_artery", {})!;
+    expect(ORGAN_PROFILES.heart.conditions({ layer: lad.layer, region: "", partKey: lad.partKey, structure: lad.structure })).toContain("Coronary artery stenosis");
+    const rvPap = ORGAN_PROFILES.heart.classify("Anterior_papillary_muscle_of_right_ventricle", {})!;
+    expect(ORGAN_PROFILES.heart.conditions({ layer: rvPap.layer, region: "", partKey: rvPap.partKey, structure: rvPap.structure })).not.toContain("Ischaemic mitral regurgitation");
+    expect(ORGAN_PROFILES.heart.classify("Unknown_mesh", {})).toBeNull();
+  });
+
+  it("reads ENT parts from the model's extras", () => {
+    const tonsil = ORGAN_PROFILES["nose-tongue"].classify("Palatine_tonsill001", { part: "palatine_tonsil", source: "Palatine tonsil.l", side: "left" })!;
+    expect(tonsil).toMatchObject({ structure: "Palatine tonsil", label: "Palatine tonsil (Left)", side: "L", region: "throat", layer: "mucosa" });
+    expect(ORGAN_PROFILES["nose-tongue"].conditions({ layer: "mucosa", region: "throat", partKey: "palatine_tonsil", structure: "Palatine tonsil" })[0]).toBe("Acute tonsillitis");
+    const constrictor = ORGAN_PROFILES["nose-tongue"].classify("x", { part: "pharynx", source: "Superior pharyngeal constrictor.r", side: "right" })!;
+    expect(constrictor).toMatchObject({ layer: "muscle", side: "R" });
+    expect(ORGAN_PROFILES["nose-tongue"].classify("x", {})).toBeNull();
+  });
+
+  it("offers ENT side choices, a structure list and clinical views", () => {
+    const ent = ORGAN_PROFILES["nose-tongue"];
+    expect(ent.sideOptions!({ side: "L", partKey: "palatine_tonsil" })).toEqual(["Left", "Right", "Bilateral"]);
+    expect(ent.sideOptions!({ side: "M", partKey: "septal_cartilage" })[0]).toBe("Midline");
+    expect(ent.structures!.items).toHaveLength(18);
+    expect(ent.customViews!.map((v) => v.key)).toEqual(["nasal", "midline", "oral", "laryngo"]);
+    expect(ent.conditions({ layer: "cartilage", region: "nose", partKey: "septal_cartilage", structure: "Nasal septum" })).toContain("Septal spur");
+  });
+
+  it("reads eye structures with eye-specific sides and conditions", () => {
+    const eye = ORGAN_PROFILES.eye;
+    const macula = eye.classify("Macula", {})!;
+    expect(macula).toMatchObject({ structure: "Macula & fovea", layer: "posterior", partKey: "macula" });
+    expect(eye.conditions({ layer: macula.layer, region: "", partKey: macula.partKey, structure: macula.structure })).toContain("Wet age-related macular degeneration");
+    const lr = eye.classify("Lateral_rectus", {})!;
+    expect(eye.conditions({ layer: lr.layer, region: "", partKey: lr.partKey, structure: lr.structure })[0]).toBe("Sixth nerve palsy");
+    expect(structureWithSide(eye, "Cornea", "Right")).toBe("Cornea (Right eye, OD)");
+    expect(structureWithSide(ORGAN_PROFILES.heart, "Left ventricle", "Midline")).toBe("Left ventricle");
+    expect(eye.structures!.items).toHaveLength(26);
+    expect(eye.classify("Orbit_walls", {})).toBeNull();
+  });
+
+  it("reads kidney parts with sides and a male / female variant", () => {
+    const k = ORGAN_PROFILES.kidney;
+    expect(k.classify("Kidney_l", { source: "Kidney.l" })).toMatchObject({ structure: "Kidney", side: "L", layer: "kidney", partKey: "kidney" });
+    expect(k.classify("Left_renal_vein", { source: "Left renal vein" })).toMatchObject({ side: "L", layer: "vein", partKey: "renal_vein" });
+    expect(k.classify("x", { source: "Female urethra" })).toMatchObject({ partKey: "female_urethra", side: "M" });
+    expect(k.conditions({ layer: "vein", region: "", partKey: "renal_vein", structure: "Renal vein" })[0]).toBe("Renal vein thrombosis");
+    expect(k.variants!.forSex("female")).toBe("female");
+    expect(k.variants!.options.find((o) => o.key === "female")!.hideParts).toContain("prostate");
+  });
+
+  it("reads ear parts from the model's extras", () => {
+    const e = ORGAN_PROFILES.ear;
+    const drum = e.classify("drum__Eardrum_pars_tensa_", { part: "drum", structure: "Eardrum (pars tensa)" })!;
+    expect(drum).toMatchObject({ structure: "Eardrum (pars tensa)", layer: "middle", partKey: "drum" });
+    expect(e.conditions({ layer: "middle", region: "", partKey: "incus", structure: "Incus (body)" })).toContain("Ossicular discontinuity");
+    expect(e.classify("x", { part: "pinna", structure: "Helix" })!.label).toBe("Pinna – Helix");
+    expect(structureWithSide(e, "Cochlea", "Bilateral")).toBe("Cochlea (Both ears)");
+  });
+});

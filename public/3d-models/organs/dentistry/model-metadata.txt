@@ -1,0 +1,15 @@
+Teeth and gums - reference anatomy model for the 3D dental chart.
+
+Source: procedural geometry of the approved dental chart prototype, built by
+scripts/models3d/build-dental-model.mjs. It is a schematic reference model,
+not a scan of a patient: distances on it are not patient measurements.
+
+Contents: adult (32 teeth), mixed (24) and primary (20) dentitions, both
+arches. Each mesh is named <dentition>_<FDI tooth>_<layer>, for example
+adult_36_crown; layers are crown, root, pulp, gum and implant. The names are
+read by features/models3d/dental-anatomy.ts and the dentistry profile in
+features/models3d/organ-profiles.ts.
+
+Units: metres. Origin: midline, biting plane, centre of the arch.
+Axes: +X patient left, +Y superior, +Z anterior.
+Draco-compressed. To replace the model, keep these names, units and axes.

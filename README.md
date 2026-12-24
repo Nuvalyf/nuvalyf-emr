@@ -23,8 +23,14 @@ cp .env.example .env
 # Edit .env: database passwords, AUTH_SECRET, PLATFORM_AUTH_SECRET,
 # DATA_ENCRYPTION_KEY and the first Super Admin's email and password.
 # Generate each secret with: openssl rand -base64 32
+# Database TLS certificates (once; ./certs is already included in a shared zip):
+#   bash scripts/ops/make-db-certs.sh ./certs
 docker compose up --build -d
 ```
+
+Docker starts with an empty database: no demo clinic, staff or patients (those
+come only from `npm run local`). Data you add is kept in the `medflow_data` and
+`medflow_model_points` volumes until `docker compose down -v`.
 
 Open <http://localhost:3000/platform/login> and sign in as the Super Admin. Onboard a clinic from **Clinics → New clinic**; the clinic admin's temporary password is shown once. Clinic staff sign in at <http://localhost:3000/login> with the clinic code, their email and password.
 
