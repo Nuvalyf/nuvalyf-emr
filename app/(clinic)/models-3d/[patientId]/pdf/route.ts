@@ -73,7 +73,7 @@ async function build(ctx: ClinicContext, patientId: string, input: z.infer<typeo
       details: { modelKey: organ, points: points.length },
       meta,
     });
-    return { patient, points, names: new Map(staff.map((s) => [s.id, staffName(s)])), context: await pharmacyPdfContext(tx, ctx.clinicId) };
+    return { patient, points, dental: organ === "dentistry" ? doc.dental : null, names: new Map(staff.map((s) => [s.id, staffName(s)])), context: await pharmacyPdfContext(tx, ctx.clinicId) };
   });
   if (!data) return new Response("Not found.", { status: 404 });
 
@@ -88,6 +88,7 @@ async function build(ctx: ClinicContext, patientId: string, input: z.infer<typeo
       credit: ORGAN_PROFILES[organ].credit,
       sideLabels: ORGAN_PROFILES[organ].sideLabels,
       image: decodeImage(input.image),
+      dental: data.dental,
     },
     data.context.letterhead,
     data.context.timezone,

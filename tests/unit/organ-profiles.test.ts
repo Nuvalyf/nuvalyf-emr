@@ -13,6 +13,11 @@ describe("organ profiles", () => {
     }
   });
 
+  it("opens the dental chart with the gums fully see-through, and only that one", () => {
+    expect(ORGAN_PROFILES.dentistry.opacity).toMatchObject({ layer: "gum", min: 0, initial: 0 });
+    for (const [key, p] of Object.entries(ORGAN_PROFILES)) if (key !== "dentistry") expect(p.opacity?.initial).toBeUndefined();
+  });
+
   it("reads musculoskeletal mesh names", () => {
     const info = ORGAN_PROFILES.msk.classify("B~Manubrium_of_sternum~M", {});
     expect(info).toMatchObject({ structure: "Manubrium of sternum", side: "M", layer: "bone", region: "thorax_abdomen" });

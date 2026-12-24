@@ -50,6 +50,8 @@ Main files for the 3D work:
 - `app/(clinic)/models-3d/[patientId]/anatomy-engine.ts`: 3D scene, picking, zoom (all organs)
 - `features/models3d/organ-profiles.ts`: one profile per organ (mesh names, layers, regions,
   units, condition lists). **To add a new organ model, add its GLB and a profile here.**
+- `features/models3d/dental-anatomy.ts`, `dental-rules.ts`, `dental.actions.ts` and
+  `app/(clinic)/models-3d/[patientId]/DentalPanels.tsx`: the dental chart
 - `features/models3d/msk-anatomy.ts`: musculoskeletal regions, tissues, condition lists
 - `app/(clinic)/models-3d/[patientId]/pdf/route.ts` and `lib/pdf/model-findings-pdf.ts`: PDF report
 - `app/(clinic)/models-3d/page.tsx`: patient table

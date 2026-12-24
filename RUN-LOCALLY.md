@@ -48,7 +48,7 @@ Run these in the VS Code terminal (PowerShell), from this folder.
 4. Open **3D models** in the sidebar (or **3D model** on the patient's record).
 
 Organ models go in `public/3d-models/organs/<organ-key>/model.glb`
-(`msk`, `heart`, `dentistry`, `ear`, `nose-tongue`). Until a model is there, its
+(`msk`, `heart`, `dentistry`, `ear`, `nose-tongue`, `kidney`). Until a model is there, its
 tab says "not delivered yet" and points cannot be placed.
 
 Patient points are saved to `data/3d-model-points/<clinicId>/<patientId>.json`.

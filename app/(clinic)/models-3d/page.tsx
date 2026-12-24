@@ -128,7 +128,7 @@ export default async function ModelsPage({ searchParams }: { searchParams: Promi
       <Panel
         flush
         title={search ? `${total} match${total === 1 ? "" : "es"} for "${search}"` : `${total} patient${total === 1 ? "" : "s"}`}
-        description="A patient has a 3D model once at least one point has been marked on any organ."
+        description="A patient has a 3D model once at least one point has been marked on any organ, or the dental chart has been filled in."
       >
         <DataTable
           rows={tableRows}

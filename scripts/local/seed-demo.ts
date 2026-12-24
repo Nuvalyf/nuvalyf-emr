@@ -226,7 +226,27 @@ async function main() {
           normal: { x: 0.77, y: -0.4251, z: -0.4758 },
         },
       },
-      { idx: 3, modelKey: "dentistry" as const, condition: "Caries, lower left molar", severity: "High" as const, position: { x: -0.02, y: -0.01, z: 0.01 } },
+      {
+        idx: 3,
+        modelKey: "dentistry" as const,
+        condition: "Dental caries (dentine)",
+        severity: "High" as const,
+        // The biting surface of the lower left first molar on the dental model.
+        position: { x: 0.030112, y: -0.003212, z: 0.005449 },
+        meshName: "adult_36_crown",
+        anatomy: {
+          structure: "Tooth 36 – lower first molar",
+          side: "Left" as const,
+          region: "Lower arch",
+          regionKey: "lower",
+          tissue: "Tooth crowns",
+          tissueKey: "crown",
+          partKey: "adult_36",
+          onCutSurface: false,
+          coordinatesMm: { x: 30.1, y: -3.2, z: 5.4 },
+          normal: { x: 0.2697, y: 0.694, z: 0.6676 },
+        },
+      },
     ];
     for (const m of marks) {
       const p = patientRows[m.idx];

@@ -7,6 +7,7 @@ import { ButtonLink } from "@/components/app/buttons";
 import { PageHeader, PageShell } from "@/components/app/page";
 import { StatusBadge } from "@/components/app/status-badge";
 import { TabNav } from "@/components/app/tabs";
+import { AllergyBanner } from "@/components/clinical/allergy-banner";
 import { can, requireClinic } from "@/lib/auth/clinic-session";
 import { recordAudit } from "@/lib/audit";
 import { withClinic } from "@/lib/db";
@@ -14,7 +15,9 @@ import { users } from "@/lib/db/schema";
 import { getRequestMeta } from "@/lib/request";
 import { todayInTimeZone } from "@/lib/time";
 import { getPatient } from "@/features/patients/patients.service";
+import { listAllergies } from "@/features/clinical/allergies.service";
 import { staffName } from "@/features/clinical/encounters.service";
+import { emptyChart } from "@/features/models3d/dental-rules";
 import { ORGAN_CATALOG, SHOWN_ORGAN_KEYS, isShownOrganKey } from "@/features/models3d/organ-catalog";
 import { countByModel } from "@/features/models3d/point-rules";
 import { readPoints } from "@/features/models3d/point-store.service";
@@ -54,15 +57,18 @@ export default async function PatientModelPage({
       details: { modelKey: organKey },
       meta,
     });
+    const isDental = organKey === "dentistry";
+    // Dental treatment often means anaesthetic, latex and antibiotics: show the allergy record.
+    const allergies = isDental && can(ctx, "encounter:read") ? await listAllergies(tx, patientId) : null;
     const staffIds = [...new Set(doc.points.map((p) => p.recordedBy))].filter((id) => z.uuid().safeParse(id).success);
     const staff = staffIds.length
       ? await tx.select({ id: users.id, title: users.title, firstName: users.firstName, lastName: users.lastName }).from(users).where(inArray(users.id, staffIds))
       : [];
-    return { patient, doc, names: new Map(staff.map((s) => [s.id, staffName(s)])) };
+    return { patient, doc, allergies, names: new Map(staff.map((s) => [s.id, staffName(s)])) };
   });
   if (!data) notFound();
 
-  const { patient, doc, names } = data;
+  const { patient, doc, allergies, names } = data;
   const counts = countByModel(doc.points);
   const entry = ORGAN_CATALOG[organKey];
   const points: AnatomyPoint[] = doc.points
@@ -114,7 +120,19 @@ export default async function PatientModelPage({
         }))}
       />
 
-      <AnatomyWorkspace key={organKey} organKey={organKey} patientId={patientId} modelUrl={entry.modelFile} points={points} canWrite={can(ctx, "model3d:write")} patientSex={patient.sex} />
+      {allergies && <AllergyBanner allergies={allergies} noKnownAllergiesAt={patient.noKnownAllergiesAt} timezone={ctx.timezone} />}
+
+      <AnatomyWorkspace
+        key={organKey}
+        organKey={organKey}
+        patientId={patientId}
+        modelUrl={entry.modelFile}
+        points={points}
+        canWrite={can(ctx, "model3d:write")}
+        patientSex={patient.sex}
+        patientAge={patient.age}
+        dental={organKey === "dentistry" ? (doc.dental ?? emptyChart()) : null}
+      />
     </PageShell>
   );
 }

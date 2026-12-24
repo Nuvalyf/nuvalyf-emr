@@ -9,6 +9,7 @@
 //
 // Pure data and functions: shared by server and client code.
 import { REGIONS, REGION_KEYS, SYSTEM_TISSUES, TISSUES, TISSUE_KEYS, conditionsFor, parseMeshName, type RegionKey, type TissueKey } from "./msk-anatomy";
+import { DENTITIONS, DENTITION_LABEL, DENTITION_TEETH, dentalConditions, dentalPartKey, dentitionForAge, dentitionParts, isUpperTooth, parseDentalKey, toothName, toothOfPart, toothSide } from "./dental-anatomy";
 import type { OrganKey } from "./organ-catalog";
 
 export type Side = "L" | "R" | "M";
@@ -42,6 +43,7 @@ export type CustomView = {
   section?: { axis: "x" | "y" | "z"; v: number | "centre"; keep: "above" | "below" };
   hideParts?: string[];
   hideRegions?: string[];
+  hideLayers?: string[];
 };
 
 /** What the viewer knows about one mesh of the model. */
@@ -76,7 +78,7 @@ export type OrganProfile = {
   /** Left / right filters make sense for this model. */
   sides: boolean;
   /** A layer whose opacity can be lowered to see inside (muscles, heart walls). */
-  opacity: { layer: string; label: string } | null;
+  opacity: { layer: string; label: string; /** Lowest slider value, in percent (default 10). */ min?: number; /** Value the chart opens with and Reset returns to (default 100). */ initial?: number } | null;
   views: { key: ViewKey; label: string }[];
   sectionHints: { x: string; y: string; z: string };
   /** Model units to millimetres. */
@@ -104,8 +106,19 @@ export type OrganProfile = {
   keepMaterials?: boolean;
   /** Part keys hidden when the chart opens (shown again by the Structures list or by zooming to a finding). */
   defaultHidden?: string[];
-  /** Body variants of one model (kidney: male / female lower tract), chosen from the patient's sex. */
-  variants?: { title: string; options: { key: string; label: string; hideParts: string[] }[]; forSex: (sex: string) => string };
+  /**
+   * Variants of one model, chosen from the patient's sex or age (kidney: male /
+   * female lower tract; teeth: adult / mixed / primary). exclusive: the variants
+   * share no parts, so findings show only on their own variant and opening one
+   * switches to it.
+   */
+  variants?: { title: string; chosenFrom?: string; options: { key: string; label: string; hideParts: string[] }[]; forSex: (sex: string, age?: number | null) => string; exclusive?: boolean };
+  /** Layers shown only for the parts the chart asks for (implants). */
+  onRequestLayers?: string[];
+  /** How a part marked absent is drawn: layers faded, and layers left out (a missing tooth). */
+  absent?: { fade: string[]; hide: string[] };
+  /** Clicking a part outside the Mark tool selects it (teeth). */
+  selectParts?: boolean;
 };
 
 /** The recorded side as the organ writes it, or "" for midline. */
@@ -685,32 +698,85 @@ const ear: OrganProfile = {
   },
 };
 
-/* ------------------------------------------------------------ organs without a model yet */
+/* ------------------------------------------------------------ dentistry */
 
-function placeholder(organKey: OrganKey, subject: string): OrganProfile {
-  return {
-    organKey,
-    subject,
-    draco: true,
-    layersTitle: "Visible structures",
-    layers: [{ key: "all", label: "All structures", color: "#d9c7b0", cap: "#bfa98c", def: true }],
-    presets: [],
-    defaultPreset: null,
-    regionsTitle: "",
-    regions: [],
-    sides: false,
-    opacity: null,
-    views: STANDARD_VIEWS,
-    sectionHints: { x: "left ↔ right", y: "top ↔ bottom", z: "front ↔ back" },
-    mmPerUnit: 1000,
-    coordinateNote: "model centre",
-    credit: "",
-    solidCut: false,
-    orientation: { left: 1, ant: 1 },
-    ground: false,
-    classify: (meshName) => ({ structure: meshName.replace(/_/g, " "), label: meshName.replace(/_/g, " "), side: "M", layer: "all", region: null, partKey: meshName }),
-    conditions: () => ["Pain / tenderness", "Swelling / mass / lesion", "Post-operative follow-up"],
-  };
+const DENTAL_LAYERS: LayerDef[] = [
+  { key: "crown", label: "Tooth crowns", color: "#ece6d8", cap: "#e3cf9f", def: true },
+  { key: "root", label: "Tooth roots", color: "#d8c9a6", cap: "#cdb684", def: true },
+  { key: "pulp", label: "Pulp & root canals", color: "#d14b5a", cap: "#a52a3a", def: true },
+  { key: "gum", label: "Gums", color: "#e39aa3", cap: "#c46f78", def: true },
+  { key: "implant", label: "Implants (planned or placed)", color: "#8a94a6", cap: "#5d6678", def: true },
+];
+
+const DENTAL_JAWS = [
+  { key: "upper", label: "Upper arch" },
+  { key: "lower", label: "Lower arch" },
+];
+
+const jawParts = (jaw: "upper" | "lower") => DENTITIONS.flatMap((d) => DENTITION_TEETH[d][jaw].map((t) => dentalPartKey(d, t)));
+
+const dentistry: OrganProfile = {
+  organKey: "dentistry",
+  subject: "the teeth",
+  draco: true,
+  layersTitle: "Visible tissue",
+  layers: DENTAL_LAYERS,
+  presets: [],
+  defaultPreset: null,
+  regionsTitle: "Visible arches",
+  regions: DENTAL_JAWS,
+  sides: true,
+  opacity: { layer: "gum", label: "Gum opacity", min: 0, initial: 0 },
+  views: STANDARD_VIEWS,
+  customViews: [
+    { key: "upper", label: "Upper arch", title: "Biting surfaces of the upper teeth, seen from below", target: jawParts("upper"), dir: [0, -1, 0.02], zoom: 0.85, hideRegions: ["lower"] },
+    { key: "lower", label: "Lower arch", title: "Biting surfaces of the lower teeth, seen from above", target: jawParts("lower"), dir: [0, 1, 0.02], zoom: 0.85, hideRegions: ["upper"] },
+    { key: "roots", label: "Roots", title: "Teeth with their roots, gums hidden", target: [], dir: [0, 0, 1], zoom: 0.85, hideLayers: ["gum"] },
+    { key: "canals", label: "Root canals", title: "Pulp chambers and root canals only", target: [], dir: [0, 0, 1], zoom: 0.85, hideLayers: ["gum", "crown", "root"] },
+  ],
+  structures: {
+    title: "Teeth",
+    groups: DENTAL_JAWS,
+    items: DENTITIONS.flatMap((d) =>
+      [...DENTITION_TEETH[d].upper, ...DENTITION_TEETH[d].lower].map((t) => ({
+        key: dentalPartKey(d, t),
+        label: `${t} · ${capital(toothName(t).replace(/^(upper|lower) /, ""))} (${toothSide(t) === "R" ? "right" : "left"})`,
+        group: isUpperTooth(t) ? "upper" : "lower",
+        color: "#ece6d8",
+      })),
+    ),
+  },
+  variants: {
+    title: "Dentition",
+    chosenFrom: "age",
+    options: DENTITIONS.map((d) => ({ key: d, label: DENTITION_LABEL[d], hideParts: DENTITIONS.filter((o) => o !== d).flatMap(dentitionParts) })),
+    forSex: (_sex, age) => dentitionForAge(age),
+    exclusive: true,
+  },
+  onRequestLayers: ["implant"],
+  absent: { fade: ["crown"], hide: ["root", "pulp"] },
+  selectParts: true,
+  keepMaterials: true,
+  sectionHints: { x: "left ↔ right", y: "upper ↔ lower", z: "front ↔ back" },
+  mmPerUnit: 1000,
+  coordinateNote: "midline, biting plane, arch centre",
+  credit: "Dental model: procedural reference anatomy (approved prototype)",
+  solidCut: true,
+  orientation: { left: 1, ant: 1 },
+  ground: false,
+  classify(meshName) {
+    const key = parseDentalKey(meshName);
+    if (!key?.layer || !DENTAL_LAYERS.some((l) => l.key === key.layer)) return null;
+    const name = `Tooth ${key.tooth} – ${toothName(key.tooth)}`;
+    const structure = key.layer === "gum" ? `Gum at ${name.toLowerCase()}` : name;
+    const side = toothSide(key.tooth);
+    return { structure, label: structure + SIDE_SUFFIX[side], side, layer: key.layer, region: isUpperTooth(key.tooth) ? "upper" : "lower", partKey: dentalPartKey(key.dentition, key.tooth) };
+  },
+  conditions: ({ layer, partKey }) => [...dentalConditions(layer, toothOfPart(partKey)), "Pain / tenderness", "Post-operative follow-up"],
+};
+
+function capital(s: string) {
+  return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
 export const ORGAN_PROFILES: Record<OrganKey, OrganProfile> = {
@@ -720,7 +786,7 @@ export const ORGAN_PROFILES: Record<OrganKey, OrganProfile> = {
   eye,
   kidney,
   ear,
-  dentistry: placeholder("dentistry", "the teeth"),
+  dentistry,
 };
 
 /** Condition list for a stored or new point, by the organ's rules. */
