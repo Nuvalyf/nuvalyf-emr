@@ -4,9 +4,7 @@ import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { inputClass } from "@/components/app/styles";
 import { cn } from "@/lib/utils";
-
-/** Cookie holding the doctor a nurse is working with. A view preference only: it grants nothing. */
-export const NURSE_DOCTOR_COOKIE = "nurse_doctor";
+import { NURSE_DOCTOR_COOKIE } from "./nurse-doctor-cookie";
 
 /**
  * The nurse picks the doctor they are assisting; their triage list then shows
