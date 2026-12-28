@@ -284,8 +284,12 @@ export async function addLeave(tx: Tx, clinicId: string, input: { doctorId: stri
   return { affected: await bookedOn(tx, input.doctorId, input.date, input.timeZone) };
 }
 
-export async function removeLeave(tx: Tx, id: string) {
-  const [row] = await tx.delete(scheduleExceptions).where(eq(scheduleExceptions.id, id)).returning();
+/** `doctorId` limits the removal to that doctor's own leave (self-service). */
+export async function removeLeave(tx: Tx, id: string, doctorId?: string) {
+  const [row] = await tx
+    .delete(scheduleExceptions)
+    .where(doctorId ? and(eq(scheduleExceptions.id, id), eq(scheduleExceptions.doctorId, doctorId)) : eq(scheduleExceptions.id, id))
+    .returning();
   if (!row) throw new AppError("Leave day not found.");
   return row;
 }

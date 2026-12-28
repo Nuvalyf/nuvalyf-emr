@@ -56,6 +56,22 @@ const scheduleSchema = z.object({
   serviceIds: stringList.pipe(z.array(idField)),
 });
 
+// A doctor editing their own weekly hours. The doctor is always the signed-in
+// user, never taken from the form.
+export const saveOwnScheduleAction = clinicAction(
+  { name: "schedules.saveOwn", permission: "schedule:own", schema: scheduleSchema.omit({ doctorId: true }) },
+  async ({ session, db, audit }, input) =>
+    db(async (tx) => {
+      await replaceDoctorSchedule(tx, session.clinicId, session.userId, { windows: input.windows, serviceIds: input.serviceIds });
+      await audit(tx, {
+        action: "SCHEDULE_UPDATED",
+        targetType: "user",
+        targetId: session.userId,
+        details: { windows: input.windows.length, services: input.serviceIds.length, self: true },
+      });
+    }),
+);
+
 export const saveDoctorScheduleAction = clinicAction(
   { name: "schedules.save", permission: "settings:manage", schema: scheduleSchema },
   async ({ session, db, audit }, input) =>

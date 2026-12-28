@@ -93,7 +93,10 @@ export function DiagnosisPicker({ encounterId, favourites, frequent }: { encount
       )}
 
       <div>
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">{results ? "Matches" : "Clinic favourites"}</p>
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+          {results ? "Matches" : "Clinic favourites"}
+          {shown.some((d) => d.forSpecialty) && <span className="font-normal normal-case tracking-normal"> · your specialty first</span>}
+        </p>
         {shown.length === 0 ? (
           <p className="text-sm text-zinc-500">{results ? "No codes match. Add it as a custom code below." : "No favourites set up yet."}</p>
         ) : (
@@ -106,7 +109,11 @@ export function DiagnosisPicker({ encounterId, favourites, frequent }: { encount
                   type="button"
                   disabled={pending !== null}
                   onClick={() => add(d.code, d.label)}
-                  className="inline-flex max-w-full items-center gap-2 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-left text-sm transition-colors hover:border-(--accent-soft-border) hover:bg-(--accent-soft) disabled:opacity-60 dark:border-zinc-800 dark:bg-zinc-950"
+                  title={d.forSpecialty ? "Relevant to your specialty" : undefined}
+                  className={cn(
+                    "inline-flex max-w-full items-center gap-2 rounded-xl border bg-white px-3 py-2 text-left text-sm transition-colors hover:border-(--accent-soft-border) hover:bg-(--accent-soft) disabled:opacity-60 dark:bg-zinc-950",
+                    d.forSpecialty ? "border-(--accent-soft-border)" : "border-zinc-200 dark:border-zinc-800",
+                  )}
                 >
                   {d.isFavourite && <Star className="h-3.5 w-3.5 flex-shrink-0 fill-amber-400 text-amber-400" aria-label="Favourite" />}
                   <span className="font-mono text-xs font-semibold text-(--accent-text)">{d.code}</span>

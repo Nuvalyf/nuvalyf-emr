@@ -22,7 +22,7 @@ import { listQueriesForPrescription } from "@/features/pharmacy/queries.service"
 import { AnswerQueryForm } from "@/components/clinical/answer-query";
 import { listAllergies, listAllergyClassOptions } from "@/features/clinical/allergies.service";
 import { listEncounterVitals } from "@/features/clinical/vitals.service";
-import { listEncounterDiagnoses, searchDiagnosisCodes } from "@/features/clinical/diagnoses.service";
+import { doctorSpecialty, listEncounterDiagnoses, searchDiagnosisCodes } from "@/features/clinical/diagnoses.service";
 import { getDraftPrescription, listPresets } from "@/features/clinical/prescriptions.service";
 import { dispensingHistory } from "@/features/pharmacy/sales.service";
 import { admissionForEncounter } from "@/features/inpatient/inpatient.service";
@@ -103,7 +103,7 @@ export default async function EncounterPage({ params }: { params: Promise<{ id: 
       listAllergyClassOptions(tx),
       listEncounterVitals(tx, id),
       listEncounterDiagnoses(tx, id),
-      searchDiagnosisCodes(tx, ""),
+      doctorSpecialty(tx, ctx.userId).then((specialty) => searchDiagnosisCodes(tx, "", { specialty })),
       getDraftPrescription(tx, id),
       listPresets(tx),
       labOn ? listEncounterLabOrders(tx, id) : Promise.resolve([]),
@@ -451,7 +451,7 @@ export default async function EncounterPage({ params }: { params: Promise<{ id: 
           )}
 
           {labOn && (data.labOrders.length > 0 || canOrderLab) && (
-            <Panel title="Lab tests" description="Results come back to the ordering doctor and stay on their Today screen until read.">
+            <Panel title="Lab tests" description="Optional: order only when the patient needs an investigation. You can sign and finalise without one. Results come back to the ordering doctor and stay on their Today screen until read.">
               <div className="space-y-5">
                 {data.labOrders.length > 0 && (
                   <ul className="divide-y divide-zinc-100 rounded-2xl border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
@@ -528,6 +528,21 @@ export default async function EncounterPage({ params }: { params: Promise<{ id: 
                 {canOrderLab && <LabOrderForm encounterId={encounter.id} tests={data.labTests} frequent={data.suggestions.labTests} />}
               </div>
             </Panel>
+          )}
+
+          {/* The same button as in the header, at the end of the notes, so the doctor reviews everything before signing. */}
+          {open && !someoneElses && can(ctx, "encounter:finalize") && (
+            <div className="flex flex-col gap-3 rounded-2xl border border-(--accent-soft-border) bg-(--accent-soft) p-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm text-zinc-700 dark:text-zinc-300">
+                Finished? Check the notes, diagnosis and prescription above, then sign. Nothing can be changed after signing.
+              </p>
+              <FinalizeButton
+                encounterId={encounter.id}
+                medicines={items.length}
+                diagnoses={data.diagnoses.length}
+                blocked={missingRegistration}
+              />
+            </div>
           )}
 
           {data.dispensed.length > 0 && (

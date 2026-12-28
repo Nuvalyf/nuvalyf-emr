@@ -26,7 +26,8 @@ const list = (text: string) =>
 
 export function CohortDialog({ values, defaults }: { values?: Values; defaults: { from: string; to: string } }) {
   const router = useRouter();
-  const [, startTransition] = useTransition();
+  // Stays true while the new cohort's page loads, so the button keeps spinning.
+  const [navigating, startTransition] = useTransition();
   const editing = Boolean(values?.id);
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState(false);
@@ -57,17 +58,30 @@ export function CohortDialog({ values, defaults }: { values?: Values; defaults: 
       ...(form.ageMax ? { ageMax: Number(form.ageMax) } : {}),
     };
     const payload = { name: form.name, purpose: form.purpose, definition };
-    const result = editing ? await updateCohortAction({ id: values!.id, ...payload }) : await createCohortAction(payload);
+    let result: Awaited<ReturnType<typeof createCohortAction>> | Awaited<ReturnType<typeof updateCohortAction>>;
+    try {
+      result = editing ? await updateCohortAction({ id: values!.id, ...payload }) : await createCohortAction(payload);
+    } catch {
+      // A dropped connection or server error must not leave the button spinning for ever.
+      setPending(false);
+      return toast.error("Could not reach the server. Check your connection and try again.");
+    }
     setPending(false);
     if (!result.ok) {
       setErrors(result.fieldErrors ?? {});
       return toast.error(result.error);
     }
     toast.success(editing ? "Cohort saved" : "Cohort created");
+    if (!editing && "id" in result.data) {
+      // Keep the dialog open, spinning, until the cohort's page is ready.
+      const id = result.data.id;
+      startTransition(() => router.push(`/analytics/cohorts/${id}`));
+      return;
+    }
     setOpen(false);
-    if (!editing && "id" in result.data) router.push(`/analytics/cohorts/${result.data.id}`);
-    else startTransition(() => router.refresh());
+    startTransition(() => router.refresh());
   }
+  const busy = pending || navigating;
 
   const label = "block text-sm font-medium text-zinc-700 dark:text-zinc-300";
   const err = (key: string) => {
@@ -141,9 +155,9 @@ export function CohortDialog({ values, defaults }: { values?: Values; defaults: 
               </label>
             </div>
             <div className="flex justify-end">
-              <button type="button" onClick={save} disabled={pending} className={buttonClass("primary", "md")}>
-                {pending && <Loader2 className="h-4 w-4 animate-spin" />}
-                {editing ? "Save" : "Create cohort"}
+              <button type="button" onClick={save} disabled={busy} className={buttonClass("primary", "md")}>
+                {busy && <Loader2 className="h-4 w-4 animate-spin" />}
+                {navigating ? "Opening cohort..." : pending ? (editing ? "Saving..." : "Creating...") : editing ? "Save" : "Create cohort"}
               </button>
             </div>
           </div>

@@ -105,7 +105,7 @@ export function DoctorDay({
           <Panel
             flush
             title="Your queue"
-            description="Emergencies first, then patients the nurse has made ready, then everyone still waiting."
+            description="Call next picks patients in this order: emergencies first, then patients the nurse has checked and marked ready, then everyone else in queue order."
             actions={mine.length > 0 ? <CallNextButton /> : undefined}
           >
             {mine.length === 0 ? (
@@ -180,7 +180,18 @@ export function DoctorDay({
   );
 }
 
-export function NurseDay({ queue, timezone, now }: { queue: ClinicalQueueItem[]; timezone: string; now: Date }) {
+export function NurseDay({
+  queue,
+  doctorName = null,
+  timezone,
+  now,
+}: {
+  queue: ClinicalQueueItem[];
+  /** The doctor the nurse is working with: the queue is already narrowed to them and walk-ins. */
+  doctorName?: string | null;
+  timezone: string;
+  now: Date;
+}) {
   const toTriage = queue.filter((q) => q.status === "waiting" || q.status === "in_triage");
   const ready = queue.filter((q) => q.status === "ready");
   const withDoctor = queue.filter((q) => q.status === "with_doctor");
@@ -194,7 +205,15 @@ export function NurseDay({ queue, timezone, now }: { queue: ClinicalQueueItem[];
         <StatCard label="Longest wait" value={`${longestWait(toTriage, now)} min`} icon={Timer} />
       </div>
 
-      <Panel flush title="Triage" description="Pick a patient up, record vitals and allergies, then hand over as ready.">
+      <Panel
+        flush
+        title="Triage"
+        description={
+          doctorName
+            ? `${doctorName}'s patients and walk-ins. Pick a patient up, record vitals and allergies under your own account, then hand over as ready.`
+            : "Pick a patient up, record vitals and allergies under your own account, then hand over as ready."
+        }
+      >
         {toTriage.length === 0 ? (
           <div className="p-6 lg:p-8">
             <EmptyState icon={ListOrdered} title="Nobody waiting for triage" />

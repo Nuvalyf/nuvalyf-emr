@@ -279,7 +279,7 @@ export function CheckboxCard({
         defaultChecked={defaultChecked}
         disabled={disabled}
         onChange={onCheckedChange ? (e) => onCheckedChange(e.target.checked) : undefined}
-        className="mt-0.5 h-4 w-4 rounded border-zinc-300 accent-(--accent-solid)"
+        className="mt-0.5 h-4 w-4 shrink-0 rounded border-zinc-300 accent-(--accent-solid)"
       />
       <span>
         <span className="block text-sm font-medium text-zinc-900 dark:text-zinc-100">{label}</span>

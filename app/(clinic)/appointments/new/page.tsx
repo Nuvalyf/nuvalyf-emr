@@ -1,7 +1,7 @@
 import { CalendarPlus } from "lucide-react";
 import { z } from "zod";
 import { PageHeader, PageShell } from "@/components/app/page";
-import { requireClinic } from "@/lib/auth/clinic-session";
+import { can, requireClinic } from "@/lib/auth/clinic-session";
 import { withClinic } from "@/lib/db";
 import { addDaysToDateString, isValidDateString, todayInTimeZone } from "@/lib/time";
 import { getBookingOptions, MAX_BOOKING_DAYS_AHEAD } from "@/features/scheduling/booking.service";
@@ -41,6 +41,7 @@ export default async function NewAppointmentPage({
         initialDate={initialDate}
         minDate={today}
         maxDate={addDaysToDateString(today, MAX_BOOKING_DAYS_AHEAD)}
+        canSetUp={can(ctx, "settings:manage")}
       />
     </PageShell>
   );

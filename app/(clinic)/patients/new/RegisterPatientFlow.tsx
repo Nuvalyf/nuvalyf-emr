@@ -36,6 +36,8 @@ export default function RegisterPatientFlow() {
 
   // Editing any identifying field after the search invalidates it.
   const searchIsCurrent = search !== null && search.key === key(identity);
+  // Registration refuses a patient without one of these, so ask before the search.
+  const hasAgeOrBirth = Boolean(identity.dateOfBirth || identity.statedAgeYears.trim());
   const likely = useMemo(() => (search?.candidates ?? []).filter((c) => c.likely), [search]);
 
   const set = (field: keyof Identity) => (e: React.ChangeEvent<HTMLInputElement>) =>
@@ -59,7 +61,7 @@ export default function RegisterPatientFlow() {
 
   return (
     <div className="space-y-6">
-      <Panel title="1. Who is it?" description="Name plus a mobile, date of birth or age.">
+      <Panel title="1. Who is it?" description="First name and a date of birth or age are required. Add the mobile too if they have one.">
         <div className="space-y-5">
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="space-y-1.5">
@@ -79,11 +81,15 @@ export default function RegisterPatientFlow() {
               <input value={identity.mobile} onChange={set("mobile")} type="tel" className={cn(inputClass, "h-11")} />
             </label>
             <label className="space-y-1.5">
-              <span className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">Date of birth</span>
+              <span className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                Date of birth <span className="text-red-500">*</span>
+              </span>
               <input value={identity.dateOfBirth} onChange={set("dateOfBirth")} type="date" className={cn(inputClass, "h-11")} />
             </label>
             <label className="space-y-1.5">
-              <span className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">or age (years)</span>
+              <span className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                or age (years) <span className="text-red-500">*</span>
+              </span>
               <input
                 value={identity.statedAgeYears}
                 onChange={set("statedAgeYears")}
@@ -96,10 +102,13 @@ export default function RegisterPatientFlow() {
             </label>
           </div>
           {searchError && <p className="text-sm text-red-600 dark:text-red-400">{searchError}</p>}
+          {identity.firstName.trim() && !hasAgeOrBirth && (
+            <p className="text-sm text-zinc-500 dark:text-zinc-400">Enter a date of birth or an age to search.</p>
+          )}
           <button
             type="button"
             onClick={runSearch}
-            disabled={searching || !identity.firstName.trim()}
+            disabled={searching || !identity.firstName.trim() || !hasAgeOrBirth}
             className={buttonClass(searchIsCurrent ? "secondary" : "primary", "md")}
           >
             <Search className="h-4 w-4" /> {searching ? "Searching..." : searchIsCurrent ? "Search again" : "Search for existing patients"}

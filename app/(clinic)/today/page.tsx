@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { AlertTriangle, CalendarClock, CalendarDays, CheckCircle2, HeartPulse, Home, ListOrdered, ShieldCheck, Stethoscope, Users } from "lucide-react";
 import { ButtonLink } from "@/components/app/buttons";
 import { EmptyState, PageHeader, PageShell, Panel, StatCard } from "@/components/app/page";
@@ -7,6 +8,8 @@ import { AutoRefresh } from "@/components/app/auto-refresh";
 import { QueueBoard } from "@/components/frontdesk/queue-board";
 import { can, hasModule, requireClinic, type ClinicContext } from "@/lib/auth/clinic-session";
 import { DoctorDay, NurseDay } from "@/components/clinical/clinical-day";
+import { NURSE_DOCTOR_COOKIE, NurseDoctorPicker } from "@/components/clinical/nurse-doctor-picker";
+import { listDoctors } from "@/features/scheduling/schedules.service";
 import { countSeenToday, listClinicalQueue } from "@/features/clinical/encounters.service";
 import { listUnreadResults } from "@/features/clinical/lab.service";
 import { listOpenQueriesFor } from "@/features/pharmacy/queries.service";
@@ -76,7 +79,12 @@ export default async function TodayPage() {
       seenToday: isDoctor ? await countSeenToday(tx, ctx.userId, today) : 0,
       unread: showLab ? await listUnreadResults(tx, ctx.userId, today) : [],
       queries: isDoctor && hasModule(ctx, "pharmacy") && can(ctx, "prescription:sign") ? await listOpenQueriesFor(tx, ctx.userId) : [],
+      doctors: isNurse ? await listDoctors(tx) : [],
     }));
+    // The doctor this nurse is working with, if still an active doctor here.
+    const chosen = isNurse ? (await cookies()).get(NURSE_DOCTOR_COOKIE)?.value : undefined;
+    const workingWith = clinical.doctors.find((d) => d.id === chosen) ?? null;
+    const doctorName = (d: (typeof clinical.doctors)[number]) => [d.title, d.firstName, d.lastName].filter(Boolean).join(" ");
     return (
       <PageShell>
         <AutoRefresh seconds={30} />
@@ -89,7 +97,18 @@ export default async function TodayPage() {
         {isDoctor ? (
           <DoctorDay userId={ctx.userId} queue={clinical.queue} seenToday={clinical.seenToday} unread={clinical.unread} queries={clinical.queries} showLab={showLab} timezone={ctx.timezone} now={now} />
         ) : (
-          <NurseDay queue={clinical.queue} timezone={ctx.timezone} now={now} />
+          <>
+            <NurseDoctorPicker
+              doctors={clinical.doctors.map((d) => ({ id: d.id, name: doctorName(d), specialty: d.specialty }))}
+              selected={workingWith?.id ?? null}
+            />
+            <NurseDay
+              queue={workingWith ? clinical.queue.filter((q) => q.doctorId === null || q.doctorId === workingWith.id) : clinical.queue}
+              doctorName={workingWith ? doctorName(workingWith) : null}
+              timezone={ctx.timezone}
+              now={now}
+            />
+          </>
         )}
       </PageShell>
     );
