@@ -2,7 +2,7 @@
 // Core features (patients, appointments, queue, consultations, prescriptions,
 // billing, audit) are always available and are not listed here.
 
-export const MODULE_KEYS = ["pharmacy", "lab", "inpatient", "whatsapp", "reports", "analytics", "patient_portal"] as const;
+export const MODULE_KEYS = ["pharmacy", "lab", "inpatient", "whatsapp", "reports", "analytics", "models_3d", "patient_portal"] as const;
 export type ModuleKey = (typeof MODULE_KEYS)[number];
 
 type ModuleDef = {
@@ -49,6 +49,12 @@ export const MODULES: Record<ModuleKey, ModuleDef> = {
     name: "Analytics",
     description: "De-identified cohorts, data quality and exports",
     requires: ["reports"],
+    offered: true,
+  },
+  models_3d: {
+    name: "3D organ models",
+    description: "Mark conditions on shared organ models, one private points file per patient",
+    requires: [],
     offered: true,
   },
   patient_portal: {

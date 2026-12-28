@@ -1,0 +1,4 @@
+ENT reference model: nose, throat and larynx (organ key: nose-tongue)
+Source: Z-Anatomy, derived from BodyParts3D. Licence: CC BY-SA 4.0 (attribution required). From the approved ENT chart prototype.
+Each node carries glTF extras: part (condition-list key), source (structure name), side (left / right / midline/both).
+Units: metres, same frame as the full-body model (midline, sole level).

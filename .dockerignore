@@ -14,3 +14,6 @@ Dockerfile
 legacy
 tests
 docs
+data
+.local-db
+certs
