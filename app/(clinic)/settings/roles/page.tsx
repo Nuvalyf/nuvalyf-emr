@@ -101,7 +101,14 @@ export default async function RolesPage({ searchParams }: { searchParams: Promis
                             </div>
                           </div>
                           {def.adjustable ? (
-                            <PermissionSwitch roleId={selected.id} permission={key} granted={granted} label={def.label} />
+                            // Keyed by role, so a switch never carries its state over to the next role opened.
+                            <PermissionSwitch
+                              key={selected.id}
+                              roleId={selected.id}
+                              permission={key}
+                              granted={granted}
+                              label={def.label}
+                            />
                           ) : granted ? (
                             <Check className="h-5 w-5 text-(--accent-text)" aria-label="Granted" />
                           ) : (

@@ -19,6 +19,12 @@ export function PermissionSwitch({
 }) {
   const router = useRouter();
   const [checked, setChecked] = useState(granted);
+  // Follow the server when the grant changes underneath, e.g. after "Reset to defaults".
+  const [serverGranted, setServerGranted] = useState(granted);
+  if (granted !== serverGranted) {
+    setServerGranted(granted);
+    setChecked(granted);
+  }
   const [pending, setPending] = useState(false);
   const [, startTransition] = useTransition();
 
