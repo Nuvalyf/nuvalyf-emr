@@ -6,9 +6,11 @@
 //    with its data in .local-db/, on port LOCAL_DB_PORT (default 54329) or the
 //    next free port if that one is taken.
 // 2. Creates roles, tables and policies, and the Super Admin (db:bootstrap).
-// 3. Seeds a demo clinic, staff, patients and today's queue (first run only;
-//    today's consultation is re-created on every start).
-// 4. Starts the app at http://localhost:3000. Ctrl+C stops both.
+// 3. Starts the app at http://localhost:3000. Ctrl+C stops both.
+//
+// The database starts empty: no clinic, staff or patients. `npm run local:demo`
+// (--demo) also seeds a demo clinic, staff, patients and today's queue (first
+// run only; today's consultation is re-created on every demo start).
 //
 // `npm run local:reset` deletes .local-db/ and data/3d-model-points/ to start over.
 import "./ensure-env"; // must run before dotenv reads .env
@@ -186,7 +188,12 @@ async function main() {
 
   try {
     await run(env, bin("tsx"), ["scripts/db/bootstrap.ts"]);
-    await run(env, bin("tsx"), ["--conditions=react-server", "scripts/local/seed-demo.ts"]);
+    if (process.argv.includes("--demo")) {
+      await run(env, bin("tsx"), ["--conditions=react-server", "scripts/local/seed-demo.ts"]);
+    } else {
+      console.log("✓ No demo data added. Sign in as the Super Admin to create a clinic:");
+      console.log("  http://localhost:3000/platform/login (PLATFORM_ADMIN_EMAIL / PLATFORM_ADMIN_PASSWORD in .env)");
+    }
   } catch (error) {
     console.error("✗", describe(error));
     await stop(1);

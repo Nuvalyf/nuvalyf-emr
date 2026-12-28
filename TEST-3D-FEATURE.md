@@ -5,7 +5,7 @@ Needs only **Node.js 22**. A private PostgreSQL 16 comes from npm
 
 ```powershell
 npm install
-npm run local
+npm run local:demo
 ```
 
 First start takes about a minute (database + 2.5 lakh medicine list). Leave the
@@ -129,7 +129,7 @@ Everything is stored in the patient's points file (images beside it in
 
 ## Short prompt for a reviewer / AI assistant
 
-> In this NuvaLyf EMR folder run `npm install` then `npm run local` (Node 22 only,
+> In this NuvaLyf EMR folder run `npm install` then `npm run local:demo` (Node 22 only,
 > no Docker). Sign in at http://localhost:3000/login with clinic code `demo-clinic`,
 > `doctor@demo.clinic` / `DemoDoctor@2026`. Open today's consultation and confirm the
 > "OPEN 3D MODEL TAB" button above Vitals opens that patient's 3D page. Then open

@@ -1,8 +1,8 @@
 # Run NuvaLyf locally (VS Code)
 
 **No Docker or PostgreSQL?** Just run `npm install` then `npm run local`.
-It starts a bundled database, seeds a demo clinic and starts the app.
-See `TEST-3D-FEATURE.md` for the demo logins.
+It starts a bundled, empty database and the app. For a demo clinic with sample
+patients, run `npm run local:demo` instead (logins in `TEST-3D-FEATURE.md`).
 
 Needs Node.js 22 and Docker Desktop (for the database). The `.env` in this
 folder is ready for local use, with fresh random secrets.

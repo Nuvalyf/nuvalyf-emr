@@ -1,4 +1,4 @@
-// Demo data for local testing (run by `npm run local`). Safe to run again:
+// Demo data for local testing (run by `npm run local:demo`). Safe to run again:
 // the clinic, staff and patients are created once; today's consultation is
 // re-created each day so the doctor always has an open encounter to test.
 //
@@ -48,7 +48,7 @@ async function ensurePlan(): Promise<string> {
   return withPlatform(async (db) => {
     const [existing] = await db.select({ id: plans.id }).from(plans).where(eq(plans.name, DEMO.planName)).limit(1);
     if (existing) return existing.id;
-    const plan = await createPlan(db, { name: DEMO.planName, description: "Created by npm run local", modules: [...OFFERED_MODULE_KEYS] });
+    const plan = await createPlan(db, { name: DEMO.planName, description: "Created by npm run local:demo", modules: [...OFFERED_MODULE_KEYS] });
     console.log(`✓ Plan "${DEMO.planName}" with every module (3D models included)`);
     return plan.id;
   });
