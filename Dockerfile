@@ -57,6 +57,9 @@ RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
 COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+# 3D model patient points files (MODEL_POINTS_DIR). docker-compose.yml mounts
+# a volume here; a new volume takes this folder's owner.
+RUN mkdir -p /app/data/3d-model-points && chown -R nextjs:nodejs /app/data && chmod 700 /app/data
 
 USER nextjs
 EXPOSE 3000

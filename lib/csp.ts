@@ -14,11 +14,17 @@ export function createNonce(): string {
 export function contentSecurityPolicy(nonce: string, options: { dev: boolean; https: boolean }): string {
   return [
     "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${options.dev ? " 'unsafe-eval'" : ""}`,
+    // 'wasm-unsafe-eval' lets the 3D viewer's Draco decoder compile its own
+    // WebAssembly (served from this app); it does not allow JavaScript eval.
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'wasm-unsafe-eval'${options.dev ? " 'unsafe-eval'" : ""}`,
+    // The Draco decoder runs in a Web Worker created from a blob: URL.
+    "worker-src 'self' blob:",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' blob: data:",
     "font-src 'self' data:",
-    "connect-src 'self'",
+    // blob: lets the 3D viewer read textures embedded in a model file (the
+    // loader turns them into in-page blob: URLs); nothing leaves the page.
+    "connect-src 'self' blob:",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

@@ -5,7 +5,7 @@ import "server-only";
 // charges and payments every time, and a change to it is another record.
 import { and, asc, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import type { Tx } from "@/lib/db";
-import { admissionCharges, admissionPayments, admissions, bedCategories, bedStays, beds, encounters, inpatientSettings, patients, users, visits } from "@/lib/db/schema";
+import { admissionCharges, admissionDetails, admissionPayments, admissions, bedCategories, bedStays, beds, encounters, inpatientSettings, patients, users, visits } from "@/lib/db/schema";
 import { AppError, pgError } from "@/lib/errors";
 import { fromMinor, toMinor } from "@/lib/money";
 import { ageOn, displayPatientName } from "@/features/patients/patient-rules";
@@ -249,6 +249,9 @@ export async function getAdmission(tx: Tx, id: string, today: string) {
 export async function admissionBill(tx: Tx, admissionId: string, now = new Date()) {
   const [admission] = await tx.select().from(admissions).where(eq(admissions.id, admissionId)).limit(1);
   if (!admission) return null;
+  // A frozen bill stops the running bed charge at the freeze time.
+  const [details] = await tx.select({ frozenAt: admissionDetails.billFrozenAt, status: admissionDetails.billStatus }).from(admissionDetails).where(eq(admissionDetails.admissionId, admissionId)).limit(1);
+  if (details?.frozenAt && ["frozen", "finalised", "credit_approved"].includes(details.status)) now = details.frozenAt;
   const stays = await tx.select().from(bedStays).where(eq(bedStays.admissionId, admissionId)).orderBy(asc(bedStays.startedAt));
   const charges = await tx.select().from(admissionCharges).where(eq(admissionCharges.admissionId, admissionId)).orderBy(asc(admissionCharges.createdAt));
   const payments = await tx
@@ -286,10 +289,17 @@ export async function admissionBill(tx: Tx, admissionId: string, now = new Date(
   };
 }
 
+/** A frozen or final bill takes no new charges until it is reopened (hospital discharge, phase 6). */
+export async function assertBillOpen(tx: Tx, admissionId: string) {
+  const [d] = await tx.select({ status: admissionDetails.billStatus }).from(admissionDetails).where(eq(admissionDetails.admissionId, admissionId)).limit(1);
+  if (d && ["frozen", "finalised", "credit_approved"].includes(d.status)) throw new AppError("The bill is frozen. Reopen it (needs approval) to change charges.");
+}
+
 export type ChargeInput = { kind: string; description: string; quantity: number; unitAmount: string };
 
 export async function addCharge(tx: Tx, clinicId: string, admissionId: string, input: ChargeInput, actorId: string) {
   const admission = await requireAdmission(tx, admissionId);
+  await assertBillOpen(tx, admissionId);
   const amount = fromMinor(toMinor(input.unitAmount) * input.quantity);
   const [row] = await tx.insert(admissionCharges).values({ clinicId, admissionId, kind: input.kind, description: input.description, quantity: input.quantity, unitAmount: input.unitAmount, amount, createdBy: actorId }).returning({ id: admissionCharges.id });
   return { id: row.id, patientId: admission.patientId };
@@ -297,6 +307,8 @@ export async function addCharge(tx: Tx, clinicId: string, admissionId: string, i
 
 /** A charge is never deleted: it is struck out, with the reason. */
 export async function voidCharge(tx: Tx, chargeId: string, reason: string, actorId: string) {
+  const [target] = await tx.select({ admissionId: admissionCharges.admissionId }).from(admissionCharges).where(eq(admissionCharges.id, chargeId)).limit(1);
+  if (target) await assertBillOpen(tx, target.admissionId);
   const [row] = await tx
     .update(admissionCharges)
     .set({ voidedAt: new Date(), voidedBy: actorId, voidReason: reason })
@@ -308,6 +320,7 @@ export async function voidCharge(tx: Tx, chargeId: string, reason: string, actor
 
 /** An automatic line from pharmacy or the lab. Nothing to do for an outpatient. */
 export async function addSourceCharge(tx: Tx, clinicId: string, admissionId: string, input: { kind: string; description: string; amount: string; sourceType: string; sourceId: string }, actorId: string) {
+  await assertBillOpen(tx, admissionId);
   await tx.insert(admissionCharges).values({ clinicId, admissionId, kind: input.kind, description: input.description, quantity: 1, unitAmount: input.amount, amount: input.amount, sourceType: input.sourceType, sourceId: input.sourceId, createdBy: actorId });
 }
 
@@ -332,12 +345,14 @@ export async function adjustBedStay(tx: Tx, stayId: string, input: { hours: numb
   const [stay] = await tx.select().from(bedStays).where(eq(bedStays.id, stayId)).limit(1);
   if (!stay) throw new AppError("Bed stay not found.");
   await requireAdmission(tx, stay.admissionId);
+  await assertBillOpen(tx, stay.admissionId);
   await tx.update(bedStays).set({ overrideHours: input.hours, overrideRate: input.rate, overrideReason: input.reason, overrideBy: actorId }).where(eq(bedStays.id, stayId));
   return { admissionId: stay.admissionId, bed: stay.bedLabel };
 }
 
 export async function setAdmissionDiscount(tx: Tx, admissionId: string, discount: string, reason: string, actorId: string, now = new Date()) {
   const admission = await requireAdmission(tx, admissionId);
+  await assertBillOpen(tx, admissionId);
   const bill = await admissionBill(tx, admissionId, now);
   if (toMinor(discount) > toMinor(bill!.totals.gross)) throw new AppError("The discount is more than the bill.");
   await tx.update(admissions).set({ discount, discountReason: reason, discountBy: actorId, updatedAt: new Date() }).where(eq(admissions.id, admissionId));

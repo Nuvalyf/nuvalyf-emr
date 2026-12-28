@@ -1,0 +1,15 @@
+Eye (right eye) - reference anatomy model for the 3D chart.
+
+Built from the approved eye prototype's procedural geometry, keeping only the
+structures a clinic marks: eyelids and margins, lashes, caruncle, lacrimal
+puncta, conjunctiva, cornea, sclera, iris, lens, ciliary body, drainage angle,
+retina (with fundus texture), macula, optic disc, choroid, the six
+extraocular muscles and the optic nerve.
+
+Units: metres (1 unit = 1000 mm). Origin: centre of the globe.
+Axes: +X nasal (the patient's left for a right eye), +Y superior, +Z anterior.
+Mesh names (Cornea, Retina, Medial_rectus, ...) are read by the eye profile
+in features/models3d/organ-profiles.ts. Draco-compressed.
+
+To replace the model, keep these mesh names, units and orientation; nothing
+else needs to change.
