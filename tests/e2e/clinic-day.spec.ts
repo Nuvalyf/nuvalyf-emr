@@ -279,7 +279,10 @@ test("Doctor is warned about the allergy, prescribes, orders a test and signs", 
   await page.getByRole("button", { name: "Order", exact: true }).click();
   await expect(page.getByText("Awaiting result")).toBeVisible();
 
-  await page.getByRole("button", { name: "Sign & finalise" }).click();
+  // The button is in the header and again at the end of the notes; either one signs.
+  const sign = page.getByRole("button", { name: "Sign & finalise" });
+  await expect(sign).toHaveCount(2);
+  await sign.last().click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Sign & finalise" }).click();
   await expect(page.getByText("Consultation signed")).toBeVisible();
   await expect(page.getByText(/This record can no longer be changed/)).toBeVisible();
