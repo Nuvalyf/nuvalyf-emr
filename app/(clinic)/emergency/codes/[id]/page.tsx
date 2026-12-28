@@ -17,7 +17,7 @@ export const metadata = { title: "Emergency code" };
 type Response = { userId: string; name: string; state: string; at: string };
 
 export default async function CodePage({ params }: { params: Promise<{ id: string }> }) {
-  const ctx = await requireClinic({ module: "inpatient" });
+  const ctx = await requireClinic({ module: "hms_emergency" });
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const ev = await withClinic({ clinicId: ctx.clinicId, userId: ctx.userId }, (tx) => getCode(tx, id));

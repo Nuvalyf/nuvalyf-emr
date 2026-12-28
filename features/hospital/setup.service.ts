@@ -9,7 +9,9 @@ import { bedCategories, bedDetails, beds, bedStays, hospitalLocations, payers, t
 import { AppError, pgError } from "@/lib/errors";
 import { getHospitalSettings, logEvent, patchHospitalSettings } from "./common.service";
 import { bedSuitsWard } from "./hospital-rules";
-import { wardTypeOf } from "./lists";
+import { FEATURE_MODULE, wardTypeOf } from "./lists";
+import { clinicModules } from "@/features/auth/clinic-modules.service";
+import type { ModuleKey } from "@/lib/access/modules";
 import { LOCATION_KINDS } from "@/lib/db/schema";
 
 const CHILD_KIND: Record<string, string> = { branch: "block", block: "floor", floor: "ward", ward: "room" };
@@ -312,6 +314,11 @@ export const listPayers = (tx: Tx) => tx.select().from(payers).orderBy(sql`${pay
 
 export type Check = { step: string; ok: boolean; blocking: boolean; text: string; href: string };
 
+/** The clinic's own switches, limited to what its plan includes. */
+export function planFeatures(features: Record<string, boolean>, modules: ReadonlySet<ModuleKey>): Record<string, boolean> {
+  return Object.fromEntries(Object.entries(features).map(([key, on]) => [key, on && (!FEATURE_MODULE[key] || modules.has(FEATURE_MODULE[key]))]));
+}
+
 /** The validation report: every "Cannot continue if" rule of the setup. */
 export async function setupChecks(tx: Tx, clinicId: string): Promise<Check[]> {
   const cfg = await getHospitalSettings(tx, clinicId);
@@ -331,7 +338,7 @@ export async function setupChecks(tx: Tx, clinicId: string): Promise<Check[]> {
   const levels = await tx.select({ locationId: wardItemLevels.locationId }).from(wardItemLevels);
   const payerRows = await tx.select().from(payers).where(eq(payers.isActive, true));
   const roleCount = (k: string) => staffRoles.find((r) => r.key === k)?.n ?? 0;
-  const f = cfg.features;
+  const f = planFeatures(cfg.features, await clinicModules(tx, clinicId));
   const p = cfg.profile;
 
   const checks: Check[] = [];

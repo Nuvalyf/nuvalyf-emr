@@ -10,11 +10,11 @@ import { TabNav } from "@/components/app/tabs";
 import { ConfirmAction } from "@/components/app/dialogs";
 import { SpecDialog } from "@/components/hospital/spec-form";
 import { AlertsPanel, CarePlanPanel, IcuPanel, IntakeOutputPanel, MarPanel, NotesPanel, OrdersPanel, VitalsPanel } from "@/components/hospital/chart-panels";
-import { can, requireClinic } from "@/lib/auth/clinic-session";
+import { can, hasModule, requireClinic } from "@/lib/auth/clinic-session";
 import { withClinic } from "@/lib/db";
 import { formatDateTime, formatRelative } from "@/lib/format";
 import { formatMoney, toMinor } from "@/lib/money";
-import { todayInTimeZone } from "@/lib/time";
+import { toZonedDateTime, todayInTimeZone } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { getClinicSettings } from "@/features/settings/settings.service";
 import { BILLING_MODE_LABELS, hoursText } from "@/features/inpatient/bed-billing-rules";
@@ -22,12 +22,13 @@ import { admissionBill, getAdmission } from "@/features/inpatient/inpatient.serv
 import { getSummary } from "@/features/inpatient/summary.service";
 import { getHospitalSettings, timeline } from "@/features/hospital/common.service";
 import { chartData } from "@/features/hospital/chart.service";
+import { bedBoardData } from "@/features/hospital/requests.service";
 import { clinicalStaff, localNow } from "@/features/hospital/staff-options";
 import { admissionTransfers, wardHeader } from "@/features/hospital/ward.service";
 import { raiseCodeAction } from "@/features/hospital/er.actions";
 import { addCareTeamAction, changeConsultantAction, recordConsentAction, removeCareTeamAction, requestTransferAction, wardFlagsAction } from "@/features/hospital/ward.actions";
 import { CONSENT_TYPES, ISOLATION_TYPES, ORDER_TYPES, PRIORITIES, TRANSFER_REASONS, TRANSFER_STATUS_LABELS, TRANSFER_TYPES, WARD_TYPE_OPTIONS, labelOf } from "@/features/hospital/lists";
-import { AdjustBedDialog, ChargeDialog, PaymentDialog, VoidChargeDialog } from "../InpatientForms";
+import { AdjustBedDialog, ChargeDialog, PaymentDialog, TransferDialog, VoidChargeDialog } from "../InpatientForms";
 import { dischargeView, CLEARANCE_PERMISSION } from "@/features/hospital/discharge.service";
 import { casesForAdmission } from "@/features/hospital/insurance.service";
 import {
@@ -46,6 +47,7 @@ import {
   unpaidDischargeAction,
 } from "@/features/hospital/discharge.actions";
 import { CASE_STATUS_LABELS, CLEARANCE_DEPARTMENTS, DISCHARGE_TYPES, DISCOUNT_REASONS, REFUND_REASONS } from "@/features/hospital/lists";
+import { BasicAdmission } from "./BasicAdmission";
 
 export const metadata = { title: "Patient chart" };
 
@@ -88,13 +90,19 @@ export default async function AdmissionPage({ params, searchParams }: { params: 
   const { id } = await params;
   const { tab: raw } = await searchParams;
   if (!z.uuid().safeParse(id).success) notFound();
+  // The ward chart and clearances below belong to the HMS inpatient module, which wins when both are on the plan.
+  if (!hasModule(ctx, "hms_inpatient")) return <BasicAdmission ctx={ctx} id={id} />;
   const today = todayInTimeZone(ctx.timezone);
+  const transfers = hasModule(ctx, "hms_transfers");
+  const approvals = hasModule(ctx, "hms_approvals");
+  const tabs = TABS.filter(([k]) => k !== "transfers" || transfers);
+  const changeBed = !transfers && can(ctx, "inpatient:admit");
   const data = await withClinic({ clinicId: ctx.clinicId, userId: ctx.userId }, async (tx) => {
     const admission = await getAdmission(tx, id, today);
     if (!admission) return null;
     const header = await wardHeader(tx, ctx.clinicId, id, today);
     if (!header) return null;
-    const tab = TABS.find(([k]) => k === raw)?.[0] ?? (header.isIcu ? "icu" : "overview");
+    const tab = tabs.find(([k]) => k === raw)?.[0] ?? (header.isIcu ? "icu" : "overview");
     const chart = await chartData(tx, { admissionId: id, erVisitId: header.details.erVisitId });
     const last = chart.vitals.find((v) => !v.enteredInError && !v.unableReason);
     return {
@@ -109,6 +117,7 @@ export default async function AdmissionPage({ params, searchParams }: { params: 
       transfers: tab === "transfers" || tab === "overview" ? await admissionTransfers(tx, id) : [],
       insuranceCases: tab === "overview" ? await casesForAdmission(tx, id) : [],
       events: tab === "timeline" ? await timeline(tx, { admissionId: id }) : [],
+      board: changeBed ? await bedBoardData(tx, ctx.clinicId, today) : [],
       staff: await clinicalStaff(tx),
       cfg: await getHospitalSettings(tx, ctx.clinicId),
       currency: (await getClinicSettings(tx, ctx.clinicId)).currency,
@@ -169,7 +178,14 @@ export default async function AdmissionPage({ params, searchParams }: { params: 
           actions={
             <>
               <StatusBadge tone={admitted ? "accent" : "neutral"}>{admitted ? "Admitted" : "Discharged"}</StatusBadge>
-              {admitted && doctor && !header.openTransfer && (
+              {admitted && changeBed && !["discharge_ordered", "discharged"].includes(header.stage) && (
+                <TransferDialog
+                  admissionId={id}
+                  now={toZonedDateTime(new Date(), ctx.timezone)}
+                  beds={data.board.filter((b) => b.status === "vacant_ready").map((b) => ({ value: b.id, label: `${b.ward} / ${b.code} · ${b.category} · ${money(b.dailyRate)} a day` }))}
+                />
+              )}
+              {admitted && transfers && doctor && !header.openTransfer && (
                 <SpecDialog
                   label={<><ArrowRightLeft className="h-4 w-4" /> Transfer</>}
                   title="Transfer order"
@@ -190,7 +206,7 @@ export default async function AdmissionPage({ params, searchParams }: { params: 
                   successMessage="Transfer requested"
                 />
               )}
-              {admitted && (
+              {admitted && hasModule(ctx, "hms_emergency") && (
                 <SpecDialog
                   label={<><Siren className="h-4 w-4" /> Code</>}
                   variant="danger"
@@ -214,7 +230,7 @@ export default async function AdmissionPage({ params, searchParams }: { params: 
         {flags}
       </div>
 
-      <TabNav tabs={TABS.filter(([k]) => k !== "icu" || header.isIcu || chart.icu.length > 0 || tab === "icu").map(([key, label]) => ({ key, label, href: `/inpatient/${id}?tab=${key}`, badge: key === "mar" && dueDoses.length ? <span className="ml-1 rounded-full bg-amber-100 px-1.5 text-xs text-amber-800">{dueDoses.length}</span> : undefined }))} active={tab} label="Chart sections" />
+      <TabNav tabs={tabs.filter(([k]) => k !== "icu" || header.isIcu || chart.icu.length > 0 || tab === "icu").map(([key, label]) => ({ key, label, href: `/inpatient/${id}?tab=${key}`, badge: key === "mar" && dueDoses.length ? <span className="ml-1 rounded-full bg-amber-100 px-1.5 text-xs text-amber-800">{dueDoses.length}</span> : undefined }))} active={tab} label="Chart sections" />
 
       {tab === "overview" && (
         <div className="grid gap-6 lg:grid-cols-[1fr_22rem]">
@@ -336,7 +352,7 @@ export default async function AdmissionPage({ params, searchParams }: { params: 
                 ]}
               />
             </Panel>
-            {data.transfers.filter((t) => !["completed", "rejected", "cancelled"].includes(t.status)).map((t) => (
+            {transfers && data.transfers.filter((t) => !["completed", "rejected", "cancelled"].includes(t.status)).map((t) => (
               <Panel key={t.id} title="Transfer in progress" actions={<ButtonLink href={`/transfers/${t.id}`} variant="ghost" size="sm">Open</ButtonLink>}>
                 <p className="text-sm">
                   {labelOf(TRANSFER_TYPES, t.transferType)} · {TRANSFER_STATUS_LABELS[t.status]}
@@ -426,7 +442,7 @@ export default async function AdmissionPage({ params, searchParams }: { params: 
           balance={bill.balance}
           balanceText={money(bill.totals.balance.replace("-", ""))}
           today={today}
-          can={{ doctor: can(ctx, "discharge:sign"), bill: canBill, nurse, boss: can(ctx, "approval:decide"), perms: Object.fromEntries(Object.entries(CLEARANCE_PERMISSION).map(([k, v]) => [k, can(ctx, v)])) }}
+          can={{ doctor: can(ctx, "discharge:sign"), bill: canBill, nurse, boss: can(ctx, "approval:decide"), approvals, adjust: canAdjust, perms: Object.fromEntries(Object.entries(CLEARANCE_PERMISSION).map(([k, v]) => [k, can(ctx, v)])) }}
         />
       )}
 
@@ -482,7 +498,7 @@ export default async function AdmissionPage({ params, searchParams }: { params: 
                     { key: "qty", header: "Qty", align: "right", hideOnMobile: true, cell: (c) => c.quantity },
                     { key: "amount", header: "Amount", align: "right", cell: (c) => <span className={cn("font-medium tabular-nums", c.voidedAt && "text-zinc-400 line-through")}>{money(c.amount)}</span> },
                     ...(canAdjust && !billLocked ? [{ key: "void", header: "", align: "right" as const, cell: (c: (typeof bill.charges)[number]) => (c.voidedAt ? <span className="text-xs text-zinc-500">{c.voidReason}</span> : <VoidChargeDialog chargeId={c.id} label={c.description} />) }] : []),
-                    ...(!canAdjust && canBill && !billLocked ? [{ key: "cancel", header: "", align: "right" as const, cell: (c: (typeof bill.charges)[number]) => (c.voidedAt ? <span className="text-xs text-zinc-500">{c.voidReason}</span> : <SpecDialog label="Request cancel" variant="ghost" title={`Cancel ${c.description}`} description="Goes to the approvals inbox." action={chargeCancelRequestAction} hidden={{ chargeId: c.id }} fields={[{ name: "reason", label: "Reason", type: "select", options: REFUND_REASONS, required: true }]} successMessage="Sent for approval" />) }] : []),
+                    ...(approvals && !canAdjust && canBill && !billLocked ? [{ key: "cancel", header: "", align: "right" as const, cell: (c: (typeof bill.charges)[number]) => (c.voidedAt ? <span className="text-xs text-zinc-500">{c.voidReason}</span> : <SpecDialog label="Request cancel" variant="ghost" title={`Cancel ${c.description}`} description="Goes to the approvals inbox." action={chargeCancelRequestAction} hidden={{ chargeId: c.id }} fields={[{ name: "reason", label: "Reason", type: "select", options: REFUND_REASONS, required: true }]} successMessage={approvals ? "Sent for approval" : "Done"} />) }] : []),
                   ]}
                 />
               </Panel>
@@ -518,12 +534,12 @@ export default async function AdmissionPage({ params, searchParams }: { params: 
                 </dl>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {canBill && <PaymentDialog admissionId={id} balance={bill.totals.balance} discharged={!admitted} />}
-                  {canBill && !billLocked && (
+                  {(approvals || canAdjust) && canBill && !billLocked && (
                     <SpecDialog
                       label="Discount"
                       variant="secondary"
                       title="Discount"
-                      description={`Up to ${money(String(data.cfg.rules.discountLimit))} is applied at once by staff who can adjust bills; more goes to the approvals inbox.`}
+                      description={approvals ? `Up to ${money(String(data.cfg.rules.discountLimit))} is applied at once by staff who can adjust bills; more goes to the approvals inbox.` : "Applied at once."}
                       action={discountRequestAction}
                       hidden={{ admissionId: id }}
                       fields={[
@@ -537,8 +553,8 @@ export default async function AdmissionPage({ params, searchParams }: { params: 
                     <SpecDialog
                       label="Refund"
                       variant="secondary"
-                      title="Request refund"
-                      description="Goes to the approvals inbox; the refund is recorded when approved."
+                      title={approvals ? "Request refund" : "Refund"}
+                      description={approvals ? "Goes to the approvals inbox; the refund is recorded when approved." : "Recorded at once."}
                       action={refundRequestAction}
                       hidden={{ admissionId: id }}
                       fields={[
@@ -546,12 +562,12 @@ export default async function AdmissionPage({ params, searchParams }: { params: 
                         { name: "method", label: "Mode", type: "select", required: true, defaultValue: "cash", options: [{ value: "cash", label: "Cash" }, { value: "upi", label: "UPI" }, { value: "card", label: "Card" }, { value: "bank", label: "Bank transfer" }, { value: "cheque", label: "Cheque" }] },
                         { name: "reason", label: "Reason", type: "select", options: REFUND_REASONS, required: true },
                       ]}
-                      successMessage="Sent for approval"
+                      successMessage={approvals ? "Sent for approval" : "Done"}
                     />
                   )}
-                  {canBill && !billLocked && (admitted ? data.discharge.details.stage === "discharge_ordered" : true) && <ConfirmAction action={freezeBillAction} input={{ admissionId: id }} trigger="Freeze bill" title="Freeze the bill" description="Bed charges stop now and room-rent GST is added. No new charges without reopening (which needs approval)." variant="secondary" />}
+                  {canBill && !billLocked && (admitted ? data.discharge.details.stage === "discharge_ordered" : true) && <ConfirmAction action={freezeBillAction} input={{ admissionId: id }} trigger="Freeze bill" title="Freeze the bill" description="Bed charges stop now and room-rent GST is added. No new charges without reopening." variant="secondary" />}
                   {canBill && billStatus === "frozen" && <ConfirmAction action={finaliseBillAction} input={{ admissionId: id }} trigger="Final bill" title="Finalise the bill" description="The final bill is issued. Collect the balance, refund the excess, or request approval for an unpaid discharge." />}
-                  {canBill && billLocked && <SpecDialog label="Reopen" variant="ghost" title="Reopen the bill" description="Goes to the approvals inbox." action={reopenBillAction} hidden={{ admissionId: id }} fields={[{ name: "reason", label: "Reason", type: "select", options: REFUND_REASONS, required: true }]} successMessage="Sent for approval" />}
+                  {canBill && billLocked && (approvals || canAdjust) && <SpecDialog label="Reopen" variant="ghost" title="Reopen the bill" description={approvals ? "Goes to the approvals inbox." : "Applied at once."} action={reopenBillAction} hidden={{ admissionId: id }} fields={[{ name: "reason", label: "Reason", type: "select", options: REFUND_REASONS, required: true }]} successMessage={approvals ? "Sent for approval" : "Done"} />}
                   <a href={`/inpatient/${id}/bill`} target="_blank" rel="noopener" className={buttonClass("secondary", "sm")}>
                     <FileDown className="h-4 w-4" /> {admitted ? "Interim bill" : "Final bill"}
                   </a>
@@ -619,7 +635,7 @@ type DischargeProps = {
   balance: number;
   balanceText: string;
   today: string;
-  can: { doctor: boolean; bill: boolean; nurse: boolean; boss: boolean; perms: Record<string, boolean> };
+  can: { doctor: boolean; bill: boolean; nurse: boolean; boss: boolean; approvals: boolean; adjust: boolean; perms: Record<string, boolean> };
 };
 
 function DischargeTab({ id, tz, admitted, view, billStatus, balance, balanceText, today, can: allowed }: DischargeProps) {
@@ -724,9 +740,9 @@ function DischargeTab({ id, tz, admitted, view, billStatus, balance, balanceText
               { label: balance < 0 ? "To refund" : "Balance", value: balanceText },
             ]}
           />
-          {allowed.bill && billStatus === "finalised" && balance > 0 && (
+          {allowed.bill && (allowed.approvals || allowed.adjust) && billStatus === "finalised" && balance > 0 && (
             <div className="mt-4">
-              <SpecDialog label="Request unpaid discharge" variant="ghost" title="Discharge with balance unpaid" description="Goes to the approvals inbox." action={unpaidDischargeAction} hidden={{ admissionId: id }} fields={[{ name: "reason", label: "Reason", required: true }]} successMessage="Sent for approval" />
+              <SpecDialog label={allowed.approvals ? "Request unpaid discharge" : "Allow unpaid discharge"} variant="ghost" title="Discharge with balance unpaid" description={allowed.approvals ? "Goes to the approvals inbox." : "Applied at once: the patient can leave with the balance unpaid."} action={unpaidDischargeAction} hidden={{ admissionId: id }} fields={[{ name: "reason", label: "Reason", required: true }]} successMessage={allowed.approvals ? "Sent for approval" : "Done"} />
             </div>
           )}
         </Panel>

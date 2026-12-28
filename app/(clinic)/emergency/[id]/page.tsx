@@ -9,7 +9,7 @@ import { ConfirmAction } from "@/components/app/dialogs";
 import { AutoRefresh } from "@/components/app/auto-refresh";
 import { SpecDialog, type FieldSpec } from "@/components/hospital/spec-form";
 import { AlertsPanel, CarePlanPanel, IntakeOutputPanel, MarPanel, NotesPanel, OrdersPanel, VitalsPanel, vitalsFieldSpecs } from "@/components/hospital/chart-panels";
-import { can, requireClinic } from "@/lib/auth/clinic-session";
+import { can, hasModule, requireClinic } from "@/lib/auth/clinic-session";
 import { withClinic } from "@/lib/db";
 import { formatDateTime } from "@/lib/format";
 import { formatMoney } from "@/lib/money";
@@ -79,7 +79,7 @@ const SCREEN = [
 ];
 
 export default async function ErVisitPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ tab?: string }> }) {
-  const ctx = await requireClinic({ permission: "er:read", module: "inpatient" });
+  const ctx = await requireClinic({ permission: "er:read", module: "hms_emergency" });
   const { id } = await params;
   const { tab: raw } = await searchParams;
   const tab = TABS.find(([k]) => k === raw)?.[0] ?? "summary";
@@ -160,7 +160,7 @@ export default async function ErVisitPage({ params, searchParams }: { params: Pr
         ]}
       />,
     );
-  if (open && doctor && v.status !== "disposition_decided") actions.push(<SpecDialog key="disp" label="Disposition" variant="primary" title="Disposition decision" action={dispositionAction} hidden={{ id }} wide fields={dispositionFields(now, assessment?.diagnosis)} navigateTo={`/emergency/${id}?tab=disposition`} />);
+  if (open && doctor && v.status !== "disposition_decided") actions.push(<SpecDialog key="disp" label="Disposition" variant="primary" title="Disposition decision" action={dispositionAction} hidden={{ id }} wide fields={dispositionFields(now, hasModule(ctx, "hms_requests"), assessment?.diagnosis)} navigateTo={`/emergency/${id}?tab=disposition`} />);
   if (v.status === "disposition_decided" && v.disposition !== "admit") actions.push(<SpecDialog key="exit" label="Complete exit" variant="primary" title="Complete ER exit" action={completeExitAction} hidden={{ id }} fields={[{ name: "exitAt", label: "Exit time", type: "datetime", required: true, defaultValue: now, max: now }, { name: "escort", label: "Escort / handed to" }, { name: "belongings", label: "Belongings handed over", type: "textarea" }]} />);
   if (open && !v.assessedAt) actions.push(<ConfirmAction key="lwbs" action={lwbsAction} input={{ id }} trigger="Left without being seen" title="Mark as left without being seen?" description="Use when the patient left before a doctor saw them. The visit closes." destructive variant="ghost" />);
   actions.push(<SpecDialog key="code" label={<><AlertOctagon className="h-4 w-4" /> Code</>} variant="danger-outline" title="Raise an emergency code" action={raiseCodeAction} hidden={{ erVisitId: id }} navigateTo="/emergency/codes/{id}" fields={[{ name: "codeKey", label: "Code", type: "select", required: true, options: cfg.codes.map((c) => ({ value: c.key, label: c.name })) }, { name: "location", label: "Location", required: true, defaultValue: v.bay ? `ER bay ${v.bay}` : "ER" }]} />);
@@ -410,9 +410,9 @@ export default async function ErVisitPage({ params, searchParams }: { params: Pr
   );
 }
 
-function dispositionFields(now: string, diagnosis?: string): FieldSpec[] {
-  return [
-    { name: "decision", label: "Decision", type: "select", options: DISPOSITIONS.filter((d) => d.value !== "lwbs"), required: true, half: true },
+function dispositionFields(now: string, admits: boolean, diagnosis?: string): FieldSpec[] {
+  const fields: FieldSpec[] = [
+    { name: "decision", label: "Decision", type: "select", options: DISPOSITIONS.filter((d) => d.value !== "lwbs" && (admits || d.value !== "admit")), required: true, half: true },
     { name: "diagnosis", label: "Diagnosis", required: true, defaultValue: diagnosis, half: true },
     { name: "condition", label: "Condition", type: "select", options: CONDITIONS_AT_DISCHARGE, half: true },
     { name: "instructions", label: "Instructions / advice", type: "textarea" },
@@ -424,4 +424,6 @@ function dispositionFields(now: string, diagnosis?: string): FieldSpec[] {
     { name: "deathAt", label: "Death: time", type: "datetime", max: now, half: true },
     { name: "lamaFormSigned", label: "LAMA form", type: "checkbox", placeholder: "LAMA form signed by the patient or relative" },
   ];
+  // Admitting from the ER raises an admission request.
+  return admits ? fields : fields.filter((f) => !String(f.label).startsWith("Admit:"));
 }

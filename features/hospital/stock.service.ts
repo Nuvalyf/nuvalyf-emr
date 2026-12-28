@@ -449,9 +449,11 @@ export async function submitCount(tx: Tx, clinicId: string, id: string, input: {
     await tx.update(wardStockCounts).set({ status: "approved", lines, submittedAt: new Date() }).where(eq(wardStockCounts.id, id));
     return { approval: false };
   }
+  // Saved first: applying the adjustment reads the counted lines back.
+  await tx.update(wardStockCounts).set({ status: "submitted", lines, submittedAt: new Date() }).where(eq(wardStockCounts.id, id));
   const a = await requestApproval(tx, clinicId, { kind: "count_adjustment", subjectType: "stock_count", subjectId: id, title: `Stock count: ${diffs.length} difference(s)`, reason: diffs.map((d) => `${d.label}: ${d.system} → ${d.counted} (${labelOf(COUNT_REASONS, d.reason!)})`).join("; ").slice(0, 300), href: "/ward-stock?tab=counts" }, actorId);
-  await tx.update(wardStockCounts).set({ status: "submitted", lines, submittedAt: new Date(), approvalId: a.id }).where(eq(wardStockCounts.id, id));
-  return { approval: true };
+  await tx.update(wardStockCounts).set({ approvalId: a.id }).where(eq(wardStockCounts.id, id));
+  return { approval: !a.applied };
 }
 
 onApproved("count_adjustment", async (tx, clinicId, approval, actorId) => {

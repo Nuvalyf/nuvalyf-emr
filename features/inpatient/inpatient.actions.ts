@@ -24,7 +24,9 @@ import {
 } from "./inpatient.service";
 import { draftSummary, saveSummary, signSummary } from "./summary.service";
 import { afterPayment, syncDoctorClearance } from "@/features/hospital/discharge.service";
-import { can } from "@/lib/auth/clinic-session";
+import { assertBedUsable, ensureDetailsForAdmission } from "@/features/hospital/requests.service";
+import { setBedStatus } from "@/features/hospital/common.service";
+import { can, hasModule } from "@/lib/auth/clinic-session";
 import { AppError } from "@/lib/errors";
 
 const MODULE = "inpatient" as const;
@@ -56,7 +58,7 @@ export const saveBedCategoryAction = clinicAction(
   {
     name: "inpatient.saveCategory",
     permission: "settings:manage",
-    module: MODULE,
+    module: ["inpatient", "hospital"],
     schema: z.object({ id: optionalId, name: requiredText(80, "Name"), dailyRate: requiredMoney("The daily rate") }),
   },
   async ({ session, db, audit }, { id, ...input }) =>
@@ -98,7 +100,13 @@ export const admitPatientAction = clinicAction(
   },
   async ({ session, db, audit }, input) =>
     db(async (tx) => {
+      const hospital = hasModule(session, "hms_inpatient");
+      if (hospital) await assertBedUsable(tx, session.clinicId, input.bedId);
       const row = await admitPatient(tx, session.clinicId, { ...input, admittedAt: zonedTimeToUtc(input.date, input.time, session.timezone) }, session.userId, todayInTimeZone(session.timezone));
+      if (hospital) {
+        await ensureDetailsForAdmission(tx, session.clinicId, row.id);
+        await setBedStatus(tx, session.clinicId, input.bedId, "occupied", session.userId);
+      }
       await audit(tx, { action: "PATIENT_ADMITTED", targetType: "admission", targetId: row.id, patientId: input.patientId, details: { number: row.number } });
       return row;
     }),
@@ -108,7 +116,13 @@ export const transferBedAction = clinicAction(
   { name: "inpatient.transfer", permission: "inpatient:admit", module: MODULE, schema: z.object({ admissionId: idField, bedId: idField, date, time }) },
   async ({ session, db, audit }, input) =>
     db(async (tx) => {
+      const hospital = hasModule(session, "hms_inpatient");
+      if (hospital) await assertBedUsable(tx, session.clinicId, input.bedId);
       const row = await transferBed(tx, session.clinicId, input.admissionId, input.bedId, zonedTimeToUtc(input.date, input.time, session.timezone));
+      if (hospital) {
+        await setBedStatus(tx, session.clinicId, row.fromBedId, "cleaning", session.userId, { reason: "Patient moved to another bed" });
+        await setBedStatus(tx, session.clinicId, input.bedId, "occupied", session.userId);
+      }
       await audit(tx, { action: "PATIENT_BED_CHANGED", targetType: "admission", targetId: input.admissionId, patientId: row.patientId, details: { from: row.from, to: row.to } });
     }),
 );
@@ -117,6 +131,7 @@ export const dischargePatientAction = clinicAction(
   { name: "inpatient.discharge", permission: "inpatient:admit", module: MODULE, schema: z.object({ admissionId: idField, date, time }) },
   async ({ session, db, audit }, input) =>
     db(async (tx) => {
+      if (hasModule(session, "hms_inpatient")) throw new AppError("Use the Discharge tab: this hospital clears each department first.");
       const row = await dischargePatient(tx, input.admissionId, zonedTimeToUtc(input.date, input.time, session.timezone), session.userId);
       await audit(tx, { action: "PATIENT_DISCHARGED", targetType: "admission", targetId: input.admissionId, patientId: row.patientId, details: { number: row.number } });
     }),
@@ -193,8 +208,8 @@ export const recordPaymentAction = clinicAction(
   },
   async ({ session, db, audit }, { admissionId, ...input }) =>
     db(async (tx) => {
-      // A refund needs a second person: it goes through the approvals inbox unless an approver records it.
-      if (input.kind === "refund" && !can(session, "approval:decide")) throw new AppError("Refunds go to the approvals inbox: use Refund on the bill.");
+      // With the approvals inbox, a refund needs a second person: it goes through the approvals inbox unless an approver records it.
+      if (hasModule(session, "hms_inpatient") && hasModule(session, "hms_approvals") && input.kind === "refund" && !can(session, "approval:decide")) throw new AppError("Refunds go to the approvals inbox: use Refund on the bill.");
       const row = await recordAdmissionPayment(tx, session.clinicId, admissionId, input, session.userId, todayInTimeZone(session.timezone));
       await afterPayment(tx, admissionId, session.userId);
       if (!row.replayed) {

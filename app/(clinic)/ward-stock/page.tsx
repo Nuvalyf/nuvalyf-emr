@@ -6,7 +6,7 @@ import { StatusBadge, type BadgeTone } from "@/components/app/status-badge";
 import { TabNav } from "@/components/app/tabs";
 import { ConfirmAction } from "@/components/app/dialogs";
 import { SpecDialog, type FieldSpec } from "@/components/hospital/spec-form";
-import { can, requireClinic } from "@/lib/auth/clinic-session";
+import { can, hasModule, requireClinic } from "@/lib/auth/clinic-session";
 import { withClinic } from "@/lib/db";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { formatMoney } from "@/lib/money";
@@ -78,7 +78,7 @@ const MED_LABEL: Record<string, string> = { requested: "Requested", issued: "Iss
 const MOVE_LABEL: Record<string, string> = { receive: "Received", use: "Used", return: "Returned", adjust: "Count adjustment", transfer_out: "Sent out", transfer_in: "Received in", damage: "Written off", issue: "Issued", patient_return: "Patient return" };
 
 export default async function WardStockPage({ searchParams }: { searchParams: Promise<{ tab?: string; store?: string }> }) {
-  const ctx = await requireClinic({ permission: "wardstock:use", module: "inpatient" });
+  const ctx = await requireClinic({ permission: "wardstock:use", module: "hms_stock" });
   const sp = await searchParams;
   const tab = TABS.some((t) => t.key === sp.tab) ? sp.tab! : "stock";
   const today = todayInTimeZone(ctx.timezone);
@@ -154,7 +154,7 @@ export default async function WardStockPage({ searchParams }: { searchParams: Pr
       <SpecDialog label="Return" title="Return to store" action={returnStockAction} fields={[{ name: "batchId", label: "Batch", type: "select", options: batchOpts, required: true }, { name: "quantity", label: "Quantity", type: "number", required: true, min: 1, half: true }, { name: "reason", label: "Reason", type: "select", options: RETURN_REASONS, required: true, half: true }, { name: "toLocationId", label: "Back to store", type: "select", options: branchOpts, defaultValue: branchOpts[0]?.value, hint: "Unused stock goes back on the store's shelf." }, { name: "note", label: "Note" }]} />
       {manage && <SpecDialog label="Transfer" title="Branch-to-branch transfer" action={raiseIndentAction} hidden={{ kind: "branch" }} wide fields={[{ name: "fromLocationId", label: "To (asking store)", type: "select", options: storeOpts, required: true, half: true }, { name: "toLocationId", label: "From (sending store)", type: "select", options: storeOpts, required: true, half: true }, { name: "priority", label: "Priority", type: "select", options: INDENT_PRIORITIES, required: true, defaultValue: "routine" }, ...lineFields, { name: "note", label: "Note" }]} />}
       <SpecDialog label="Start count" title="Start a stock count" description="Freezes what the system thinks is on the shelf; count and enter the real numbers." action={startCountAction} navigateTo="/ward-stock?tab=counts" fields={[{ name: "locationId", label: "Store", type: "select", options: storeOpts, required: true, defaultValue: data.store }]} />
-      <SpecDialog label="Report damage" title="Report damage or loss" description="Goes to an administrator to approve the write-off." danger action={damageAction} fields={[{ name: "batchId", label: "Batch", type: "select", options: batchOpts, required: true }, { name: "quantity", label: "Quantity", type: "number", required: true, min: 1, half: true }, { name: "reason", label: "Reason", type: "select", options: COUNT_REASONS, required: true, half: true }, { name: "note", label: "Note" }]} />
+      <SpecDialog label="Report damage" title="Report damage or loss" description={hasModule(ctx, "hms_approvals") ? "Goes to an administrator to approve the write-off." : "Written off at once."} danger action={damageAction} fields={[{ name: "batchId", label: "Batch", type: "select", options: batchOpts, required: true }, { name: "quantity", label: "Quantity", type: "number", required: true, min: 1, half: true }, { name: "reason", label: "Reason", type: "select", options: COUNT_REASONS, required: true, half: true }, { name: "note", label: "Note" }]} />
     </div>
   );
 
@@ -253,7 +253,7 @@ export default async function WardStockPage({ searchParams }: { searchParams: Pr
       )}
 
       {tab === "counts" && (
-        <Panel flush description="Differences need a reason; an administrator approves the adjustment in the approvals inbox.">
+        <Panel flush description={hasModule(ctx, "hms_approvals") ? "Differences need a reason; an administrator approves the adjustment in the approvals inbox." : "Differences need a reason; stock is adjusted when the count is submitted."}>
           <DataTable
             rows={data.counts}
             rowKey={(c) => c.id}

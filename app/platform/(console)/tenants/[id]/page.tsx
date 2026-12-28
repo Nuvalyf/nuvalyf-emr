@@ -83,9 +83,9 @@ export default async function ClinicDetailPage({ params }: { params: Promise<{ i
             {clinic.modules.length === 0 ? (
               <span className="text-sm text-zinc-500">Core features only</span>
             ) : (
-              clinic.modules.filter(isModuleKey).map((m) => (
+              clinic.modules.filter(isModuleKey).filter((m) => MODULES[m].offered).map((m) => (
                 <StatusBadge key={m} tone="accent">
-                  {MODULES[m].name}
+                  {MODULES[m].group.toUpperCase()} · {MODULES[m].name}
                 </StatusBadge>
               ))
             )}

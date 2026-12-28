@@ -14,7 +14,7 @@ export const metadata = { title: "Gate pass" };
 
 /** Printed when the patient leaves; security checks it at the gate. */
 export default async function GatePassPage({ params }: { params: Promise<{ id: string }> }) {
-  const ctx = await requireClinic({ permission: "inpatient:read", module: "inpatient" });
+  const ctx = await requireClinic({ permission: "inpatient:read", module: "hms_inpatient" });
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const data = await withClinic({ clinicId: ctx.clinicId, userId: ctx.userId }, async (tx) => {

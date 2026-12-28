@@ -6,6 +6,8 @@ import { and, desc, eq, inArray, isNull, or, sql } from "drizzle-orm";
 import type { Tx } from "@/lib/db";
 import { bedDetails, beds, hospitalEvents, hospitalSettings, housekeepingTasks, notificationReads, notifications, users } from "@/lib/db/schema";
 import { AppError } from "@/lib/errors";
+import { clinicModules } from "@/features/auth/clinic-modules.service";
+import type { ModuleKey } from "@/lib/access/modules";
 import { nextCounter } from "@/features/patients/patients.service";
 import { fiscalYear } from "@/features/pharmacy/numbering";
 import { CLEANING_CHECKLIST, DEFAULT_EMERGENCY_CODES, FEATURE_KEYS, TERMINAL_CHECKLIST, type BedStatus } from "./lists";
@@ -133,9 +135,25 @@ export async function timeline(tx: Tx, filter: { erVisitId?: string; admissionId
 
 export type NotifyInput = { title: string; body?: string; href?: string; priority?: "critical" | "high" | "normal"; userId?: string | null; permission?: Permission | null };
 
+/** The module each linked page belongs to, longest path first. */
+const LINK_MODULES: [string, ModuleKey][] = [
+  ["/inpatient/requests", "hms_requests"],
+  ["/approvals", "hms_approvals"],
+  ["/beds", "hms_beds"],
+  ["/emergency", "hms_emergency"],
+  ["/housekeeping", "hms_housekeeping"],
+  ["/insurance", "hms_insurance"],
+  ["/nursing", "hms_nursing"],
+  ["/transfers", "hms_transfers"],
+  ["/ward-stock", "hms_stock"],
+];
+
 export async function notify(tx: Tx, clinicId: string, n: NotifyInput) {
   if (!n.userId && !n.permission) return;
-  await tx.insert(notifications).values({ clinicId, userId: n.userId ?? null, permission: n.permission ?? null, title: n.title, body: n.body ?? null, href: n.href ?? null, priority: n.priority ?? "normal" });
+  const needs = n.href ? LINK_MODULES.find(([path]) => n.href!.startsWith(path))?.[1] : undefined;
+  // Told all the same, but never sent to a page the plan leaves out.
+  const href = needs && !(await clinicModules(tx, clinicId)).has(needs) ? null : (n.href ?? null);
+  await tx.insert(notifications).values({ clinicId, userId: n.userId ?? null, permission: n.permission ?? null, title: n.title, body: n.body ?? null, href, priority: n.priority ?? "normal" });
 }
 
 /** Notifications for a person: their own plus those for a permission they hold. */
@@ -189,6 +207,8 @@ export async function setBedStatus(
   actorId: string | null,
   extra: { reason?: string | null; reservedFor?: string | null; reservedUntil?: Date | null; text?: string; cleaning?: "turnover" | "terminal" } = {},
 ) {
+  // Without housekeeping nobody verifies a cleaning, so the bed is ready at once.
+  if (status === "cleaning" && !(await clinicModules(tx, clinicId)).has("hms_housekeeping")) status = "vacant_ready";
   const before = await ensureBedDetails(tx, clinicId, bedId);
   await tx
     .update(bedDetails)

@@ -27,7 +27,12 @@ The administrator must change the password at first sign-in. If the button reads
 
 ## Plans and modules
 
-A plan decides which optional modules a clinic gets: **Pharmacy**, **Lab**, **WhatsApp messaging**, **Reports** and **Analytics** (Analytics needs Reports). Patients, appointments, the queue, consultations, prescriptions, billing and the audit trail are always included.
+A plan decides which optional modules a clinic gets, in two sections:
+
+- **CMS**: Pharmacy, Lab, Inpatient, WhatsApp messaging, Reports, Analytics (needs Reports) and 3D organ models. Patients, appointments, the queue, consultations, prescriptions, billing and the audit trail are always included.
+- **HMS**: one tick box each for Inpatient (hospital), Emergency, Bed board, Admission requests, Nursing, Transfers, Insurance desk, Ward stock, Housekeeping and Approvals. Bed board, Admission requests, Nursing, Transfers and Insurance desk need the hospital Inpatient, which is ticked with them.
+
+If both Inpatient boxes are ticked, the clinic gets the HMS one. When a module is left out, its step is skipped: without Housekeeping a freed bed is vacant at once, without Approvals a discount or refund is applied at once by staff allowed to change bills, and without the Insurance desk or Ward stock a discharge does not wait for them.
 
 - **Plans → New plan:** enter a name and description, tick the modules, click **Create plan**.
 - **Edit** a plan to change its modules. Changes apply to every clinic on that plan straight away. Untick **Available for new assignments** to retire a plan; clinics already on it keep it.

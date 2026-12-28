@@ -254,6 +254,7 @@ export function CheckboxCard({
   label,
   description,
   defaultChecked,
+  checked,
   disabled,
   onCheckedChange,
 }: {
@@ -262,6 +263,8 @@ export function CheckboxCard({
   label: string;
   description?: string;
   defaultChecked?: boolean;
+  /** Controlled by the parent, with onCheckedChange. */
+  checked?: boolean;
   disabled?: boolean;
   onCheckedChange?: (checked: boolean) => void;
 }) {
@@ -276,7 +279,7 @@ export function CheckboxCard({
         type="checkbox"
         name={name}
         value={value}
-        defaultChecked={defaultChecked}
+        {...(checked === undefined ? { defaultChecked } : { checked })}
         disabled={disabled}
         onChange={onCheckedChange ? (e) => onCheckedChange(e.target.checked) : undefined}
         className="mt-0.5 h-4 w-4 shrink-0 rounded border-zinc-300 accent-(--accent-solid)"

@@ -33,7 +33,7 @@ const TABS = [
 ] as const;
 
 export default async function InsuranceDeskPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
-  const ctx = await requireClinic({ permission: "insurance:manage", module: "inpatient" });
+  const ctx = await requireClinic({ permission: "insurance:manage", module: "hms_insurance" });
   const { tab: raw } = await searchParams;
   const tab = TABS.some((t) => t.key === raw) ? raw! : "eligibility";
   const data = await withClinic({ clinicId: ctx.clinicId, userId: ctx.userId }, async (tx) => {

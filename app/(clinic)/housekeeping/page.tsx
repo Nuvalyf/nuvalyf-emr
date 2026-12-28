@@ -34,7 +34,7 @@ const TABS = [
 const TONE: Record<string, BadgeTone> = { pending: "warning", assigned: "info", in_progress: "accent", completed: "info", verified: "success", rework: "danger" };
 
 export default async function HousekeepingPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
-  const ctx = await requireClinic({ module: "inpatient" });
+  const ctx = await requireClinic({ module: "hms_housekeeping" });
   const { tab: raw } = await searchParams;
   const tab = TABS.some((t) => t.key === raw) ? raw! : "open";
   const worker = can(ctx, "housekeeping:work");

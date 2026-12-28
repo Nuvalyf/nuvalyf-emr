@@ -9,6 +9,7 @@ import { listRoles } from "@/features/staff/roles.service";
 import { resetRoleAction } from "@/features/staff/staff.actions";
 import { PERMISSIONS, PERMISSION_KEYS } from "@/lib/access/permissions";
 import { MODULES } from "@/lib/access/modules";
+import { roleOffered } from "@/lib/access/roles";
 import { cn } from "@/lib/utils";
 import { PermissionSwitch } from "./PermissionSwitch";
 
@@ -16,7 +17,9 @@ export const metadata = { title: "Roles & permissions" };
 
 export default async function RolesPage({ searchParams }: { searchParams: Promise<{ role?: string }> }) {
   const ctx = await requireClinic({ permission: "staff:manage" });
-  const roles = await withClinic({ clinicId: ctx.clinicId, userId: ctx.userId }, (tx) => listRoles(tx));
+  const all = await withClinic({ clinicId: ctx.clinicId, userId: ctx.userId }, (tx) => listRoles(tx));
+  // A role whose module the plan leaves out is listed only while someone still holds it.
+  const roles = all.filter((r) => roleOffered(r.key, ctx.modules) || r.memberCount > 0);
   const { role: selectedKey } = await searchParams;
   const selected = roles.find((r) => r.key === selectedKey) ?? roles.find((r) => r.key === "clinic_admin") ?? roles[0];
 

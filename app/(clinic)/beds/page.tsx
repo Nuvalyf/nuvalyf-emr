@@ -5,7 +5,7 @@ import { EmptyState, PageHeader, PageShell, Panel, StatCard } from "@/components
 import { StatusBadge } from "@/components/app/status-badge";
 import { AutoRefresh } from "@/components/app/auto-refresh";
 import { SpecDialog } from "@/components/hospital/spec-form";
-import { can, requireClinic } from "@/lib/auth/clinic-session";
+import { can, hasModule, requireClinic } from "@/lib/auth/clinic-session";
 import { withClinic } from "@/lib/db";
 import { formatDateTime } from "@/lib/format";
 import { todayInTimeZone } from "@/lib/time";
@@ -19,7 +19,7 @@ export const metadata = { title: "Bed board" };
 type Filters = { ward?: string; status?: string; category?: string; q?: string };
 
 export default async function BedBoardPage({ searchParams }: { searchParams: Promise<Filters> }) {
-  const ctx = await requireClinic({ permission: "inpatient:read", module: "inpatient" });
+  const ctx = await requireClinic({ permission: "inpatient:read", module: "hms_beds" });
   const f = await searchParams;
   const today = todayInTimeZone(ctx.timezone);
   const data = await withClinic({ clinicId: ctx.clinicId, userId: ctx.userId }, async (tx) => ({
@@ -52,7 +52,7 @@ export default async function BedBoardPage({ searchParams }: { searchParams: Pro
         eyebrow="Hospital"
         title="Bed board"
         description="Live status of every bed. Occupancy comes from the patient's stay; reservations expire on their own."
-        actions={
+        actions={hasModule(ctx, "hms_requests") &&
           <ButtonLink href="/inpatient/requests" variant="secondary" size="sm">
             <ClipboardList className="h-4 w-4" /> Admission requests{data.waiting.length ? ` (${data.waiting.length} waiting)` : ""}
           </ButtonLink>

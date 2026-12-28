@@ -17,7 +17,9 @@ import { getHospitalSettings, logEvent, notify, setBedStatus } from "./common.se
 import { onApproved, requestApproval } from "./approvals.service";
 import { bedBoardData, ensureDetailsForAdmission } from "./requests.service";
 import { CLEARANCE_DEPARTMENTS, CRITICAL_WARD_TYPES, DISCHARGE_TYPES, labelOf } from "./lists";
-import type { Permission } from "@/lib/access/permissions";
+import { PERMISSIONS, type Permission } from "@/lib/access/permissions";
+import type { ModuleKey } from "@/lib/access/modules";
+import { clinicModules } from "@/features/auth/clinic-modules.service";
 
 const LOCKED = ["frozen", "finalised", "credit_approved"];
 
@@ -50,6 +52,12 @@ export const CLEARANCE_PERMISSION: Record<string, Permission> = {
   billing: "inpatient:bill",
   insurance: "insurance:manage",
 };
+
+/** A department whose module the plan leaves out has nobody to clear it, so it is not waited for. */
+function clears(department: string, modules: ReadonlySet<ModuleKey>) {
+  const def = PERMISSIONS[CLEARANCE_PERMISSION[department]];
+  return !("module" in def) || modules.has(def.module);
+}
 
 // ---------------------------------------------------------------------------
 // Plan and order
@@ -85,14 +93,15 @@ export async function orderDischarge(tx: Tx, clinicId: string, admissionId: stri
   const [pharmacyCharge] = await tx.select({ id: admissionCharges.id }).from(admissionCharges).where(and(eq(admissionCharges.admissionId, admissionId), eq(admissionCharges.kind, "pharmacy"))).limit(1);
   const [lab] = await tx.select({ id: clinicalOrders.id }).from(clinicalOrders).where(and(eq(clinicalOrders.admissionId, admissionId), inArray(clinicalOrders.orderType, ["lab", "imaging"]))).limit(1);
   const departments = clearanceDepartments({ payerType: d.payerType, hasPharmacy: !!pharmacy || !!pharmacyCharge, hasLab: !!lab });
+  const modules = await clinicModules(tx, clinicId);
   const [summary] = await tx.select({ status: dischargeSummaries.status }).from(dischargeSummaries).where(eq(dischargeSummaries.admissionId, admissionId)).limit(1);
   await tx
     .insert(dischargeClearances)
-    .values(departments.map((department) => ({ clinicId, admissionId, department, status: department === "doctor" && summary?.status === "signed" ? "cleared" : input.type === "absconded" && department === "doctor" ? "not_needed" : "pending", note: department === "doctor" && summary?.status === "signed" ? "Summary signed" : null })))
+    .values(departments.filter((x) => clears(x, modules)).map((department) => ({ clinicId, admissionId, department, status: department === "doctor" && summary?.status === "signed" ? "cleared" : input.type === "absconded" && department === "doctor" ? "not_needed" : "pending", note: department === "doctor" && summary?.status === "signed" ? "Summary signed" : null })))
     .onConflictDoNothing();
   await setDetails(tx, admissionId, { stage: "discharge_ordered", dischargeType: input.type, dischargeOrderedAt: new Date(), dischargeOrderedBy: actorId });
   await logEvent(tx, clinicId, actorId, { subjectType: "admission", subjectId: admissionId, admissionId, kind: "discharge_ordered", text: `Discharge ordered: ${labelOf(DISCHARGE_TYPES, input.type)}${input.note ? ` (${input.note})` : ""}` });
-  for (const dep of departments.filter((x) => x !== "doctor" || summary?.status !== "signed")) {
+  for (const dep of departments.filter((x) => clears(x, modules) && (x !== "doctor" || summary?.status !== "signed"))) {
     await notify(tx, clinicId, { permission: CLEARANCE_PERMISSION[dep], priority: "high", title: `Discharge clearance (${labelOf(CLEARANCE_DEPARTMENTS, dep)}): ${a.number}`, href: `/inpatient/${admissionId}?tab=discharge` });
   }
 }
@@ -196,8 +205,8 @@ export async function requestDiscount(tx: Tx, clinicId: string, admissionId: str
     await logEvent(tx, clinicId, actorId, { subjectType: "admission", subjectId: admissionId, admissionId, kind: "discount", text: `Discount ${input.amount}: ${input.reason}` });
     return { applied: true };
   }
-  await requestApproval(tx, clinicId, { kind: "discount", subjectType: "admission", subjectId: admissionId, title: `Discount ${input.amount} on ${a.number}`, amount: input.amount, reason: input.reason, payload: { amount: input.amount, reason: input.reason }, href: `/inpatient/${admissionId}?tab=charges` }, actorId);
-  return { applied: false };
+  const a2 = await requestApproval(tx, clinicId, { kind: "discount", subjectType: "admission", subjectId: admissionId, title: `Discount ${input.amount} on ${a.number}`, amount: input.amount, reason: input.reason, payload: { amount: input.amount, reason: input.reason }, href: `/inpatient/${admissionId}?tab=charges` }, actorId);
+  return { applied: a2.applied };
 }
 
 export async function requestRefund(tx: Tx, clinicId: string, admissionId: string, input: { amount: string; method: string; reason: string }, actorId: string) {
@@ -263,7 +272,8 @@ export async function markLeft(tx: Tx, clinicId: string, admissionId: string, in
   move(d.stage, "discharged");
   await afterPayment(tx, admissionId, actorId);
   const clearances = await tx.select().from(dischargeClearances).where(eq(dischargeClearances.admissionId, admissionId));
-  const open = clearances.filter((c) => c.status === "pending" || c.status === "issue");
+  const modules = await clinicModules(tx, clinicId);
+  const open = clearances.filter((c) => (c.status === "pending" || c.status === "issue") && clears(c.department, modules));
   if (open.length) throw new AppError(`Waiting for clearance: ${open.map((c) => labelOf(CLEARANCE_DEPARTMENTS, c.department)).join(", ")}.`);
   if (d.dischargeType !== "absconded") await assertSettled(tx, admissionId, d.billStatus);
   if (d.dischargeType !== "absconded" && d.dischargeType !== "death" && input.checklist.length < 3) throw new AppError("Complete the nursing checklist: lines removed, belongings returned, medicines and advice explained.");

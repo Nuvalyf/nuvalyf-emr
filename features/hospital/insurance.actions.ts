@@ -8,7 +8,7 @@ import { idField, optionalId, optionalMoney, optionalText, requiredText } from "
 import { todayInTimeZone } from "@/lib/time";
 import { addCaseDocument, addCaseNote, assignCase, cancelCase, caseStep, CASE_STEPS, openCase, switchToManual } from "./insurance.service";
 
-const MODULE = "inpatient" as const;
+const MODULE = "hms_insurance" as const;
 const PERM = "insurance:manage" as const;
 
 export const openCaseAction = clinicAction(

@@ -167,14 +167,14 @@ describe("module gating", async () => {
   const gated = (await loadActions()).filter(({ fn }) => fn.meta?.kind === "clinic" && fn.meta.module);
 
   it("module-gated actions name a real module", () => {
-    for (const { fn } of gated) expect(MODULE_KEYS).toContain(fn.meta!.module);
+    for (const { fn } of gated) for (const m of ([] as ModuleKey[]).concat(fn.meta!.module as ModuleKey | ModuleKey[])) expect(MODULE_KEYS).toContain(m);
   });
 
   for (const { name, fn } of gated) {
     it(`${name} needs the ${fn.meta!.module} module`, async () => {
       state.clinic = clinicSession(
         ([] as string[]).concat(fn.meta!.permission as string | string[]),
-        MODULE_KEYS.filter((m) => m !== fn.meta!.module),
+        MODULE_KEYS.filter((m) => !([] as ModuleKey[]).concat(fn.meta!.module as ModuleKey | ModuleKey[]).includes(m)),
       );
       expect(await fn({})).toMatchObject({ ok: false, error: MODULE_DENIED });
     });

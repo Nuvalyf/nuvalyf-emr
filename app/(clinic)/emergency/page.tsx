@@ -37,7 +37,7 @@ function waited(minutes: number) {
 }
 
 export default async function EmergencyPage({ searchParams }: { searchParams: Promise<{ tab?: string; q?: string }> }) {
-  const ctx = await requireClinic({ permission: "er:read", module: "inpatient" });
+  const ctx = await requireClinic({ permission: "er:read", module: "hms_emergency" });
   const { tab: rawTab, q = "" } = await searchParams;
   const tab = TABS.find(([k]) => k === rawTab)?.[0] ?? "all";
   const today = todayInTimeZone(ctx.timezone);

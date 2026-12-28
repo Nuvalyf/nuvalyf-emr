@@ -7,7 +7,7 @@ import { DataTable } from "@/components/app/data-table";
 import { StatusBadge } from "@/components/app/status-badge";
 import { ConfirmAction } from "@/components/app/dialogs";
 import { SpecDialog, type FieldSpec } from "@/components/hospital/spec-form";
-import { can, requireClinic } from "@/lib/auth/clinic-session";
+import { can, hasModule, requireClinic } from "@/lib/auth/clinic-session";
 import { withClinic } from "@/lib/db";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { formatMoney } from "@/lib/money";
@@ -71,7 +71,7 @@ const MODES = [
 const freshKey = () => randomUUID();
 
 export default async function RequestPage({ params }: { params: Promise<{ id: string }> }) {
-  const ctx = await requireClinic({ permission: "inpatient:read", module: "inpatient" });
+  const ctx = await requireClinic({ permission: "inpatient:read", module: "hms_requests" });
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const today = todayInTimeZone(ctx.timezone);
@@ -144,7 +144,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
         <StatusBadge tone={r.priority === "immediate" ? "danger" : r.priority === "urgent" ? "warning" : "neutral"}>{labelOf(PRIORITIES, r.priority)}</StatusBadge>
         {r.waitlisted && <StatusBadge tone="warning">Waitlist</StatusBadge>}
         {r.isolationType && <StatusBadge tone="warning">{`Isolation: ${labelOf(ISOLATION_TYPES, r.isolationType)}`}</StatusBadge>}
-        {r.erVisitId && <Link href={`/emergency/${r.erVisitId}`}><StatusBadge tone="danger">From ER</StatusBadge></Link>}
+        {r.erVisitId && hasModule(ctx, "hms_emergency") && <Link href={`/emergency/${r.erVisitId}`}><StatusBadge tone="danger">From ER</StatusBadge></Link>}
         {r.admissionId && <Link href={`/inpatient/${r.admissionId}`}><StatusBadge tone="success">Open admission</StatusBadge></Link>}
         {r.cancelReason && <StatusBadge tone="neutral">{labelOf(CANCEL_REASONS, r.cancelReason)}</StatusBadge>}
       </div>
@@ -278,7 +278,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
         <Panel
           flush
           title="Choose a bed"
-          description="Vacant and ready beds, best match first. A gender or age mismatch needs admin approval; isolation needs clinical approval. Emergencies can be placed now with a reason."
+          description={`Vacant and ready beds, best match first. A mismatch needs a reason${hasModule(ctx, "hms_approvals") ? " and approval, except in an emergency" : ""}.`}
           actions={r.status !== "awaiting_bed" || !r.waitlisted ? <ConfirmAction action={waitlistAction} input={{ id }} trigger="No suitable bed: waitlist" title="Put on the waitlist?" description="Bed management sees it as waiting for a bed." variant="ghost" /> : undefined}
         >
           {mismatch?.approvalId && r.status !== "bed_reserved" && (
@@ -301,7 +301,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
                 align: "right",
                 cell: (b) => (
                   <SpecDialog
-                    label={b.approval === "none" ? "Reserve" : "Reserve (approval)"}
+                    label={b.approval === "none" || !hasModule(ctx, "hms_approvals") ? "Reserve" : "Reserve (approval)"}
                     variant={b.mismatches.length === 0 ? "primary" : "secondary"}
                     title={`Reserve bed ${b.code}`}
                     description={b.mismatches.length ? `Does not suit: ${b.mismatches.map((m) => m.text).join("; ")}` : undefined}
@@ -309,7 +309,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
                     hidden={{ id, bedId: b.id }}
                     fields={[
                       { name: "holdMinutes", label: "Hold for (minutes)", type: "number", placeholder: "Default from setup", half: true },
-                      ...(b.approval !== "none" ? [{ name: "overrideReason", label: emergency ? "Reason (emergency placement)" : "Reason (sent for approval)", required: true }] : []),
+                      ...(b.approval !== "none" ? [{ name: "overrideReason", label: emergency ? "Reason (emergency placement)" : hasModule(ctx, "hms_approvals") ? "Reason (sent for approval)" : "Reason", required: true }] : []),
                     ]}
                   />
                 ),

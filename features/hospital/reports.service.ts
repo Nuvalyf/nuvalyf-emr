@@ -4,6 +4,7 @@ import "server-only";
 // the page can show it and export the same rows as CSV.
 import { sql, type SQL } from "drizzle-orm";
 import type { Tx } from "@/lib/db";
+import type { ModuleRequirement } from "@/lib/access/modules";
 
 export type Report = { key: string; title: string; description: string; columns: string[]; rows: (string | number | null)[][] };
 type Row = Record<string, string | number | null>;
@@ -18,6 +19,17 @@ const table = (key: string, title: string, description: string, rows: Row[], col
 });
 
 export const REPORT_KEYS = ["occupancy", "los", "er", "discharge", "turnover", "claims", "revenue", "stock"] as const;
+/** Which module(s) each report draws on. */
+export const REPORT_NEEDS: Record<(typeof REPORT_KEYS)[number], ModuleRequirement> = {
+  occupancy: "hms_inpatient",
+  los: "hms_inpatient",
+  er: "hms_emergency",
+  discharge: "hms_inpatient",
+  turnover: ["hms_inpatient", "hms_housekeeping"],
+  claims: "hms_insurance",
+  revenue: "hms_inpatient",
+  stock: "hms_stock",
+};
 
 /** from and to are yyyy-mm-dd, both inclusive. */
 export async function hospitalReport(tx: Tx, key: string, from: string, to: string): Promise<Report> {

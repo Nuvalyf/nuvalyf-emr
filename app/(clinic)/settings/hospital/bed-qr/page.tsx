@@ -9,7 +9,7 @@ export const metadata = { title: "Bed QR labels" };
 
 /** Printable QR labels: scanning one opens the bed's tile on the bed board. */
 export default async function BedQrPage() {
-  const ctx = await requireClinic({ permission: "settings:manage", module: "inpatient" });
+  const ctx = await requireClinic({ permission: "settings:manage", module: "hospital" });
   const rows = await withClinic({ clinicId: ctx.clinicId, userId: ctx.userId }, (tx) => bedSetupList(tx));
   const beds = await Promise.all(rows.filter((r) => r.bed.isActive && r.details?.status !== "retired").map(async (r) => ({ ...r, qr: await qrDataUrl(`BED:${r.bed.id}`) })));
   return (

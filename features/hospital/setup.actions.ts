@@ -21,9 +21,9 @@ import {
   setLocationActive,
   testAdmission,
 } from "./setup.service";
-import { EXTENSIBLE_LISTS, FEATURE_KEYS, FEATURE_REQUIRES } from "./lists";
+import { EXTENSIBLE_LISTS, FEATURE_KEYS, FEATURE_MODULE, FEATURE_REQUIRES } from "./lists";
 
-const MODULE = "inpatient" as const;
+const MODULE = "hospital" as const;
 const money = (label: string) => z.string({ message: `${label} is required` }).trim().regex(/^\d{1,9}(\.\d{1,2})?$/, `${label}: enter an amount like 500 or 500.50`);
 const optionalMoney0 = z
   .union([z.literal(""), z.string().trim().regex(/^\d{1,9}(\.\d{1,2})?$/, "Enter an amount like 500")])
@@ -64,7 +64,10 @@ export const saveFeaturesAction = clinicAction(
       for (const [key, deps] of Object.entries(FEATURE_REQUIRES)) {
         for (const d of deps) if (on.has(key) && !on.has(d)) throw new AppError(`${FEATURE_KEYS.find((f) => f.value === key)?.label} needs ${FEATURE_KEYS.find((f) => f.value === d)?.label} on.`);
       }
-      const features = Object.fromEntries(FEATURE_KEYS.map((f) => [f.value, on.has(f.value)]));
+      // Switches of modules the plan leaves out are not on the form: they keep their value.
+      const before = (await getHospitalSettings(tx, session.clinicId)).features;
+      const onPlan = (key: string) => !FEATURE_MODULE[key] || session.modules.has(FEATURE_MODULE[key]);
+      const features = Object.fromEntries(FEATURE_KEYS.map((f) => [f.value, onPlan(f.value) ? on.has(f.value) : (before[f.value] ?? true)]));
       await patchHospitalSettings(tx, session.clinicId, { features }, session.userId);
       await audit(tx, { action: "HOSPITAL_MODULES_UPDATED", targetType: "clinic", targetId: session.clinicId, details: features });
     }),

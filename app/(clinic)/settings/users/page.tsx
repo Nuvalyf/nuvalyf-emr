@@ -7,6 +7,7 @@ import { StatusBadge } from "@/components/app/status-badge";
 import { requireClinic } from "@/lib/auth/clinic-session";
 import { withClinic } from "@/lib/db";
 import { listStaff } from "@/features/staff/staff.service";
+import { roleOffered } from "@/lib/access/roles";
 import { listRoles } from "@/features/staff/roles.service";
 import { getSeatUsage } from "@/features/staff/seats.service";
 import { fullReason, isFull, isOver, seatText } from "@/lib/access/seats";
@@ -21,7 +22,7 @@ export default async function StaffPage() {
   const [staff, roles, seats] = await withClinic({ clinicId: ctx.clinicId, userId: ctx.userId }, (tx) =>
     Promise.all([listStaff(tx), listRoles(tx), getSeatUsage(tx)]),
   );
-  const limited = seats.filter((s) => s.limit !== null);
+  const limited = seats.filter((s) => s.limit !== null && roleOffered(s.key, ctx.modules));
   const fullText = (key: string) => fullReason(seats.find((s) => s.key === key));
 
   const active = staff.filter((s) => s.status === "active").length;
@@ -40,7 +41,7 @@ export default async function StaffPage() {
         actions={
           <CreateStaffDialog
             clinicCode={ctx.clinicCode}
-            roleOptions={roles.map((r) => ({ key: r.key, name: r.name, description: r.description, full: fullText(r.key) }))}
+            roleOptions={roles.filter((r) => roleOffered(r.key, ctx.modules)).map((r) => ({ key: r.key, name: r.name, description: r.description, full: fullText(r.key) }))}
           />
         }
       />

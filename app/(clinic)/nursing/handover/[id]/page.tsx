@@ -9,7 +9,7 @@ export const metadata = { title: "Shift handover" };
 
 /** Printable shift note and care summary. */
 export default async function HandoverPrintPage({ params }: { params: Promise<{ id: string }> }) {
-  const ctx = await requireClinic({ permission: "inpatient:read", module: "inpatient" });
+  const ctx = await requireClinic({ permission: "inpatient:read", module: "hms_nursing" });
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const h = await withClinic({ clinicId: ctx.clinicId, userId: ctx.userId }, (tx) => getHandover(tx, id));

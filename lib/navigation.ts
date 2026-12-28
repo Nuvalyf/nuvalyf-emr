@@ -4,7 +4,7 @@ import "server-only";
 // permission(s) and the clinic has its module. Hiding is cosmetic: every page
 // and action enforces the same rule on the server.
 import type { NavItem } from "@/components/app/app-shell";
-import type { ModuleKey } from "@/lib/access/modules";
+import { hasAnyModule, type ModuleKey, type ModuleRequirement } from "@/lib/access/modules";
 import type { Permission } from "@/lib/access/permissions";
 import type { ClinicContext } from "@/features/auth/clinic-context.service";
 
@@ -13,8 +13,14 @@ type NavDef = NavItem & {
   permission?: Permission | Permission[];
   /** At least one required. */
   anyOf?: Permission[];
-  module?: ModuleKey;
+  /** One is enough when several are listed. */
+  module?: ModuleRequirement;
+  /** Left out when the clinic has this module (it lists the page in its own section). */
+  unlessModule?: ModuleKey;
 };
+
+/** The modules that have something to report. */
+export const REPORT_MODULES: readonly ModuleKey[] = ["hms_inpatient", "hms_emergency", "hms_insurance", "hms_stock", "hms_housekeeping"];
 
 const CLINIC_NAV: NavDef[] = [
   { label: "Today", href: "/today", icon: "home", exact: true },
@@ -22,24 +28,25 @@ const CLINIC_NAV: NavDef[] = [
   { label: "Appointments", href: "/appointments", icon: "calendar", permission: "appointment:read" },
   { label: "My schedule", href: "/account/schedule", icon: "calendar", permission: "schedule:own" },
   { label: "Patients", href: "/patients", icon: "users", permission: "patient:read" },
+  { label: "Inpatients", href: "/inpatient", icon: "bed", permission: "inpatient:read", module: "inpatient", unlessModule: "hms_inpatient" },
   { label: "3D models", href: "/models-3d", icon: "box", permission: ["model3d:read", "patient:read"], module: "models_3d" },
   { label: "Lab", href: "/lab", icon: "lab", permission: "lab:result", module: "lab" },
   { label: "Billing", href: "/billing", icon: "billing", permission: "billing:read" },
   { label: "Analytics", href: "/analytics", icon: "analytics", module: "analytics", permission: "analytics:read" },
   { label: "Broadcasts", href: "/broadcasts", icon: "message", module: "whatsapp", permission: "broadcast:send" },
 
-  { section: "Hospital", label: "Emergency", href: "/emergency", icon: "siren", permission: "er:read", module: "inpatient" },
-  { section: "Hospital", label: "Inpatients", href: "/inpatient", icon: "bed", permission: "inpatient:read", module: "inpatient" },
-  { section: "Hospital", label: "Admission requests", href: "/inpatient/requests", icon: "clipboard", permission: "inpatient:read", module: "inpatient" },
-  { section: "Hospital", label: "Bed board", href: "/beds", icon: "layout", permission: "inpatient:read", module: "inpatient" },
-  { section: "Hospital", label: "Nursing", href: "/nursing", icon: "vitals", permission: "nursing:care", module: "inpatient" },
-  { section: "Hospital", label: "Transfers", href: "/transfers", icon: "truck", permission: "inpatient:read", module: "inpatient" },
-  { section: "Hospital", label: "Running bills", href: "/inpatient/bills", icon: "billing", permission: "inpatient:bill", module: "inpatient" },
-  { section: "Hospital", label: "Insurance desk", href: "/insurance", icon: "shield", permission: "insurance:manage", module: "inpatient" },
-  { section: "Hospital", label: "Ward stock", href: "/ward-stock", icon: "package", permission: "wardstock:use", module: "inpatient" },
-  { section: "Hospital", label: "Housekeeping", href: "/housekeeping", icon: "brush", permission: "housekeeping:work", module: "inpatient" },
-  { section: "Hospital", label: "Notifications", href: "/notifications", icon: "bell", module: "inpatient" },
-  { section: "Hospital", label: "Hospital reports", href: "/hospital-reports", icon: "analytics", permission: "hospital:reports", module: "inpatient" },
+  { section: "Hospital", label: "Emergency", href: "/emergency", icon: "siren", permission: "er:read", module: "hms_emergency" },
+  { section: "Hospital", label: "Inpatients", href: "/inpatient", icon: "bed", permission: "inpatient:read", module: "hms_inpatient" },
+  { section: "Hospital", label: "Admission requests", href: "/inpatient/requests", icon: "clipboard", permission: "inpatient:read", module: "hms_requests" },
+  { section: "Hospital", label: "Bed board", href: "/beds", icon: "layout", permission: "inpatient:read", module: "hms_beds" },
+  { section: "Hospital", label: "Nursing", href: "/nursing", icon: "vitals", permission: "nursing:care", module: "hms_nursing" },
+  { section: "Hospital", label: "Transfers", href: "/transfers", icon: "truck", permission: "inpatient:read", module: "hms_transfers" },
+  { section: "Hospital", label: "Running bills", href: "/inpatient/bills", icon: "billing", permission: "inpatient:bill", module: "hms_inpatient" },
+  { section: "Hospital", label: "Insurance desk", href: "/insurance", icon: "shield", permission: "insurance:manage", module: "hms_insurance" },
+  { section: "Hospital", label: "Ward stock", href: "/ward-stock", icon: "package", permission: "wardstock:use", module: "hms_stock" },
+  { section: "Hospital", label: "Housekeeping", href: "/housekeeping", icon: "brush", permission: "housekeeping:work", module: "hms_housekeeping" },
+  { section: "Hospital", label: "Notifications", href: "/notifications", icon: "bell", module: "hospital" },
+  { section: "Hospital", label: "Hospital reports", href: "/hospital-reports", icon: "analytics", permission: "hospital:reports", module: REPORT_MODULES },
 
   { section: "Pharmacy", label: "Pharmacy", href: "/pharmacy", icon: "pill", module: "pharmacy", anyOf: ["pharmacy:dispense", "pharmacy:sell"] },
   { section: "Pharmacy", label: "Stock", href: "/pharmacy/stock", icon: "package", module: "pharmacy", permission: "stock:manage" },
@@ -51,8 +58,8 @@ const CLINIC_NAV: NavDef[] = [
   { section: "Administration", label: "Staff", href: "/settings/users", icon: "staff", permission: "staff:manage" },
   { section: "Administration", label: "Roles & permissions", href: "/settings/roles", icon: "shield", permission: "staff:manage" },
   { section: "Administration", label: "Pharmacy settings", href: "/settings/pharmacy", icon: "settings", permission: "settings:manage", module: "pharmacy" },
-  { section: "Administration", label: "Hospital setup", href: "/settings/hospital", icon: "building", permission: "settings:manage", module: "inpatient" },
-  { section: "Administration", label: "Approvals inbox", href: "/approvals", icon: "clipboard", permission: "approval:decide", module: "inpatient" },
+  { section: "Administration", label: "Hospital setup", href: "/settings/hospital", icon: "building", permission: "settings:manage", module: "hospital" },
+  { section: "Administration", label: "Approvals inbox", href: "/approvals", icon: "clipboard", permission: "approval:decide", module: "hms_approvals" },
   { section: "Administration", label: "Beds & inpatient", href: "/settings/inpatient", icon: "bed", permission: "settings:manage", module: "inpatient" },
   { section: "Administration", label: "Services", href: "/settings/services", icon: "clipboard", permission: "settings:manage" },
   { section: "Administration", label: "Schedules", href: "/settings/schedules", icon: "calendar", permission: "settings:manage" },
@@ -68,7 +75,8 @@ const CLINIC_NAV: NavDef[] = [
 
 export function clinicNav(ctx: ClinicContext): NavItem[] {
   return CLINIC_NAV.filter((item) => {
-    if (item.module && !ctx.modules.has(item.module)) return false;
+    if (item.module && !hasAnyModule(ctx.modules, item.module)) return false;
+    if (item.unlessModule && ctx.modules.has(item.unlessModule)) return false;
     const required = item.permission === undefined ? [] : Array.isArray(item.permission) ? item.permission : [item.permission];
     if (!required.every((p) => ctx.permissions.has(p))) return false;
     if (item.anyOf && !item.anyOf.some((p) => ctx.permissions.has(p))) return false;

@@ -10,7 +10,7 @@ import {
 } from "@/features/auth/clinic-context.service";
 import { recordAudit } from "@/lib/audit";
 import { withClinic } from "@/lib/db";
-import type { ModuleKey } from "@/lib/access/modules";
+import { hasAnyModule, type ModuleKey, type ModuleRequirement } from "@/lib/access/modules";
 import type { Permission } from "@/lib/access/permissions";
 import { getRequestMeta } from "@/lib/request";
 
@@ -52,7 +52,8 @@ export async function recordDenied(ctx: ClinicContext, action: string, details: 
 
 type PageRequirement = {
   permission?: Permission | readonly Permission[];
-  module?: ModuleKey;
+  /** One is enough when several are listed. */
+  module?: ModuleRequirement;
   /** The change-password page must stay reachable while a change is pending. */
   allowPendingPasswordChange?: boolean;
   /** The two-step setup page must stay reachable while setup is pending. */
@@ -89,7 +90,7 @@ export async function requireClinic(requirement: PageRequirement = {}): Promise<
     redirect("/two-step");
   }
 
-  if (requirement.module && !hasModule(ctx, requirement.module)) {
+  if (requirement.module && !hasAnyModule(ctx.modules, requirement.module)) {
     forbidden();
   }
   if (requirement.permission && !can(ctx, requirement.permission)) {

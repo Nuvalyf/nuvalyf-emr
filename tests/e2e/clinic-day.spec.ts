@@ -510,6 +510,7 @@ test("Pharmacist types in supplier bills: a new consumable, another supplier's s
     await page.getByRole("button", { name: "Add supplier" }).click();
     await page.getByLabel("Name").fill(name);
     await page.getByRole("button", { name: "Add supplier" }).last().click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
     await expect(page.getByText(name)).toBeVisible();
   }
 
@@ -868,6 +869,57 @@ test("Inpatient: beds set up, patient admitted, part payment, discharge and a si
   await expect(doctor.getByText(/This summary can no longer be changed/)).toBeVisible();
   const summary = await doctor.request.get(`${stayUrl}/summary/pdf`);
   expect(summary.headers()["content-type"]).toContain("application/pdf");
+});
+
+test("Hospital modules follow the plan one by one, and HMS Inpatient wins over the CMS one", async ({ page }) => {
+  const nav = adminPage.getByRole("navigation", { name: "Main" });
+  const tick = async (changes: Record<string, boolean>, check?: () => Promise<void>) => {
+    await page.goto("/platform/plans");
+    await page.locator("section, article, div").filter({ hasText: `E2E Full ${suffix}` }).filter({ has: page.getByRole("button", { name: "Edit" }) }).last().getByRole("button", { name: "Edit" }).click();
+    const dialog = page.getByRole("dialog");
+    for (const [key, on] of Object.entries(changes)) await dialog.locator(`input[name="modules[]"][value="${key}"]`).setChecked(on);
+    await check?.();
+    await dialog.getByRole("button", { name: "Save plan" }).click();
+    await expect(dialog).toBeHidden();
+  };
+  const status = async (path: string) => (await adminPage.goto(path))?.status();
+  const stay = async () => {
+    await adminPage.goto("/inpatient?show=discharged");
+    await adminPage.getByRole("link", { name: new RegExp(patientName) }).first().click();
+    await adminPage.waitForURL(/\/inpatient\/[0-9a-f-]+$/);
+  };
+
+  await operatorSignIn(page);
+  for (const path of ["/emergency", "/beds", "/nursing", "/notifications", "/settings/hospital"]) expect(await status(path), path).toBe(403);
+
+  // One module on its own: only its page opens.
+  await tick({ hms_housekeeping: true });
+  expect(await status("/housekeeping")).toBe(200);
+  expect(await status("/beds")).toBe(403);
+  await expect(nav.getByRole("link", { name: "Housekeeping" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Bed board" })).toHaveCount(0);
+  await stay();
+  await expect(adminPage.getByRole("link", { name: "Care plan" })).toHaveCount(0);
+
+  // Bed board brings HMS Inpatient with it; with both ticked the ward chart is shown.
+  await tick({ hms_beds: true }, async () => {
+    await expect(page.getByRole("dialog").locator('input[value="hms_inpatient"]')).toBeChecked();
+    await expect(page.getByText("Both Inpatient modules are ticked")).toBeVisible();
+  });
+  expect(await status("/beds")).toBe(200);
+  expect(await status("/nursing")).toBe(403);
+  await adminPage.goto("/today");
+  await expect(nav.getByRole("link", { name: "Inpatients" })).toHaveCount(1);
+  await stay();
+  await expect(adminPage.getByRole("link", { name: "Care plan" })).toBeVisible();
+
+  // Off again: HMS Inpatient takes the bed board with it, and the clinic is back on the CMS one.
+  await tick({ hms_inpatient: false, hms_housekeeping: false }, async () => {
+    await expect(page.getByRole("dialog").locator('input[value="hms_beds"]')).not.toBeChecked();
+  });
+  expect(await status("/beds")).toBe(403);
+  await stay();
+  await expect(adminPage.getByRole("link", { name: "Care plan" })).toHaveCount(0);
 });
 
 test("Auditor sees who opened a record, and cannot reach any patient screen", async () => {
