@@ -21,7 +21,7 @@ import {
 } from "./encounters.service";
 import { recordVitals } from "./vitals.service";
 import { ALLERGY_SEVERITIES, ALLERGY_STATUSES, addAllergy, correctAllergy, recordNoKnownAllergies } from "./allergies.service";
-import { addDiagnosis, removeDiagnosis, searchDiagnosisCodes } from "./diagnoses.service";
+import { addDiagnosis, doctorSpecialty, removeDiagnosis, searchDiagnosisCodes } from "./diagnoses.service";
 import { addPrescriptionItem, getDraftPrescription, removePrescriptionItem, searchDrugs, warningsFor } from "./prescriptions.service";
 import { needsOverride } from "./prescribing-rules";
 import { VITAL_FIELDS, type VitalKey } from "./vital-rules";
@@ -197,7 +197,8 @@ export const saveTriageNotesAction = clinicAction(
 
 export const searchDiagnosisCodesAction = clinicAction(
   { name: "clinical.searchDiagnoses", permission: "encounter:write", schema: z.object({ query: z.string().max(100).default("") }) },
-  async ({ db }, input) => db((tx) => searchDiagnosisCodes(tx, input.query)),
+  async ({ session, db }, input) =>
+    db(async (tx) => searchDiagnosisCodes(tx, input.query, { specialty: await doctorSpecialty(tx, session.userId) })),
 );
 
 export const addDiagnosisAction = clinicAction(

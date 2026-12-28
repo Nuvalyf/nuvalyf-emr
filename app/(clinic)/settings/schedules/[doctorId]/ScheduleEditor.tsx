@@ -5,7 +5,7 @@ import { Copy, Plus, Trash2 } from "lucide-react";
 import { ActionForm, CheckboxCard, SubmitButton, inputClass } from "@/components/app/form";
 import { Panel } from "@/components/app/page";
 import { buttonClass } from "@/components/app/buttons";
-import { saveDoctorScheduleAction } from "@/features/scheduling/scheduling.actions";
+import { saveDoctorScheduleAction, saveOwnScheduleAction } from "@/features/scheduling/scheduling.actions";
 import { WEEKDAYS, findOverlap, type ScheduleWindow } from "@/features/scheduling/schedule-rules";
 import { cn } from "@/lib/utils";
 
@@ -17,8 +17,11 @@ export default function ScheduleEditor({
   initialWindows,
   initialServiceIds,
   services,
+  own = false,
 }: {
   doctorId: string;
+  /** The signed-in doctor editing their own hours ("My schedule"). */
+  own?: boolean;
   initialWindows: ScheduleWindow[];
   initialServiceIds: string[];
   services: { id: string; name: string; durationMinutes: number }[];
@@ -49,11 +52,11 @@ export default function ScheduleEditor({
   }
 
   return (
-    <ActionForm action={saveDoctorScheduleAction} successMessage="Schedule saved" className="space-y-6">
-      <input type="hidden" name="doctorId" value={doctorId} />
+    <ActionForm action={own ? saveOwnScheduleAction : saveDoctorScheduleAction} successMessage="Schedule saved" className="space-y-6">
+      {!own && <input type="hidden" name="doctorId" value={doctorId} />}
       <input type="hidden" name="windows" value={JSON.stringify(windows)} />
 
-      <Panel title="Weekly hours" description="Leave a day empty when the doctor does not work.">
+      <Panel title="Weekly hours" description={own ? "Leave a day empty when you do not work." : "Leave a day empty when the doctor does not work."}>
         <div className="space-y-3">
           {ORDER.map((day) => {
             const dayWindows = windows.map((w, index) => ({ w, index })).filter(({ w }) => w.weekday === day);

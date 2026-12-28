@@ -118,6 +118,31 @@ export const addLeaveAction = clinicAction(
     }),
 );
 
+// A doctor's own leave days. The doctor is always the signed-in user, never
+// taken from the form, so this cannot touch anyone else's calendar.
+export const addOwnLeaveAction = clinicAction(
+  {
+    name: "schedules.addOwnLeave",
+    permission: "schedule:own",
+    schema: z.object({ date: dateField, reason: requiredText(200, "A reason") }),
+  },
+  async ({ session, db, audit }, input) =>
+    db(async (tx) => {
+      const result = await addLeave(tx, session.clinicId, { ...input, doctorId: session.userId, timeZone: session.timezone }, session.userId);
+      await audit(tx, { action: "DOCTOR_LEAVE_ADDED", targetType: "user", targetId: session.userId, details: { date: input.date, affected: result.affected, self: true } });
+      return result;
+    }),
+);
+
+export const removeOwnLeaveAction = clinicAction(
+  { name: "schedules.removeOwnLeave", permission: "schedule:own", schema: z.object({ id: idField }) },
+  async ({ session, db, audit }, input) =>
+    db(async (tx) => {
+      const row = await removeLeave(tx, input.id, session.userId);
+      await audit(tx, { action: "DOCTOR_LEAVE_REMOVED", targetType: "user", targetId: row.doctorId, details: { date: row.date, self: true } });
+    }),
+);
+
 export const removeLeaveAction = clinicAction(
   { name: "schedules.removeLeave", permission: "settings:manage", schema: z.object({ id: idField }) },
   async ({ db, audit }, input) =>

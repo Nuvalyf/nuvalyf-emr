@@ -2,33 +2,62 @@ import "server-only";
 
 import { and, asc, desc, eq, ilike, or, sql } from "drizzle-orm";
 import type { Tx } from "@/lib/db";
-import { diagnoses, diagnosisCodes } from "@/lib/db/schema";
+import { diagnoses, diagnosisCodes, users } from "@/lib/db/schema";
 import { AppError } from "@/lib/errors";
 import { requireOwnOpenEncounter } from "./encounters.service";
+import { inRanges, specialtyRanges } from "./specialty-codes";
 
-export type DiagnosisOption = { id: string; code: string; label: string; isFavourite: boolean };
+export type DiagnosisOption = {
+  id: string;
+  code: string;
+  label: string;
+  isFavourite: boolean;
+  /** In the chapters of the searching doctor's specialty, so listed first. */
+  forSpecialty: boolean;
+};
 
-/** The clinic's active codes: favourites when the box is empty, else matches. */
-export async function searchDiagnosisCodes(tx: Tx, query: string, limit = 20): Promise<DiagnosisOption[]> {
+/** The doctor's specialty from their staff profile, if any. */
+export async function doctorSpecialty(tx: Tx, userId: string): Promise<string | null> {
+  const [row] = await tx.select({ specialty: users.specialty }).from(users).where(eq(users.id, userId)).limit(1);
+  return row?.specialty ?? null;
+}
+
+/**
+ * The clinic's active codes: favourites when the box is empty, else matches.
+ * With a specialty, codes from its ICD-10 chapters come first (after an exact
+ * code match, which is what someone typing "J06" wants).
+ */
+export async function searchDiagnosisCodes(
+  tx: Tx,
+  query: string,
+  { limit = 20, specialty }: { limit?: number; specialty?: string | null } = {},
+): Promise<DiagnosisOption[]> {
   const q = query.trim();
+  const ranges = specialtyRanges(specialty);
+  // Fetch extra so specialty codes further down the list can move up.
+  const fetch = ranges.length > 0 ? limit * 4 : limit;
   const select = tx
     .select({ id: diagnosisCodes.id, code: diagnosisCodes.code, label: diagnosisCodes.label, isFavourite: diagnosisCodes.isFavourite })
     .from(diagnosisCodes);
-  if (!q) {
-    return select
-      .where(and(eq(diagnosisCodes.isActive, true), eq(diagnosisCodes.isFavourite, true)))
-      .orderBy(asc(diagnosisCodes.code))
-      .limit(limit);
-  }
   const term = q.replace(/[%_\\]/g, "");
-  return select
-    .where(and(eq(diagnosisCodes.isActive, true), or(ilike(diagnosisCodes.code, `${term}%`), ilike(diagnosisCodes.label, `%${term}%`))))
-    .orderBy(
-      sql`case when ${diagnosisCodes.code} ilike ${`${term}%`} then 0 else 1 end`,
-      desc(diagnosisCodes.isFavourite),
-      asc(diagnosisCodes.code),
-    )
-    .limit(limit);
+  const rows = !q
+    ? await select
+        .where(and(eq(diagnosisCodes.isActive, true), eq(diagnosisCodes.isFavourite, true)))
+        .orderBy(asc(diagnosisCodes.code))
+        .limit(fetch)
+    : await select
+        .where(and(eq(diagnosisCodes.isActive, true), or(ilike(diagnosisCodes.code, `${term}%`), ilike(diagnosisCodes.label, `%${term}%`))))
+        .orderBy(
+          sql`case when ${diagnosisCodes.code} ilike ${`${term}%`} then 0 else 1 end`,
+          desc(diagnosisCodes.isFavourite),
+          asc(diagnosisCodes.code),
+        )
+        .limit(fetch);
+  const upperTerm = term.toUpperCase();
+  const options = rows.map((r) => ({ ...r, forSpecialty: inRanges(r.code, ranges) }));
+  const rank = (o: DiagnosisOption) => (q && o.code.toUpperCase().startsWith(upperTerm) ? 0 : 2) + (o.forSpecialty ? 0 : 1);
+  // Array.prototype.sort is stable, so ties keep the database order.
+  return options.sort((a, b) => rank(a) - rank(b)).slice(0, limit);
 }
 
 export async function listEncounterDiagnoses(tx: Tx, encounterId: string) {

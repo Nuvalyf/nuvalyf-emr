@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AlertTriangle, UserCog, Users } from "lucide-react";
 import { EmptyState, PageHeader, PageShell, Panel, StatCard } from "@/components/app/page";
+import { AutoRefresh } from "@/components/app/auto-refresh";
 import { DataTable } from "@/components/app/data-table";
 import { StatusBadge } from "@/components/app/status-badge";
 import { requireClinic } from "@/lib/auth/clinic-session";
@@ -30,6 +31,7 @@ export default async function StaffPage() {
 
   return (
     <PageShell>
+      <AutoRefresh seconds={20} />
       <PageHeader
         icon={UserCog}
         eyebrow="Administration"

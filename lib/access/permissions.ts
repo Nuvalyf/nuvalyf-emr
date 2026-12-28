@@ -21,6 +21,7 @@ export const PERMISSIONS = {
   "emergency:admit": { label: "Admit an emergency", group: "Patients", adjustable: true },
   "appointment:read": { label: "View appointments", group: "Appointments", adjustable: true },
   "appointment:manage": { label: "Book, move and cancel appointments", group: "Appointments", adjustable: true },
+  "schedule:own": { label: "Edit own schedule and leave days", group: "Appointments", adjustable: true },
   "queue:read": { label: "View the queue", group: "Queue", adjustable: true },
   "queue:checkin": { label: "Check patients in", group: "Queue", adjustable: true },
   "queue:call": { label: "Call / pick up patients from the queue", group: "Queue", adjustable: false },

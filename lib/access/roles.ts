@@ -106,6 +106,7 @@ export const SYSTEM_ROLES: Record<SystemRoleKey, RoleTemplate> = {
       "discharge:sign",
       "emergency:admit",
       "appointment:read",
+      "schedule:own",
       "queue:read",
       "queue:call",
       "encounter:read",

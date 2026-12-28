@@ -21,6 +21,7 @@ export default function BookingForm({
   initialDate,
   minDate,
   maxDate,
+  canSetUp = false,
 }: {
   doctors: { id: string; name: string; specialty: string | null; serviceIds: string[] }[];
   services: { id: string; name: string; durationMinutes: number }[];
@@ -28,6 +29,8 @@ export default function BookingForm({
   initialDate: string;
   minDate: string;
   maxDate: string;
+  /** The viewer can fix the setup themselves (Clinic Admin), so show them where. */
+  canSetUp?: boolean;
 }) {
   const router = useRouter();
   const [patient, setPatient] = useState<PatientPick | null>(initialPatient);
@@ -87,12 +90,33 @@ export default function BookingForm({
   }
 
   if (doctors.length === 0 || services.length === 0) {
+    const missing = [
+      doctors.length === 0 && "a doctor with a weekly schedule",
+      services.length === 0 && "a bookable service",
+    ].filter(Boolean).join(" and ");
     return (
       <Panel>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          Booking needs at least one doctor with a schedule and one bookable service. Ask your Clinic Admin to set them up
-          under Administration.
-        </p>
+        {canSetUp ? (
+          <div className="space-y-3 text-sm text-zinc-600 dark:text-zinc-400">
+            <p>Appointments cannot be booked yet. The clinic still needs {missing}.</p>
+            <div className="flex flex-wrap gap-3">
+              {doctors.length === 0 && (
+                <Link href="/settings/schedules" className="font-medium text-(--accent-text) hover:underline">
+                  Set up doctor schedules
+                </Link>
+              )}
+              {services.length === 0 && (
+                <Link href="/settings/services" className="font-medium text-(--accent-text) hover:underline">
+                  Add a bookable service
+                </Link>
+              )}
+            </div>
+          </div>
+        ) : (
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+            Appointments cannot be booked yet: the clinic still needs {missing}. Ask your Clinic Admin to set this up.
+          </p>
+        )}
       </Panel>
     );
   }
