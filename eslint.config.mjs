@@ -50,6 +50,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // v1 reference code, not built
     "legacy/**",
+    // Vendored, minified Draco decoder (three.js), served as is
+    "public/3d-models/draco/**",
   ]),
 ]);
 
