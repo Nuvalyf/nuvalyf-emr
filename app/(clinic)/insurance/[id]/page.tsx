@@ -74,7 +74,7 @@ function stepFields(step: string, c: { amountRequested: string; amountApproved: 
 }
 
 export default async function InsuranceCasePage({ params }: { params: Promise<{ id: string }> }) {
-  const ctx = await requireClinic({ permission: "insurance:manage", module: "inpatient" });
+  const ctx = await requireClinic({ permission: "insurance:manage", module: "hms_insurance" });
   const { id } = await params;
   const data = await withClinic({ clinicId: ctx.clinicId, userId: ctx.userId }, async (tx) => {
     const c = await getCase(tx, id);

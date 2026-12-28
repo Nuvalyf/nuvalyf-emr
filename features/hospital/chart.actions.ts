@@ -28,7 +28,7 @@ import { atClinicTime, localDateTime, notFuture, optionalLocalDateTime, vitalsFi
 import { eq } from "drizzle-orm";
 import { patients } from "@/lib/db/schema";
 
-const MODULE = "inpatient" as const;
+const MODULE = ["hms_inpatient", "hms_emergency"] as const;
 const chartRef = { erVisitId: optionalId, admissionId: optionalId };
 
 function clinician(session: ClinicContext) {

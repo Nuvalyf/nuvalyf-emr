@@ -1,12 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import { Pencil, Plus } from "lucide-react";
 import { ActionForm, CheckboxCard, Field, SubmitButton, TextArea, TextInput } from "@/components/app/form";
 import { FormDialog } from "@/components/app/dialogs";
 import { createPlanAction, updatePlanAction } from "@/features/platform/platform.actions";
+import { MODULE_GROUPS, MODULES, OFFERED_MODULE_KEYS, isModuleKey, withDependents, withRequired, type ModuleKey } from "@/lib/access/modules";
 import { roleName, SEAT_ROLE_KEYS } from "@/lib/access/seats";
-
-type ModuleOption = { key: string; name: string; description: string; requires: string[] };
 
 type PlanValues = {
   id: string;
@@ -36,28 +36,52 @@ function SeatLimitFields({ limits }: { limits: Partial<Record<string, number>> }
   );
 }
 
-function ModuleCheckboxes({ modules, selected }: { modules: ModuleOption[]; selected: string[] }) {
+/** One tick box per module, CMS first and HMS below. Ticking one also ticks what it needs. */
+function ModuleCheckboxes({ selected }: { selected: string[] }) {
+  const [on, setOn] = useState<ReadonlySet<ModuleKey>>(() => new Set(selected.filter(isModuleKey)));
+  const toggle = (key: ModuleKey, ticked: boolean) =>
+    setOn((before) => {
+      const next = new Set(before);
+      for (const k of ticked ? withRequired(key) : withDependents(key)) if (ticked) next.add(k);
+        else next.delete(k);
+      return next;
+    });
+  const both = on.has("inpatient") && on.has("hms_inpatient");
+
   return (
-    <div className="space-y-2">
-      <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Modules</p>
-      <p className="text-xs text-zinc-500">Core features (patients, appointments, queue, consultations, billing, audit) are always included.</p>
-      <div className="grid gap-2 sm:grid-cols-2">
-        {modules.map((m) => (
-          <CheckboxCard
-            key={m.key}
-            name="modules[]"
-            value={m.key}
-            label={m.name}
-            description={m.requires.length > 0 ? `${m.description}. Requires ${m.requires.join(", ")}.` : m.description}
-            defaultChecked={selected.includes(m.key)}
-          />
-        ))}
-      </div>
+    <div className="space-y-6">
+      {MODULE_GROUPS.map((group) => (
+        <fieldset key={group.key} className="space-y-3">
+          <legend className="text-base font-semibold text-zinc-900 dark:text-zinc-100">{group.name}</legend>
+          <p className="text-xs text-zinc-500">{group.description}</p>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {OFFERED_MODULE_KEYS.filter((key) => MODULES[key].group === group.key).map((key) => {
+              const { name, description, requires } = MODULES[key];
+              return (
+                <CheckboxCard
+                  key={key}
+                  name="modules[]"
+                  value={key}
+                  label={name}
+                  description={requires.length > 0 ? `${description}. Needs ${requires.map((r) => MODULES[r].name).join(", ")}.` : `${description}.`}
+                  checked={on.has(key)}
+                  onCheckedChange={(ticked) => toggle(key, ticked)}
+                />
+              );
+            })}
+          </div>
+          {group.key === "hms" && both && (
+            <p role="status" className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+              Both Inpatient modules are ticked: clinics on this plan get the HMS one.
+            </p>
+          )}
+        </fieldset>
+      ))}
     </div>
   );
 }
 
-export function CreatePlanDialog({ modules }: { modules: ModuleOption[] }) {
+export function CreatePlanDialog() {
   return (
     <FormDialog
       title="New plan"
@@ -77,7 +101,7 @@ export function CreatePlanDialog({ modules }: { modules: ModuleOption[] }) {
           <Field label="Description" name="description">
             <TextArea name="description" rows={2} />
           </Field>
-          <ModuleCheckboxes modules={modules} selected={[]} />
+          <ModuleCheckboxes selected={[]} />
           <SeatLimitFields limits={{}} />
           <SubmitButton className="w-full">Create plan</SubmitButton>
         </ActionForm>
@@ -86,7 +110,7 @@ export function CreatePlanDialog({ modules }: { modules: ModuleOption[] }) {
   );
 }
 
-export function EditPlanDialog({ plan, modules }: { plan: PlanValues; modules: ModuleOption[] }) {
+export function EditPlanDialog({ plan }: { plan: PlanValues }) {
   return (
     <FormDialog
       title={`Edit ${plan.name}`}
@@ -109,7 +133,7 @@ export function EditPlanDialog({ plan, modules }: { plan: PlanValues; modules: M
           <Field label="Description" name="description">
             <TextArea name="description" rows={2} defaultValue={plan.description ?? ""} />
           </Field>
-          <ModuleCheckboxes modules={modules} selected={plan.modules} />
+          <ModuleCheckboxes selected={plan.modules} />
           <SeatLimitFields limits={plan.seatLimits} />
           <CheckboxCard
             name="isActive"

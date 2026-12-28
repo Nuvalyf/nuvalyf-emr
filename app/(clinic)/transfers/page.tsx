@@ -22,7 +22,7 @@ const VIEWS = {
 } as const;
 
 export default async function TransfersPage({ searchParams }: { searchParams: Promise<{ show?: string }> }) {
-  const ctx = await requireClinic({ permission: "inpatient:read", module: "inpatient" });
+  const ctx = await requireClinic({ permission: "inpatient:read", module: "hms_transfers" });
   const { show } = await searchParams;
   const tab = show === "done" ? "done" : show === "held" ? "held" : "open";
   const data = await withClinic({ clinicId: ctx.clinicId, userId: ctx.userId }, async (tx) => ({

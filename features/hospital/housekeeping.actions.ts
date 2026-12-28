@@ -9,7 +9,7 @@ import { checkbox, idField, optionalId, optionalText, requiredText, stringList }
 import { markRead, myNotifications } from "./common.service";
 import { assignTask, completeTask, createTask, logLinenWaste, raiseTicket, startTask, updateTicket, verifyTask } from "./housekeeping.service";
 
-const MODULE = "inpatient" as const;
+const MODULE = "hms_housekeeping" as const;
 const anyOf = (session: Parameters<typeof can>[0], perms: Parameters<typeof can>[1][], message: string) => {
   if (!perms.some((p) => can(session, p))) throw new AppError(message);
 };
@@ -90,7 +90,7 @@ export const linenWasteAction = clinicAction(
 );
 
 export const markNotificationsReadAction = clinicAction(
-  { name: "notifications.markRead", permission: null, schema: z.object({ id: optionalId, all: checkbox }) },
+  { name: "notifications.markRead", permission: null, module: "hospital", schema: z.object({ id: optionalId, all: checkbox }) },
   async ({ session, db }, input) =>
     db(async (tx) => {
       const ids = input.all ? (await myNotifications(tx, session.userId, session.permissions, 200)).filter((n) => !n.read).map((n) => n.id) : input.id ? [input.id] : [];

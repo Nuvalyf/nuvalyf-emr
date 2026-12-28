@@ -7,6 +7,7 @@ import { can } from "@/lib/auth/clinic-session";
 import { AppError } from "@/lib/errors";
 import { checkbox, idField, optionalText, requiredText, stringList } from "@/lib/validation";
 import { isValidDateString, todayInTimeZone } from "@/lib/time";
+import { requireApprovalRoute } from "./approvals.service";
 import { APPROVAL_EXECUTORS_LOADED } from "./approval-executors";
 import {
   CLEARANCE_PERMISSION,
@@ -28,7 +29,7 @@ import { DISCOUNT_REASONS, REFUND_REASONS, labelOf } from "./lists";
 
 const reasonText = (list: { value: string; label: string }[], v: string) => (list.some((o) => o.value === v) ? labelOf(list, v) : v);
 
-const MODULE = "inpatient" as const;
+const MODULE = "hms_inpatient" as const;
 void APPROVAL_EXECUTORS_LOADED;
 const amount = (label: string) => z.string({ message: `${label} is required` }).trim().regex(/^\d{1,9}(\.\d{1,2})?$/, `${label}: enter an amount like 500 or 500.50`);
 const target = z.object({ admissionId: idField });
@@ -101,6 +102,7 @@ export const reopenBillAction = clinicAction(
   { name: "discharge.reopenBill", permission: "inpatient:bill", module: MODULE, schema: z.object({ admissionId: idField, reason: requiredText(300, "Reason") }) },
   async ({ session, db, audit }, input) =>
     db(async (tx) => {
+      requireApprovalRoute(session, "inpatient:adjust");
       const a = await requestReopen(tx, session.clinicId, input.admissionId, reasonText(REFUND_REASONS, input.reason), session.userId);
       await audit(tx, { action: "BILL_REOPEN_REQUESTED", targetType: "approval", targetId: a.id, details: { admissionId: input.admissionId, reason: input.reason } });
     }),
@@ -110,6 +112,7 @@ export const discountRequestAction = clinicAction(
   { name: "discharge.discount", permission: "inpatient:bill", module: MODULE, schema: z.object({ admissionId: idField, amount: amount("Discount"), reason: requiredText(300, "Reason") }) },
   async ({ session, db, audit }, input) =>
     db(async (tx) => {
+      requireApprovalRoute(session, "inpatient:adjust");
       const r = await requestDiscount(tx, session.clinicId, input.admissionId, { ...input, reason: reasonText(DISCOUNT_REASONS, input.reason), canApplyDirectly: can(session, "inpatient:adjust") }, session.userId);
       await audit(tx, { action: r.applied ? "DISCOUNT_APPLIED" : "DISCOUNT_REQUESTED", targetType: "admission", targetId: input.admissionId, details: { amount: input.amount, reason: input.reason } });
       return r;
@@ -120,6 +123,7 @@ export const refundRequestAction = clinicAction(
   { name: "discharge.refund", permission: "inpatient:bill", module: MODULE, schema: z.object({ admissionId: idField, amount: amount("Refund"), method: z.enum(["cash", "upi", "card", "bank", "cheque"], { message: "Choose how the money goes back" }), reason: requiredText(300, "Reason") }) },
   async ({ session, db, audit }, input) =>
     db(async (tx) => {
+      requireApprovalRoute(session, "inpatient:bill");
       const a = await requestRefund(tx, session.clinicId, input.admissionId, { ...input, reason: reasonText(REFUND_REASONS, input.reason) }, session.userId);
       await audit(tx, { action: "REFUND_REQUESTED", targetType: "approval", targetId: a.id, details: { admissionId: input.admissionId, amount: input.amount } });
     }),
@@ -129,6 +133,7 @@ export const chargeCancelRequestAction = clinicAction(
   { name: "discharge.chargeCancel", permission: "inpatient:bill", module: MODULE, schema: z.object({ chargeId: idField, reason: requiredText(300, "Reason") }) },
   async ({ session, db, audit }, input) =>
     db(async (tx) => {
+      requireApprovalRoute(session, "inpatient:adjust");
       const a = await requestChargeCancel(tx, session.clinicId, input.chargeId, reasonText(REFUND_REASONS, input.reason), session.userId);
       await audit(tx, { action: "CHARGE_CANCEL_REQUESTED", targetType: "approval", targetId: a.id, details: { chargeId: input.chargeId } });
     }),
@@ -138,6 +143,7 @@ export const unpaidDischargeAction = clinicAction(
   { name: "discharge.unpaid", permission: "inpatient:bill", module: MODULE, schema: z.object({ admissionId: idField, reason: requiredText(300, "Reason") }) },
   async ({ session, db, audit }, input) =>
     db(async (tx) => {
+      requireApprovalRoute(session, "inpatient:adjust");
       const a = await requestUnpaidDischarge(tx, session.clinicId, input.admissionId, input.reason, session.userId);
       await audit(tx, { action: "UNPAID_DISCHARGE_REQUESTED", targetType: "approval", targetId: a.id, details: { admissionId: input.admissionId } });
     }),

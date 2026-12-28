@@ -1,6 +1,6 @@
 // Default system roles, copied into every clinic at onboarding. Derived from
 // the role flow diagrams: each role holds only what its job needs.
-import type { ModuleKey } from "./modules";
+import { hasAnyModule, type ModuleKey, type ModuleRequirement } from "./modules";
 import type { Permission } from "./permissions";
 
 export type SystemRoleKey =
@@ -24,6 +24,8 @@ type RoleTemplate = {
   home: string;
   /** The home only exists with this module; otherwise the role lands on /today. */
   homeModule?: ModuleKey;
+  /** The role only does something with this module (or one of these): it is not offered without it. */
+  module?: ModuleRequirement;
   permissions: Permission[];
 };
 
@@ -191,28 +193,32 @@ export const SYSTEM_ROLES: Record<SystemRoleKey, RoleTemplate> = {
     name: "Bed Manager",
     description: "Runs the bed board: allocation, reservations, transfers and blocked beds.",
     home: "/inpatient",
-    homeModule: "inpatient",
+    homeModule: "hms_inpatient",
+    module: ["hms_beds", "hms_requests", "hms_transfers"],
     permissions: ["patient:read", "inpatient:read", "inpatient:admit", "bed:manage", "er:read", "housekeeping:work"],
   },
   insurance_officer: {
     name: "Insurance Desk",
     description: "Eligibility, pre-auth, queries, discharge claims and settlements.",
     home: "/insurance",
-    homeModule: "inpatient",
+    homeModule: "hms_insurance",
+    module: "hms_insurance",
     permissions: ["patient:read", "inpatient:read", "insurance:manage"],
   },
   housekeeping: {
     name: "Housekeeping",
     description: "Cleaning tasks, maintenance tickets, linen and waste.",
     home: "/housekeeping",
-    homeModule: "inpatient",
+    homeModule: "hms_housekeeping",
+    module: "hms_housekeeping",
     permissions: ["housekeeping:work"],
   },
   ward_store: {
     name: "Ward Stores",
     description: "Issues indents, receives stock, runs counts and crash carts.",
     home: "/ward-stock",
-    homeModule: "inpatient",
+    homeModule: "hms_stock",
+    module: "hms_stock",
     permissions: ["wardstock:use", "wardstock:manage"],
   },
 };
@@ -221,6 +227,12 @@ export const SYSTEM_ROLE_KEYS = Object.keys(SYSTEM_ROLES) as SystemRoleKey[];
 
 export function isSystemRoleKey(value: string): value is SystemRoleKey {
   return value in SYSTEM_ROLES;
+}
+
+/** Whether a role is offered to a clinic with these modules. A clinic's own roles always are. */
+export function roleOffered(key: string, modules: ReadonlySet<ModuleKey>): boolean {
+  const required = isSystemRoleKey(key) ? SYSTEM_ROLES[key].module : undefined;
+  return !required || hasAnyModule(modules, required);
 }
 
 /** Landing page for a user holding these roles (first match in priority order). */

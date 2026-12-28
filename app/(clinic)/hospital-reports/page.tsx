@@ -7,17 +7,20 @@ import { buttonClass } from "@/components/app/buttons";
 import { requireClinic } from "@/lib/auth/clinic-session";
 import { withClinic } from "@/lib/db";
 import { isValidDateString, todayInTimeZone } from "@/lib/time";
-import { hospitalReport, REPORT_KEYS, toCsv } from "@/features/hospital/reports.service";
+import { REPORT_MODULES } from "@/lib/navigation";
+import { hasAnyModule } from "@/lib/access/modules";
+import { hospitalReport, REPORT_KEYS, REPORT_NEEDS, toCsv } from "@/features/hospital/reports.service";
 
 export const metadata = { title: "Hospital reports" };
 
 const LABELS: Record<string, string> = { occupancy: "Occupancy", los: "Length of stay", er: "ER times", discharge: "Discharge turnaround", turnover: "Bed turnover", claims: "Claims", revenue: "Revenue", stock: "Stock" };
 
 export default async function HospitalReportsPage({ searchParams }: { searchParams: Promise<{ r?: string; from?: string; to?: string }> }) {
-  const ctx = await requireClinic({ permission: "hospital:reports", module: "inpatient" });
+  const ctx = await requireClinic({ permission: "hospital:reports", module: REPORT_MODULES });
   const sp = await searchParams;
   const today = todayInTimeZone(ctx.timezone);
-  const key = (REPORT_KEYS as readonly string[]).includes(sp.r ?? "") ? sp.r! : "occupancy";
+  const keys = REPORT_KEYS.filter((k) => hasAnyModule(ctx.modules, REPORT_NEEDS[k]));
+  const key = keys.find((k) => k === sp.r) ?? keys[0];
   const monthStart = `${today.slice(0, 8)}01`;
   let from = sp.from && isValidDateString(sp.from) ? sp.from : monthStart;
   const to = sp.to && isValidDateString(sp.to) ? sp.to : today;
@@ -55,7 +58,7 @@ export default async function HospitalReportsPage({ searchParams }: { searchPara
           This month
         </Link>
       </form>
-      <TabNav label="Reports" active={key} tabs={REPORT_KEYS.map((k) => ({ key: k, label: LABELS[k], href: q(k) }))} />
+      <TabNav label="Reports" active={key} tabs={keys.map((k) => ({ key: k, label: LABELS[k], href: q(k) }))} />
       <Panel flush title={report.title} description={report.description}>
         <DataTable
           rows={report.rows.map((cells, i) => ({ i, cells }))}

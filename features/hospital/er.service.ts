@@ -12,6 +12,7 @@ import { fromMinor, toMinor } from "@/lib/money";
 import { getHospitalSettings, hospitalNumber, logEvent, notify, patchHospitalSettings, personName } from "./common.service";
 import { assertTransition, ER_FLOW, erTab, retriageDue, TransitionError, triageChangeNeedsReason } from "./hospital-rules";
 import { recordVitals, type VitalsSave } from "./chart.service";
+import { clinicModules } from "@/features/auth/clinic-modules.service";
 import { createAdmissionRequest } from "./requests.service";
 import { ER_OPEN_STATUSES, labelOf, SEXES } from "./lists";
 
@@ -226,6 +227,7 @@ export async function decideDisposition(tx: Tx, clinicId: string, id: string, in
     return { patientId: v.patientId, requestId: null };
   }
   if (input.decision === "lama" && !input.lamaFormSigned) throw new AppError("LAMA needs the signed form.");
+  if (input.decision === "admit" && !(await clinicModules(tx, clinicId)).has("hms_requests")) throw new AppError("Admission requests are not in this clinic's plan. Complete the ER visit, then admit from Inpatients.");
   if (input.decision === "admit" && !input.wardType) throw new AppError("Pick the ward type for admission.");
   if (input.decision === "refer" && !input.referTo) throw new AppError("Enter the receiving hospital.");
   move(v.status, "disposition_decided");

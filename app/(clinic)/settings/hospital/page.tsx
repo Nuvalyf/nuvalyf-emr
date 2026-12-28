@@ -9,6 +9,7 @@ import { buttonClass } from "@/components/app/buttons";
 import { SpecDialog, SpecForm, type FieldSpec } from "@/components/hospital/spec-form";
 import { requireClinic } from "@/lib/auth/clinic-session";
 import { withClinic } from "@/lib/db";
+import { hasAnyModule, type ModuleRequirement } from "@/lib/access/modules";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { formatMoney } from "@/lib/money";
 import { todayInTimeZone } from "@/lib/time";
@@ -45,6 +46,7 @@ import {
   CLAIM_DOCUMENTS,
   EXTENSIBLE_LISTS,
   FEATURE_KEYS,
+  FEATURE_MODULE,
   FUNCTION_COUNTS,
   GENDER_RULES,
   HOSPITAL_TYPES,
@@ -78,11 +80,20 @@ const STEPS = [
   ["review", "12. Review"],
 ] as const;
 type Step = (typeof STEPS)[number][0];
+/** Steps that only matter with one of these modules. */
+const STEP_MODULES: Partial<Record<Step, ModuleRequirement>> = {
+  tariffs: ["hms_inpatient", "hms_requests"],
+  clinical: ["hms_inpatient", "hms_emergency"],
+  discharge: "hms_inpatient",
+  inventory: "hms_stock",
+  insurance: ["hms_insurance", "hms_requests"],
+};
 
 export default async function HospitalSetupPage({ searchParams }: { searchParams: Promise<{ step?: string }> }) {
-  const ctx = await requireClinic({ permission: "settings:manage", module: "inpatient" });
+  const ctx = await requireClinic({ permission: "settings:manage", module: "hospital" });
   const { step: raw } = await searchParams;
-  const step: Step = (STEPS.find(([k]) => k === raw)?.[0] ?? "profile") as Step;
+  const steps = STEPS.filter(([k]) => !STEP_MODULES[k] || hasAnyModule(ctx.modules, STEP_MODULES[k]!));
+  const step: Step = (steps.find(([k]) => k === raw)?.[0] ?? "profile") as Step;
   const today = todayInTimeZone(ctx.timezone);
   const data = await withClinic({ clinicId: ctx.clinicId, userId: ctx.userId }, async (tx) => ({
     cfg: await getHospitalSettings(tx, ctx.clinicId),
@@ -97,6 +108,7 @@ export default async function HospitalSetupPage({ searchParams }: { searchParams
     currency: (await getClinicSettings(tx, ctx.clinicId)).currency,
   }));
   const { cfg } = data;
+  const planSwitches = FEATURE_KEYS.filter((f) => !FEATURE_MODULE[f.value] || ctx.modules.has(FEATURE_MODULE[f.value]));
   const tree = locationTree(data.locations);
   const money = (v: string) => formatMoney(v, data.currency);
   const placeOptions = [...tree.byId.values()].filter((l) => (l.kind === "ward" || l.kind === "room") && l.isActive).map((l) => ({ value: l.id, label: l.path }));
@@ -112,7 +124,7 @@ export default async function HospitalSetupPage({ searchParams }: { searchParams
         description="Set up the hospital once, check it, then publish. Wards, beds, tariffs, clinical templates, insurance and operations."
         actions={cfg.publishedAt ? <StatusBadge tone="success">Live since {formatDate(cfg.publishedAt, ctx.timezone)}</StatusBadge> : <StatusBadge tone="warning">Not published</StatusBadge>}
       />
-      <TabNav label="Setup steps" active={step} tabs={STEPS.map(([key, label]) => ({ key, label, href: `/settings/hospital?step=${key}` }))} />
+      <TabNav label="Setup steps" active={step} tabs={steps.map(([key, label]) => ({ key, label, href: `/settings/hospital?step=${key}` }))} />
 
       {step === "profile" && (
         <Panel title="Hospital profile" description="Cannot continue if the name, registration or number formats are missing.">
@@ -135,11 +147,11 @@ export default async function HospitalSetupPage({ searchParams }: { searchParams
       )}
 
       {step === "modules" && (
-        <Panel title="Modules" description="Switch off what this hospital does not run. NHCX needs the insurance desk; HDU needs ICU.">
+        <Panel title="Modules" description="Your plan decides which modules you have. Switch off what this hospital does not run. NHCX needs the insurance desk; HDU needs ICU.">
           <SpecForm
             action={saveFeaturesAction}
             submitLabel="Save modules"
-            fields={[{ name: "features", label: "Enabled", type: "checks", options: FEATURE_KEYS, defaultValue: FEATURE_KEYS.filter((f) => cfg.features[f.value]).map((f) => f.value) }]}
+            fields={[{ name: "features", label: "Enabled", type: "checks", options: planSwitches, defaultValue: planSwitches.filter((f) => cfg.features[f.value]).map((f) => f.value) }]}
           />
         </Panel>
       )}

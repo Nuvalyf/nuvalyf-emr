@@ -25,7 +25,7 @@ import {
   waitlistRequest,
 } from "./requests.service";
 
-const MODULE = "inpatient" as const;
+const MODULE = "hms_requests" as const;
 const money = (label: string) => z.string({ message: `${label} is required` }).trim().regex(/^\d{1,9}(\.\d{1,2})?$/, `${label}: enter an amount like 500 or 500.50`);
 const optionalMoney = z
   .union([z.literal(""), z.string().trim().regex(/^\d{1,9}(\.\d{1,2})?$/, "Enter an amount like 500")])
@@ -218,7 +218,7 @@ export const acceptPatientAction = clinicAction(
   {
     name: "hospital.acceptPatient",
     permission: "nursing:care",
-    module: MODULE,
+    module: ["hms_beds", "hms_nursing"],
     schema: z.object({
       admissionId: idField,
       belongings: optionalText(1000),
@@ -238,7 +238,7 @@ export const acceptPatientAction = clinicAction(
 );
 
 export const bedStatusAction = clinicAction(
-  { name: "hospital.bedStatus", permission: "bed:manage", module: MODULE, schema: z.object({ bedId: idField, status: z.enum(["blocked", "vacant_ready"]), reason: optionalText(300) }) },
+  { name: "hospital.bedStatus", permission: "bed:manage", module: "hms_beds", schema: z.object({ bedId: idField, status: z.enum(["blocked", "vacant_ready"]), reason: optionalText(300) }) },
   async ({ session, db, audit }, input) =>
     db(async (tx) => {
       await changeBedStatus(tx, session.clinicId, input.bedId, input, session.userId);

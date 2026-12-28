@@ -1,6 +1,6 @@
 // Hospital IPD and Emergency (NuvaUnite IPD/ER module flow, phases 0 to 8).
 // docs/HOSPITAL_IPD_ER.md describes the flows. Everything here belongs to the
-// "inpatient" module and to one clinic (row-level security on clinic_id).
+// "hospital" module and to one clinic (row-level security on clinic_id).
 //
 // Clinical rows (vitals, notes, orders, doses, alerts, stock used) carry an
 // ER visit, an admission or both: when the ER admits a patient the admission

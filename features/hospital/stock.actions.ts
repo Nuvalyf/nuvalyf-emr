@@ -7,6 +7,7 @@ import { can } from "@/lib/auth/clinic-session";
 import { AppError } from "@/lib/errors";
 import { checkbox, idField, optionalId, optionalText, requiredText } from "@/lib/validation";
 import { isValidDateString, todayInTimeZone } from "@/lib/time";
+import { requireApprovalRoute } from "./approvals.service";
 import { APPROVAL_EXECUTORS_LOADED } from "./approval-executors";
 import {
   cartCheck,
@@ -30,7 +31,7 @@ import {
   useItem,
 } from "./stock.service";
 
-const MODULE = "inpatient" as const;
+const MODULE = "hms_stock" as const;
 void APPROVAL_EXECUTORS_LOADED;
 const qty = (label = "Quantity") => z.coerce.number({ message: `${label} is required` }).int(`${label}: whole numbers only`).min(1, `${label} must be at least 1`).max(100000);
 const price = z.string().trim().regex(/^\d{1,8}(\.\d{1,2})?$/, "Enter a price like 12 or 12.50");
@@ -100,6 +101,7 @@ export const damageAction = clinicAction(
   { name: "stock.damage", permission: "wardstock:use", module: MODULE, schema: z.object({ batchId: idField, quantity: qty(), reason: requiredText(30, "Reason"), note: optionalText(300) }) },
   async ({ session, db, audit }, input) =>
     db(async (tx) => {
+      requireApprovalRoute(session, "wardstock:manage");
       const a = await reportDamage(tx, session.clinicId, input, session.userId);
       await audit(tx, { action: "WARD_STOCK_WRITEOFF_REQUESTED", targetType: "approval", targetId: a.id, details: { batchId: input.batchId, quantity: input.quantity } });
     }),
@@ -185,6 +187,7 @@ export const submitCountAction = clinicAction(
   { name: "stock.submitCount", permission: "wardstock:use", module: MODULE, schema: z.object({ id: idField }).catchall(z.unknown()) },
   async ({ session, db, audit }, input) =>
     db(async (tx) => {
+      requireApprovalRoute(session, "wardstock:manage");
       const r = await submitCount(tx, session.clinicId, input.id, { counted: numbersFrom(input, "c_"), reasons: textsFrom(input, "why_") }, session.userId);
       await audit(tx, { action: "STOCK_COUNT_SUBMITTED", targetType: "stock_count", targetId: input.id, details: { needsApproval: r.approval } });
       return r;

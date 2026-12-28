@@ -14,7 +14,7 @@ export const metadata = { title: "Notifications" };
 
 /** In-app notifications from the last 14 days: yours, and those for your role. */
 export default async function NotificationsPage() {
-  const ctx = await requireClinic();
+  const ctx = await requireClinic({ module: "hospital" });
   const rows = await withClinic({ clinicId: ctx.clinicId, userId: ctx.userId }, (tx) => myNotifications(tx, ctx.userId, ctx.permissions, 200));
   const unread = rows.filter((n) => !n.read).length;
   return (

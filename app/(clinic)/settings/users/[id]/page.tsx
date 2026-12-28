@@ -10,6 +10,7 @@ import { getStaff } from "@/features/staff/staff.service";
 import { listRoles } from "@/features/staff/roles.service";
 import { getSeatUsage } from "@/features/staff/seats.service";
 import { fullReason } from "@/lib/access/seats";
+import { roleOffered } from "@/lib/access/roles";
 import { formatDateTime, formatRelative } from "@/lib/format";
 import { ReissuePasswordDialog, ResetTwoStepButton } from "../StaffDialogs";
 import { EditStaffForm, StaffStatusButton } from "./StaffControls";
@@ -94,7 +95,7 @@ export default async function StaffDetailPage({ params }: { params: Promise<{ id
             registrationCouncil: member.registrationCouncil ?? "",
             roles: member.roles.map((r) => r.key),
           }}
-          roleOptions={roles.map((r) => ({ key: r.key, name: r.name, description: r.description, full: fullReason(seats.find((s) => s.key === r.key)) }))}
+          roleOptions={roles.filter((r) => roleOffered(r.key, ctx.modules) || member.roles.some((held) => held.key === r.key)).map((r) => ({ key: r.key, name: r.name, description: r.description, full: fullReason(seats.find((s) => s.key === r.key)) }))}
         />
       </Panel>
     </PageShell>

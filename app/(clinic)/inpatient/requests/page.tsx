@@ -33,7 +33,7 @@ const TABS = [
 const PRIORITY_TONE: Record<string, BadgeTone> = { immediate: "danger", urgent: "warning", routine: "neutral" };
 
 export default async function RequestsPage({ searchParams }: { searchParams: Promise<{ tab?: string; q?: string }> }) {
-  const ctx = await requireClinic({ permission: "inpatient:read", module: "inpatient" });
+  const ctx = await requireClinic({ permission: "inpatient:read", module: "hms_requests" });
   const { tab: raw, q = "" } = await searchParams;
   const tab = TABS.find(([k]) => k === raw) ?? TABS[0];
   const search = q.trim().slice(0, 100);

@@ -29,6 +29,7 @@ import { ageOn, displayPatientName } from "@/features/patients/patient-rules";
 import { addCharge, admitPatient, recordAdmissionPayment } from "@/features/inpatient/inpatient.service";
 import { ensureBedDetails, getHospitalSettings, hospitalNumber, logEvent, notify, personName, setBedStatus } from "./common.service";
 import { approvalNeeded, assertTransition, bedMismatches, buildEstimate, dayOfStay, REQUEST_FLOW, STAGE_FLOW, TransitionError, type BedFacts, type Mismatch } from "./hospital-rules";
+import { clinicModules } from "@/features/auth/clinic-modules.service";
 import { applicableTariff } from "./setup.service";
 import { approvedFor, onApproved, requestApproval } from "./approvals.service";
 import { BED_STATUSES, type BedStatus } from "./lists";
@@ -213,9 +214,19 @@ function pathOf(byId: Map<string, LocationRow>, id: string | null) {
   return parts;
 }
 
+/** Without housekeeping, a bed nobody is in never waits for a cleaning (also when the plan changed meanwhile). */
+async function releaseUncleanedBeds(tx: Tx, clinicId: string) {
+  if ((await clinicModules(tx, clinicId)).has("hms_housekeeping")) return;
+  await tx
+    .update(bedDetails)
+    .set({ status: "vacant_ready", statusReason: null, statusAt: new Date(), updatedAt: new Date() })
+    .where(and(inArray(bedDetails.status, ["cleaning", "occupied", "discharge_planned"]), sql`not exists (select 1 from ${bedStays} s where s.bed_id = ${bedDetails.bedId} and s.ended_at is null)`));
+}
+
 /** Every bed with its place, status (occupancy from the stay is authoritative), patient and reservation. */
 export async function bedBoardData(tx: Tx, clinicId: string, today: string, now = new Date()) {
   await expireReservations(tx, clinicId);
+  await releaseUncleanedBeds(tx, clinicId);
   const [bedRows, locations, stays, reservations] = await Promise.all([
     tx
       .select({ bed: beds, category: bedCategories, d: bedDetails })
@@ -347,6 +358,10 @@ export async function reserveBed(
         { kind: "bed_mismatch", subjectType: "request", subjectId: requestId, title: `Bed ${option.code} for ${r.number}`, reason: `${option.mismatches.map((m) => m.text).join("; ")}. ${input.overrideReason}`, payload: { bedId: input.bedId, approval: option.approval, holdMinutes: input.holdMinutes ?? null }, href: `/inpatient/requests/${requestId}` },
         actorId,
       );
+      if (a.applied) {
+        await tx.update(admissionRequests).set({ mismatch: { bedId: input.bedId, items: option.mismatches } }).where(eq(admissionRequests.id, requestId));
+        return { reserved: true };
+      }
       await tx.update(admissionRequests).set({ mismatch: { bedId: input.bedId, items: option.mismatches, approvalId: a.id }, updatedAt: new Date() }).where(eq(admissionRequests.id, requestId));
       return { reserved: false, approvalId: a.id, mismatches: option.mismatches };
     }
@@ -489,6 +504,7 @@ export async function admitFromRequest(tx: Tx, clinicId: string, requestId: stri
   const r = await requireRequest(tx, requestId);
   move(REQUEST_FLOW, r.status, "admitted", "request");
   if (!r.bedId) throw new AppError("Reserve a bed first.");
+  const modules = await clinicModules(tx, clinicId);
   if (now.getTime() - input.admittedAt.getTime() > 3_600_000 && !input.backdateReason) throw new AppError("The admission time is more than an hour ago; give the reason for back-dating.");
   const emergency = r.admissionType === "emergency";
   if (!emergency) {
@@ -516,7 +532,8 @@ export async function admitFromRequest(tx: Tx, clinicId: string, requestId: stri
     requestId,
     erVisitId: r.erVisitId,
     admissionType: r.admissionType,
-    stage: "awaiting_arrival",
+    // Received on the ward from the bed board or the nursing station; with neither, on admission.
+    stage: modules.has("hms_beds") || modules.has("hms_nursing") ? "awaiting_arrival" : "in_ward",
     speciality: r.speciality,
     diagnosis: r.diagnosis,
     icdCode: r.icdCode,
@@ -561,6 +578,16 @@ export async function admitFromRequest(tx: Tx, clinicId: string, requestId: stri
 /** Admit a known patient directly to a vacant bed (an emergency without a prior request). */
 export async function ensureDetailsForAdmission(tx: Tx, clinicId: string, admissionId: string) {
   await tx.insert(admissionDetails).values({ admissionId, clinicId, stage: "in_ward" }).onConflictDoNothing();
+}
+
+/** Before a direct admission or bed change (no request or transfer order): the bed must not be held, blocked or uncleaned. */
+export async function assertBedUsable(tx: Tx, clinicId: string, bedId: string) {
+  await expireReservations(tx, clinicId);
+  await releaseUncleanedBeds(tx, clinicId);
+  const d = await ensureBedDetails(tx, clinicId, bedId);
+  if (d.status === "reserved") throw new AppError("That bed is reserved for another patient.");
+  if (d.status === "blocked" || d.status === "retired") throw new AppError("That bed is blocked.");
+  if (d.status === "cleaning") throw new AppError("That bed is still being cleaned.");
 }
 
 export async function acceptPatient(

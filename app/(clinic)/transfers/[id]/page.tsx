@@ -24,7 +24,7 @@ export const metadata = { title: "Transfer" };
 const LEAVES = ["inter_branch", "external"];
 
 export default async function TransferPage({ params }: { params: Promise<{ id: string }> }) {
-  const ctx = await requireClinic({ permission: "inpatient:read", module: "inpatient" });
+  const ctx = await requireClinic({ permission: "inpatient:read", module: "hms_transfers" });
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const today = todayInTimeZone(ctx.timezone);

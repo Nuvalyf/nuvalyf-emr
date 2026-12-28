@@ -13,7 +13,7 @@ import { errorToResult } from "@/lib/errors";
 import { withClinic, withPlatform, type Tx } from "@/lib/db";
 import { recordAudit, recordPlatformAudit, type ClinicAuditEvent, type PlatformAuditEvent } from "@/lib/audit";
 import { getRequestMeta, type RequestMeta } from "@/lib/request";
-import type { ModuleKey } from "@/lib/access/modules";
+import { hasAnyModule, type ModuleRequirement } from "@/lib/access/modules";
 import type { Permission } from "@/lib/access/permissions";
 import { can, getClinicSession, recordDenied, type ClinicContext } from "@/lib/auth/clinic-session";
 import { getOperatorSession, type OperatorContext, type OperatorRole } from "@/lib/auth/platform-session";
@@ -43,7 +43,7 @@ type ClinicActionConfig<S extends z.ZodType> = {
   name: string;
   /** All listed permissions are required. `null` = any signed-in user. */
   permission: Permission | readonly Permission[] | null;
-  module?: ModuleKey;
+  module?: ModuleRequirement;
   schema: S;
   allowPendingPasswordChange?: boolean;
   /** Two-step setup itself must work while setup is pending. */
@@ -56,7 +56,7 @@ export type ActionMeta = {
   kind: "clinic" | "platform";
   name: string;
   permission?: Permission | readonly Permission[] | null;
-  module?: ModuleKey;
+  module?: ModuleRequirement;
   role?: OperatorRole;
 };
 
@@ -78,7 +78,7 @@ export function clinicAction<S extends z.ZodType, R>(
     if (session.mustEnrollMfa && !config.allowPendingMfa && !config.allowPendingPasswordChange && !config.allowPendingEmail) {
       return fail("Set up two-step sign-in before continuing.");
     }
-    if (config.module && !session.modules.has(config.module)) {
+    if (config.module && !hasAnyModule(session.modules, config.module)) {
       return fail("This feature is not included in your clinic's plan.");
     }
     if (config.permission && !can(session, config.permission)) {

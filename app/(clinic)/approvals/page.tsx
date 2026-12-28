@@ -23,7 +23,7 @@ import { personName } from "@/features/hospital/common.service";
 export const metadata = { title: "Approvals inbox" };
 
 export default async function ApprovalsPage({ searchParams }: { searchParams: Promise<{ show?: string }> }) {
-  const ctx = await requireClinic({ module: "inpatient" });
+  const ctx = await requireClinic({ module: "hms_approvals" });
   const { show } = await searchParams;
   const tab = show === "decided" ? "decided" : show === "delegation" ? "delegation" : "pending";
   const boss = can(ctx, "approval:decide");

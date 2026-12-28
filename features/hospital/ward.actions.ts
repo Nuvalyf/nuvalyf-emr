@@ -29,7 +29,7 @@ import {
   updateWardFlags,
 } from "./ward.service";
 
-const MODULE = "inpatient" as const;
+const MODULE = "hms_inpatient" as const;
 
 export const changeConsultantAction = clinicAction(
   { name: "ward.changeConsultant", permission: "inpatient:admit", module: MODULE, schema: z.object({ admissionId: idField, doctorId: idField, reason: requiredText(300, "Reason") }) },
@@ -81,7 +81,7 @@ export const wardFlagsAction = clinicAction(
 // ---------------------------------------------------------------------------
 
 export const startShiftAction = clinicAction(
-  { name: "ward.startShift", permission: "nursing:care", module: MODULE, schema: z.object({ admissionIds: stringList.pipe(z.array(z.uuid())) }) },
+  { name: "ward.startShift", permission: "nursing:care", module: "hms_nursing", schema: z.object({ admissionIds: stringList.pipe(z.array(z.uuid())) }) },
   async ({ session, db, audit }, input) =>
     db(async (tx) => {
       await startShift(tx, session.clinicId, session.userId, input.admissionIds);
@@ -90,12 +90,12 @@ export const startShiftAction = clinicAction(
 );
 
 export const releasePatientAction = clinicAction(
-  { name: "ward.releasePatient", permission: "nursing:care", module: MODULE, schema: z.object({ admissionId: idField }) },
+  { name: "ward.releasePatient", permission: "nursing:care", module: "hms_nursing", schema: z.object({ admissionId: idField }) },
   async ({ session, db }, input) => db(async (tx) => releasePatient(tx, session.userId, input.admissionId)),
 );
 
 export const generateHandoverAction = clinicAction(
-  { name: "ward.generateHandover", permission: "nursing:care", module: MODULE, schema: z.object({}) },
+  { name: "ward.generateHandover", permission: "nursing:care", module: "hms_nursing", schema: z.object({}) },
   async ({ session, db, audit }) =>
     db(async (tx) => {
       const row = await generateHandover(tx, session.clinicId, session.userId, session.timezone, todayInTimeZone(session.timezone));
@@ -105,7 +105,7 @@ export const generateHandoverAction = clinicAction(
 );
 
 export const signHandoverAction = clinicAction(
-  { name: "ward.signHandover", permission: "nursing:care", module: MODULE, schema: z.object({ id: idField, toNurseId: idField, note: optionalText(2000) }) },
+  { name: "ward.signHandover", permission: "nursing:care", module: "hms_nursing", schema: z.object({ id: idField, toNurseId: idField, note: optionalText(2000) }) },
   async ({ session, db, audit }, input) =>
     db(async (tx) => {
       await signHandover(tx, session.clinicId, input.id, session.userId, input);
@@ -114,7 +114,7 @@ export const signHandoverAction = clinicAction(
 );
 
 export const receiveHandoverAction = clinicAction(
-  { name: "ward.receiveHandover", permission: "nursing:care", module: MODULE, schema: z.object({ id: idField }) },
+  { name: "ward.receiveHandover", permission: "nursing:care", module: "hms_nursing", schema: z.object({ id: idField }) },
   async ({ session, db, audit }, input) =>
     db(async (tx) => {
       await receiveHandover(tx, session.clinicId, input.id, session.userId);
@@ -130,7 +130,7 @@ export const requestTransferAction = clinicAction(
   {
     name: "ward.requestTransfer",
     permission: "order:write",
-    module: MODULE,
+    module: "hms_transfers",
     schema: z.object({
       admissionId: idField,
       transferType: z.enum(["step_up", "step_down", "ward_change", "temporary", "inter_branch", "external"], { message: "Choose the transfer type" }),
@@ -152,7 +152,7 @@ export const requestTransferAction = clinicAction(
 );
 
 export const reserveTransferBedAction = clinicAction(
-  { name: "ward.reserveTransferBed", permission: "bed:manage", module: MODULE, schema: z.object({ id: idField, bedId: idField, holdOldBed: checkbox, tierConsent: checkbox }) },
+  { name: "ward.reserveTransferBed", permission: "bed:manage", module: "hms_transfers", schema: z.object({ id: idField, bedId: idField, holdOldBed: checkbox, tierConsent: checkbox }) },
   async ({ session, db, audit }, input) =>
     db(async (tx) => {
       await reserveTransferBed(tx, session.clinicId, input.id, input, session.userId);
@@ -161,7 +161,7 @@ export const reserveTransferBedAction = clinicAction(
 );
 
 export const transferHandoverAction = clinicAction(
-  { name: "ward.transferHandover", permission: "nursing:care", module: MODULE, schema: z.object({ id: idField, condition: requiredText(300, "Condition"), lines: optionalText(500), medicines: optionalText(1000), pending: optionalText(1000) }) },
+  { name: "ward.transferHandover", permission: "nursing:care", module: "hms_transfers", schema: z.object({ id: idField, condition: requiredText(300, "Condition"), lines: optionalText(500), medicines: optionalText(1000), pending: optionalText(1000) }) },
   async ({ session, db, audit }, input) =>
     db(async (tx) => {
       await transferHandover(tx, session.clinicId, input.id, input, session.userId);
@@ -170,7 +170,7 @@ export const transferHandoverAction = clinicAction(
 );
 
 export const startTransferAction = clinicAction(
-  { name: "ward.startTransfer", permission: "nursing:care", module: MODULE, schema: z.object({ id: idField, escorts: stringList, equipment: stringList }) },
+  { name: "ward.startTransfer", permission: "nursing:care", module: "hms_transfers", schema: z.object({ id: idField, escorts: stringList, equipment: stringList }) },
   async ({ session, db, audit }, input) =>
     db(async (tx) => {
       await startTransfer(tx, session.clinicId, input.id, input, session.userId);
@@ -179,7 +179,7 @@ export const startTransferAction = clinicAction(
 );
 
 export const acceptTransferAction = clinicAction(
-  { name: "ward.acceptTransfer", permission: "nursing:care", module: MODULE, schema: z.object({ id: idField, scannedMrn: optionalText(40), manualReason: optionalText(200), note: optionalText(500) }) },
+  { name: "ward.acceptTransfer", permission: "nursing:care", module: "hms_transfers", schema: z.object({ id: idField, scannedMrn: optionalText(40), manualReason: optionalText(200), note: optionalText(500) }) },
   async ({ session, db, audit }, input) =>
     db(async (tx) => {
       await acceptTransfer(tx, session.clinicId, input.id, input, session.userId);
@@ -188,7 +188,7 @@ export const acceptTransferAction = clinicAction(
 );
 
 export const sendOutAction = clinicAction(
-  { name: "ward.sendOut", permission: "nursing:care", module: MODULE, schema: z.object({ id: idField }) },
+  { name: "ward.sendOut", permission: "nursing:care", module: "hms_transfers", schema: z.object({ id: idField }) },
   async ({ session, db, audit }, input) =>
     db(async (tx) => {
       await sendOut(tx, session.clinicId, input.id, session.userId);
@@ -197,7 +197,7 @@ export const sendOutAction = clinicAction(
 );
 
 export const markReturnedAction = clinicAction(
-  { name: "ward.markReturned", permission: "nursing:care", module: MODULE, schema: z.object({ id: idField, note: optionalText(300) }) },
+  { name: "ward.markReturned", permission: "nursing:care", module: "hms_transfers", schema: z.object({ id: idField, note: optionalText(300) }) },
   async ({ session, db, audit }, input) =>
     db(async (tx) => {
       await markReturned(tx, session.clinicId, input.id, session.userId, input.note ?? null);
@@ -207,7 +207,7 @@ export const markReturnedAction = clinicAction(
 
 // The doctor cancels their own order; bed management rejects when no bed can be found.
 export const stopTransferAction = clinicAction(
-  { name: "ward.stopTransfer", permission: null, module: MODULE, schema: z.object({ id: idField, to: z.enum(["rejected", "cancelled"]), reason: requiredText(300, "Reason") }) },
+  { name: "ward.stopTransfer", permission: null, module: "hms_transfers", schema: z.object({ id: idField, to: z.enum(["rejected", "cancelled"]), reason: requiredText(300, "Reason") }) },
   async ({ session, db, audit }, input) => {
     if (input.to === "rejected" && !can(session, "bed:manage")) throw new AppError("Only bed management can reject a transfer.");
     if (input.to === "cancelled" && !can(session, "order:write") && !can(session, "bed:manage")) throw new AppError("You cannot cancel a transfer.");
@@ -219,7 +219,7 @@ export const stopTransferAction = clinicAction(
 );
 
 export const releaseHeldBedAction = clinicAction(
-  { name: "ward.releaseHeldBed", permission: "bed:manage", module: MODULE, schema: z.object({ id: idField }) },
+  { name: "ward.releaseHeldBed", permission: "bed:manage", module: "hms_transfers", schema: z.object({ id: idField }) },
   async ({ session, db, audit }, input) =>
     db(async (tx) => {
       await releaseHeldBed(tx, session.clinicId, input.id, session.userId);

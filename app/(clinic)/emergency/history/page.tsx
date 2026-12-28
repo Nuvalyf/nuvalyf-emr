@@ -13,7 +13,7 @@ import { DISPOSITIONS, ER_OPEN_STATUSES, ER_STATUS_LABELS, labelOf } from "@/fea
 export const metadata = { title: "ER history" };
 
 export default async function ErHistoryPage({ searchParams }: { searchParams: Promise<{ show?: string; q?: string }> }) {
-  const ctx = await requireClinic({ permission: "er:read", module: "inpatient" });
+  const ctx = await requireClinic({ permission: "er:read", module: "hms_emergency" });
   const { show, q = "" } = await searchParams;
   const tab = show === "codes" ? "codes" : "visits";
   const data = await withClinic({ clinicId: ctx.clinicId, userId: ctx.userId }, async (tx) => ({

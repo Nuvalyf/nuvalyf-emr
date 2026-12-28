@@ -16,7 +16,7 @@ import { ARRIVAL_MODES, SEXES } from "@/features/hospital/lists";
 export const metadata = { title: "Register ER arrival" };
 
 export default async function NewArrivalPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
-  const ctx = await requireClinic({ permission: "er:register", module: "inpatient" });
+  const ctx = await requireClinic({ permission: "er:register", module: "hms_emergency" });
   const { q = "" } = await searchParams;
   const search = q.trim().slice(0, 100);
   const today = todayInTimeZone(ctx.timezone);

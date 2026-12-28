@@ -9,7 +9,7 @@ import { atClinicTime, localDateTime } from "./validation";
 import { APPROVAL_EXECUTORS_LOADED } from "./approval-executors";
 import { addDelegation, decideApproval, endDelegation } from "./approvals.service";
 
-const MODULE = "inpatient" as const;
+const MODULE = "hms_approvals" as const;
 void APPROVAL_EXECUTORS_LOADED;
 
 // Delegates may decide within their limit, so the check is in the service.

@@ -8,7 +8,7 @@ import { ConfirmAction } from "@/components/app/dialogs";
 import { AutoRefresh } from "@/components/app/auto-refresh";
 import { ButtonLink } from "@/components/app/buttons";
 import { SpecDialog } from "@/components/hospital/spec-form";
-import { can, requireClinic } from "@/lib/auth/clinic-session";
+import { can, hasModule, requireClinic } from "@/lib/auth/clinic-session";
 import { withClinic } from "@/lib/db";
 import { formatDateTime, formatRelative } from "@/lib/format";
 import { todayInTimeZone } from "@/lib/time";
@@ -31,7 +31,7 @@ const TABS = [
 ] as const;
 
 export default async function NursingPage({ searchParams }: { searchParams: Promise<{ tab?: string; ward?: string }> }) {
-  const ctx = await requireClinic({ permission: "inpatient:read", module: "inpatient" });
+  const ctx = await requireClinic({ permission: "inpatient:read", module: "hms_nursing" });
   const { tab: raw, ward } = await searchParams;
   const tab = TABS.find(([k]) => k === raw)?.[0] ?? "mine";
   const nurse = can(ctx, "nursing:care");
@@ -47,7 +47,7 @@ export default async function NursingPage({ searchParams }: { searchParams: Prom
       mine,
       doses: tab === "medicines" ? await dueDoses(tx, scope) : [],
       incoming: await incomingPatients(tx),
-      moving: (await listTransfers(tx, ["requested", "ready_to_move", "in_transit", "bed_reserved", "sent_out"])).filter((t) => t.status !== "requested" || ["temporary", "inter_branch", "external"].includes(t.transferType)),
+      moving: !hasModule(ctx, "hms_transfers") ? [] : (await listTransfers(tx, ["requested", "ready_to_move", "in_transit", "bed_reserved", "sent_out"])).filter((t) => t.status !== "requested" || ["temporary", "inter_branch", "external"].includes(t.transferType)),
       handovers: tab === "handover" ? await handoversFor(tx, ctx.userId) : [],
       nurses: tab === "handover" ? (await clinicalStaff(tx)).nurses.filter((n) => n.value !== ctx.userId) : [],
     };
@@ -206,7 +206,7 @@ export default async function NursingPage({ searchParams }: { searchParams: Prom
               </ul>
             )}
           </Panel>
-          <Panel flush title="Transfers to act on" description="Hand over, start the move, accept the patient, or mark a patient back from OT or scan.">
+          {hasModule(ctx, "hms_transfers") && <Panel flush title="Transfers to act on" description="Hand over, start the move, accept the patient, or mark a patient back from OT or scan.">
             <DataTable
               rows={data.moving}
               rowKey={(t) => t.id}
@@ -219,7 +219,7 @@ export default async function NursingPage({ searchParams }: { searchParams: Prom
                 { key: "x", header: "", align: "right", cell: (t) => <ButtonLink href={`/transfers/${t.id}`} variant="secondary" size="sm">Open</ButtonLink> },
               ]}
             />
-          </Panel>
+          </Panel>}
         </>
       )}
 

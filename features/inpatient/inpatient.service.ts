@@ -9,6 +9,7 @@ import { admissionCharges, admissionDetails, admissionPayments, admissions, bedC
 import { AppError, pgError } from "@/lib/errors";
 import { fromMinor, toMinor } from "@/lib/money";
 import { ageOn, displayPatientName } from "@/features/patients/patient-rules";
+import { clinicModules } from "@/features/auth/clinic-modules.service";
 import { nextCounter } from "@/features/patients/patients.service";
 import { staffName } from "@/features/clinical/encounters.service";
 import { counterKey, documentNumber, fiscalYear } from "@/features/pharmacy/numbering";
@@ -186,7 +187,7 @@ export async function transferBed(tx: Tx, clinicId: string, admissionId: string,
   const { bed, category } = await freeBed(tx, bedId);
   await tx.update(bedStays).set({ endedAt: at }).where(eq(bedStays.id, stay.id));
   await tx.insert(bedStays).values({ clinicId, admissionId, bedId: bed.id, bedLabel: bedLabel(bed), categoryName: category.name, dailyRate: category.dailyRate, startedAt: at });
-  return { patientId: admission.patientId, from: stay.bedLabel, to: bedLabel(bed) };
+  return { patientId: admission.patientId, from: stay.bedLabel, fromBedId: stay.bedId, to: bedLabel(bed) };
 }
 
 export async function dischargePatient(tx: Tx, admissionId: string, at: Date, actorId: string, now = new Date()) {
@@ -291,8 +292,9 @@ export async function admissionBill(tx: Tx, admissionId: string, now = new Date(
 
 /** A frozen or final bill takes no new charges until it is reopened (hospital discharge, phase 6). */
 export async function assertBillOpen(tx: Tx, admissionId: string) {
-  const [d] = await tx.select({ status: admissionDetails.billStatus }).from(admissionDetails).where(eq(admissionDetails.admissionId, admissionId)).limit(1);
-  if (d && ["frozen", "finalised", "credit_approved"].includes(d.status)) throw new AppError("The bill is frozen. Reopen it (needs approval) to change charges.");
+  const [d] = await tx.select({ clinicId: admissionDetails.clinicId, status: admissionDetails.billStatus }).from(admissionDetails).where(eq(admissionDetails.admissionId, admissionId)).limit(1);
+  // Only the hospital bill can be frozen and reopened: a clinic back on the plain inpatient bill is not locked out of it.
+  if (d && ["frozen", "finalised", "credit_approved"].includes(d.status) && (await clinicModules(tx, d.clinicId)).has("hms_inpatient")) throw new AppError("The bill is frozen. Reopen it (needs approval) to change charges.");
 }
 
 export type ChargeInput = { kind: string; description: string; quantity: number; unitAmount: string };

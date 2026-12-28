@@ -28,7 +28,7 @@ import {
   voidErCharge,
 } from "./er.service";
 
-const MODULE = "inpatient" as const;
+const MODULE = "hms_emergency" as const;
 const money = (label: string) => z.string({ message: `${label} is required` }).trim().regex(/^\d{1,9}(\.\d{1,2})?$/, `${label}: enter an amount like 500 or 500.50`);
 const sexField = z.enum(["female", "male", "other", "unknown"], { message: "Choose the sex" });
 

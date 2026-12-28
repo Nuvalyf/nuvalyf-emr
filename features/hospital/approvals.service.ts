@@ -4,10 +4,13 @@ import "server-only";
 // person with approval:decide, with expiry and delegation by amount.
 import { and, desc, eq, gt, inArray, lt, sql } from "drizzle-orm";
 import type { Tx } from "@/lib/db";
+import type { ModuleKey } from "@/lib/access/modules";
+import type { Permission } from "@/lib/access/permissions";
 import { approvalDelegations, approvals, users } from "@/lib/db/schema";
 import type { APPROVAL_KINDS } from "@/lib/db/schema";
 import { AppError } from "@/lib/errors";
 import { toMinor } from "@/lib/money";
+import { clinicModules } from "@/features/auth/clinic-modules.service";
 import { getHospitalSettings, logEvent, notify, personName } from "./common.service";
 
 export type ApprovalKind = (typeof APPROVAL_KINDS)[number];
@@ -23,7 +26,18 @@ export type ApprovalRequest = {
   href?: string;
 };
 
+/**
+ * Without the approvals module there is no inbox to wait in: the change is made
+ * now, by someone allowed to change bills (or stock) themselves. Actions call
+ * this before asking for an approval.
+ */
+export function requireApprovalRoute(session: { modules: ReadonlySet<ModuleKey>; permissions: ReadonlySet<Permission> }, direct: Permission) {
+  if (!session.modules.has("hms_approvals") && !session.permissions.has(direct)) throw new AppError("You cannot make this change yourself. Ask someone who can adjust bills or stock.");
+}
+
+/** `applied`: the plan has no approvals inbox, so it was done straight away. */
 export async function requestApproval(tx: Tx, clinicId: string, input: ApprovalRequest, actorId: string) {
+  if (!(await clinicModules(tx, clinicId)).has("hms_approvals")) return applyDirectly(tx, clinicId, input, actorId);
   const cfg = await getHospitalSettings(tx, clinicId);
   const [dup] = await tx
     .select({ id: approvals.id })
@@ -56,7 +70,34 @@ export async function requestApproval(tx: Tx, clinicId: string, input: ApprovalR
     for (const d of delegates) await notify(tx, clinicId, { userId: d.delegateId, priority: "high", title: `Approval needed (delegated): ${input.title}`, href: "/approvals" });
   }
   await logEvent(tx, clinicId, actorId, { subjectType: input.subjectType, subjectId: input.subjectId, kind: "approval_requested", text: `Approval requested: ${input.title} (${input.reason})` });
-  return row;
+  return { id: row.id, applied: false };
+}
+
+async function applyDirectly(tx: Tx, clinicId: string, input: ApprovalRequest, actorId: string) {
+  // Kept as a decided approval, so the change and who made it stay on record.
+  const [row] = await tx
+    .insert(approvals)
+    .values({
+      clinicId,
+      kind: input.kind,
+      subjectType: input.subjectType,
+      subjectId: input.subjectId,
+      title: input.title,
+      amount: input.amount ?? null,
+      reason: input.reason,
+      payload: { ...(input.payload ?? {}), href: input.href ?? null },
+      requestedBy: actorId,
+      status: "approved",
+      decidedBy: actorId,
+      decidedAt: new Date(),
+      decisionNote: "Applied directly: no approvals inbox on this plan",
+    })
+    .returning();
+  const run = executors.get(input.kind);
+  if (!run) throw new AppError("This change cannot be made right now.");
+  await run(tx, clinicId, row, actorId);
+  await logEvent(tx, clinicId, actorId, { subjectType: input.subjectType, subjectId: input.subjectId, kind: "applied_directly", text: `${input.title} (${input.reason})`.slice(0, 500) });
+  return { id: row.id, applied: true };
 }
 
 /** Who may decide: anyone with approval:decide, or a delegate within their limit. */

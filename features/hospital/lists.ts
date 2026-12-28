@@ -3,6 +3,8 @@
 // level numbers are fixed so reports stay comparable; hospitals add their own
 // options to lists through Hospital setup → Lists (hospital_settings.lists).
 
+import type { ModuleKey } from "@/lib/access/modules";
+
 export type Option = { value: string; label: string };
 const opts = (pairs: readonly (readonly [string, string])[]): Option[] => pairs.map(([value, label]) => ({ value, label }));
 export const labelOf = (list: readonly Option[], value: string | null | undefined) => (value ? (list.find((o) => o.value === value)?.label ?? value) : "—");
@@ -32,6 +34,8 @@ export const FEATURE_KEYS = opts([
   ["housekeeping", "Housekeeping"],
   ["codes", "Emergency codes"],
 ]);
+/** The plan module a switch belongs to; the others are ward types of the hospital itself. */
+export const FEATURE_MODULE: Record<string, ModuleKey> = { er: "hms_emergency", codes: "hms_emergency", insurance: "hms_insurance", nhcx: "hms_insurance", wardStock: "hms_stock", housekeeping: "hms_housekeeping" };
 /** A module that needs another one on. */
 export const FEATURE_REQUIRES: Record<string, string[]> = { nhcx: ["insurance"], hdu: ["icu"] };
 

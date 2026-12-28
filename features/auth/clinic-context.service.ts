@@ -3,7 +3,7 @@ import "server-only";
 import { eq } from "drizzle-orm";
 import { withClinic } from "@/lib/db";
 import { clinicSettings, clinics, planModules, rolePermissions, roles, userRoles, users } from "@/lib/db/schema";
-import { MODULES, isModuleKey, type ModuleKey } from "@/lib/access/modules";
+import { effectiveModules, type ModuleKey } from "@/lib/access/modules";
 import { resolvePermissions, type Permission } from "@/lib/access/permissions";
 import { homeForRoles } from "@/lib/access/roles";
 import { clinicMfaRequired } from "./mfa";
@@ -90,9 +90,7 @@ export async function loadClinicContext(
       ? await tx.select({ module: planModules.module }).from(planModules).where(eq(planModules.planId, clinic.planId))
       : [];
     // Modules that are not offered (e.g. the hidden patient portal) never switch on.
-    const modules = new Set(
-      moduleRows.map((m) => m.module).filter((m): m is ModuleKey => isModuleKey(m) && MODULES[m].offered),
-    );
+    const modules = effectiveModules(moduleRows.map((m) => m.module));
 
     const [settings] = await tx
       .select({ timezone: clinicSettings.timezone, displayName: clinicSettings.displayName })

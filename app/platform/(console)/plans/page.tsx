@@ -4,7 +4,7 @@ import { StatusBadge } from "@/components/app/status-badge";
 import { requireOperator } from "@/lib/auth/platform-session";
 import { withPlatform } from "@/lib/db";
 import { listPlans } from "@/features/platform/plans.service";
-import { MODULES, OFFERED_MODULE_KEYS, isModuleKey } from "@/lib/access/modules";
+import { MODULE_GROUPS, MODULES, OFFERED_MODULE_KEYS, isModuleKey } from "@/lib/access/modules";
 import { roleName, SEAT_ROLE_KEYS } from "@/lib/access/seats";
 import { CreatePlanDialog, EditPlanDialog } from "./PlanForms";
 
@@ -15,12 +15,6 @@ export default async function PlansPage() {
   const plans = await withPlatform((db) => listPlans(db));
   const canEdit = operator.role === "platform_admin";
 
-  const moduleOptions = OFFERED_MODULE_KEYS.map((key) => ({
-    key,
-    name: MODULES[key].name,
-    description: MODULES[key].description,
-    requires: MODULES[key].requires.map((r) => MODULES[r].name),
-  }));
 
   return (
     <PageShell>
@@ -28,7 +22,7 @@ export default async function PlansPage() {
         icon={Layers}
         title="Plans"
         description="Which optional modules each plan includes, and how many staff accounts per role. A clinic with no plan has every optional module off and no account limits."
-        actions={canEdit ? <CreatePlanDialog modules={moduleOptions} /> : undefined}
+        actions={canEdit ? <CreatePlanDialog /> : undefined}
       />
 
       {plans.length === 0 ? (
@@ -55,27 +49,36 @@ export default async function PlansPage() {
                 canEdit ? (
                   <EditPlanDialog
                     plan={{ id: plan.id, name: plan.name, description: plan.description, isActive: plan.isActive, modules: plan.modules, seatLimits: plan.seatLimits }}
-                    modules={moduleOptions}
                   />
                 ) : undefined
               }
             >
               {plan.description && <p className="mb-4 text-sm text-zinc-600 dark:text-zinc-400">{plan.description}</p>}
-              <ul className="space-y-2 text-sm">
-                <li className="flex items-center justify-between">
-                  <span className="text-zinc-700 dark:text-zinc-300">Core clinic features</span>
-                  <StatusBadge tone="success">Included</StatusBadge>
-                </li>
-                {OFFERED_MODULE_KEYS.map((key) => {
-                  const included = plan.modules.filter(isModuleKey).includes(key);
-                  return (
-                    <li key={key} className="flex items-center justify-between">
-                      <span className={included ? "text-zinc-700 dark:text-zinc-300" : "text-zinc-400"}>{MODULES[key].name}</span>
-                      {included ? <StatusBadge tone="accent">On</StatusBadge> : <span className="text-xs text-zinc-400">Off</span>}
-                    </li>
-                  );
-                })}
-              </ul>
+              <div className="space-y-5">
+                {MODULE_GROUPS.map((group) => (
+                  <section key={group.key}>
+                    <h3 className="mb-2 text-xs font-semibold tracking-wide text-zinc-500 uppercase">{group.name}</h3>
+                    <ul className="space-y-2 text-sm">
+                      {group.key === "cms" && (
+                        <li className="flex items-center justify-between">
+                          <span className="text-zinc-700 dark:text-zinc-300">Core clinic features</span>
+                          <StatusBadge tone="success">Included</StatusBadge>
+                        </li>
+                      )}
+                      {OFFERED_MODULE_KEYS.filter((key) => MODULES[key].group === group.key).map((key) => {
+                        const included = plan.modules.filter(isModuleKey).includes(key);
+                        const replaced = key === "inpatient" && included && plan.modules.includes("hms_inpatient");
+                        return (
+                          <li key={key} className="flex items-center justify-between">
+                            <span className={included ? "text-zinc-700 dark:text-zinc-300" : "text-zinc-400"}>{MODULES[key].name}</span>
+                            {replaced ? <StatusBadge tone="neutral">HMS used</StatusBadge> : included ? <StatusBadge tone="accent">On</StatusBadge> : <span className="text-xs text-zinc-400">Off</span>}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </section>
+                ))}
+              </div>
               <p className="mt-5 mb-2 text-xs font-semibold tracking-wide text-zinc-500 uppercase">Staff accounts</p>
               <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
                 {SEAT_ROLE_KEYS.map((key) => (

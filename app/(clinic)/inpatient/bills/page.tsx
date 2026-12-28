@@ -16,7 +16,7 @@ const STAGE: Record<string, string> = { awaiting_arrival: "Arriving", in_ward: "
 
 /** Billing → Running bills: every stay whose money is still open. */
 export default async function RunningBillsPage() {
-  const ctx = await requireClinic({ permission: "inpatient:bill", module: "inpatient" });
+  const ctx = await requireClinic({ permission: "inpatient:bill", module: "hms_inpatient" });
   const data = await withClinic({ clinicId: ctx.clinicId, userId: ctx.userId }, async (tx) => ({
     rows: await runningBills(tx),
     currency: (await getClinicSettings(tx, ctx.clinicId)).currency,
