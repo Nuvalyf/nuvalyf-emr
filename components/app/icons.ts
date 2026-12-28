@@ -2,6 +2,11 @@
 // components (component functions cannot cross the server/client boundary).
 import {
   Activity,
+  Bell,
+  Brush,
+  LayoutGrid,
+  ShieldPlus,
+  Siren,
   BarChart3,
   Bed,
   Box,
@@ -33,6 +38,11 @@ import {
 
 export const ICONS = {
   activity: Activity,
+  bell: Bell,
+  brush: Brush,
+  layout: LayoutGrid,
+  shieldPlus: ShieldPlus,
+  siren: Siren,
   analytics: BarChart3,
   bed: Bed,
   box: Box,

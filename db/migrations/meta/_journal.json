@@ -232,6 +232,27 @@
       "when": 1797230034720,
       "tag": "0032_models_3d_permissions",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1797487651123,
+      "tag": "0033_hospital_ipd_er",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1797487685562,
+      "tag": "0034_hospital_roles",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1797488518983,
+      "tag": "0035_hospital_er_charges",
+      "breakpoints": true
     }
   ]
 }

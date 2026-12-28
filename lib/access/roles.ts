@@ -11,7 +11,11 @@ export type SystemRoleKey =
   | "pharmacist"
   | "lab_tech"
   | "analyst"
-  | "auditor";
+  | "auditor"
+  | "bed_manager"
+  | "insurance_officer"
+  | "housekeeping"
+  | "ward_store";
 
 type RoleTemplate = {
   name: string;
@@ -29,6 +33,15 @@ export const SYSTEM_ROLES: Record<SystemRoleKey, RoleTemplate> = {
     description: "Runs the practice. Reads the clinical record but cannot author it.",
     home: "/today",
     permissions: [
+      "er:read",
+      "er:register",
+      "bed:manage",
+      "insurance:manage",
+      "wardstock:use",
+      "wardstock:manage",
+      "housekeeping:work",
+      "approval:decide",
+      "hospital:reports",
       "patient:read",
       "patient:write",
       "emergency:admit",
@@ -64,6 +77,9 @@ export const SYSTEM_ROLES: Record<SystemRoleKey, RoleTemplate> = {
     description: "Registers, books, checks in and takes payment. No clinical notes.",
     home: "/today",
     permissions: [
+      "er:read",
+      "er:register",
+      "bed:manage",
       "patient:read",
       "patient:write",
       "emergency:admit",
@@ -83,6 +99,11 @@ export const SYSTEM_ROLES: Record<SystemRoleKey, RoleTemplate> = {
     description: "Triage: vitals, allergies, chief complaint and nursing notes before the consultation.",
     home: "/today",
     permissions: [
+      "er:read",
+      "er:register",
+      "nursing:care",
+      "wardstock:use",
+      "housekeeping:work",
       "patient:read",
       "patient:contact",
       "emergency:admit",
@@ -103,6 +124,10 @@ export const SYSTEM_ROLES: Record<SystemRoleKey, RoleTemplate> = {
     description: "Consults and prescribes. Signing needs a registration number.",
     home: "/today",
     permissions: [
+      "er:read",
+      "er:treat",
+      "order:write",
+      "nursing:care",
       "patient:read",
       "inpatient:read",
       "inpatient:admit",
@@ -130,6 +155,8 @@ export const SYSTEM_ROLES: Record<SystemRoleKey, RoleTemplate> = {
     home: "/pharmacy",
     homeModule: "pharmacy",
     permissions: [
+      "wardstock:use",
+      "wardstock:manage",
       "pharmacy:dispense",
       "pharmacy:sell",
       "stock:manage",
@@ -160,6 +187,34 @@ export const SYSTEM_ROLES: Record<SystemRoleKey, RoleTemplate> = {
     home: "/audit",
     permissions: ["audit:read"],
   },
+  bed_manager: {
+    name: "Bed Manager",
+    description: "Runs the bed board: allocation, reservations, transfers and blocked beds.",
+    home: "/inpatient",
+    homeModule: "inpatient",
+    permissions: ["patient:read", "inpatient:read", "inpatient:admit", "bed:manage", "er:read", "housekeeping:work"],
+  },
+  insurance_officer: {
+    name: "Insurance Desk",
+    description: "Eligibility, pre-auth, queries, discharge claims and settlements.",
+    home: "/insurance",
+    homeModule: "inpatient",
+    permissions: ["patient:read", "inpatient:read", "insurance:manage"],
+  },
+  housekeeping: {
+    name: "Housekeeping",
+    description: "Cleaning tasks, maintenance tickets, linen and waste.",
+    home: "/housekeeping",
+    homeModule: "inpatient",
+    permissions: ["housekeeping:work"],
+  },
+  ward_store: {
+    name: "Ward Stores",
+    description: "Issues indents, receives stock, runs counts and crash carts.",
+    home: "/ward-stock",
+    homeModule: "inpatient",
+    permissions: ["wardstock:use", "wardstock:manage"],
+  },
 };
 
 export const SYSTEM_ROLE_KEYS = Object.keys(SYSTEM_ROLES) as SystemRoleKey[];
@@ -177,6 +232,10 @@ export function homeForRoles(roleKeys: readonly string[], modules: ReadonlySet<M
     "receptionist",
     "pharmacist",
     "lab_tech",
+    "bed_manager",
+    "insurance_officer",
+    "ward_store",
+    "housekeeping",
     "analyst",
     "auditor",
   ];

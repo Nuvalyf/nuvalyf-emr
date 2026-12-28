@@ -40,7 +40,7 @@ export async function nextCounter(tx: Tx, clinicId: string, key: string): Promis
   return row.value;
 }
 
-async function nextMrn(tx: Tx, clinicId: string): Promise<string> {
+export async function nextMrn(tx: Tx, clinicId: string): Promise<string> {
   return `P-${String(await nextCounter(tx, clinicId, "mrn")).padStart(6, "0")}`;
 }
 

@@ -3,9 +3,13 @@ import { EmergencyButton } from "@/components/frontdesk/emergency-button";
 import { can, requireClinic } from "@/lib/auth/clinic-session";
 import { clinicNav } from "@/lib/navigation";
 import { clinicSignOutAction } from "@/features/auth/auth.actions";
+import { withClinic } from "@/lib/db";
+import { unreadCount } from "@/features/hospital/common.service";
+import { NotificationBell } from "@/components/hospital/notification-bell";
 
 export default async function ClinicLayout({ children }: { children: React.ReactNode }) {
   const ctx = await requireClinic();
+  const unread = await withClinic({ clinicId: ctx.clinicId, userId: ctx.userId }, (tx) => unreadCount(tx, ctx.userId, ctx.permissions));
 
   return (
     <AppShell
@@ -15,7 +19,12 @@ export default async function ClinicLayout({ children }: { children: React.React
       nav={clinicNav(ctx)}
       user={{ name: ctx.displayName, subtitle: ctx.email }}
       signOut={clinicSignOutAction}
-      headerSlot={can(ctx, "emergency:admit") ? <EmergencyButton /> : undefined}
+      headerSlot={
+        <div className="flex items-center gap-2">
+          <NotificationBell count={unread} />
+          {can(ctx, "emergency:admit") ? <EmergencyButton /> : null}
+        </div>
+      }
     >
       {children}
     </AppShell>
