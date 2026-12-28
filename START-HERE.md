@@ -15,15 +15,22 @@ npm run local
 The first start takes 1–2 minutes. It:
 - creates your own `.env` with fresh random secrets (yours only, don't send it to anyone),
 - starts a private database in `.local-db/`,
-- loads demo data (clinic, staff, 8 patients, today's queue),
 - opens the app at **http://localhost:3000**.
+
+The database starts empty: no clinic, staff or patients. To load demo data (clinic,
+staff, 8 patients, today's queue), use `npm run local:demo` instead.
 
 Keep the terminal open. **Ctrl+C** stops everything. To start over from empty:
 `npm run local:reset` and then `npm run local`.
 
 ## 2. Sign in
 
-http://localhost:3000/login, clinic code **demo-clinic**
+**Empty start:** sign in as the Super Admin (below). Create a plan first (**Plans → New
+plan**, tick the modules the clinic needs, e.g. 3D models), then **Clinics → New clinic**
+with that plan. The clinic admin's temporary password is shown once; they add the doctors
+and other staff.
+
+**Demo data only** (`npm run local:demo`): http://localhost:3000/login, clinic code **demo-clinic**
 
 | Role         | Email                 | Password        |
 |--------------|-----------------------|-----------------|
@@ -33,14 +40,17 @@ http://localhost:3000/login, clinic code **demo-clinic**
 | Front desk   | reception@demo.clinic | DemoFront@2026  |
 
 Super Admin: http://localhost:3000/platform/login with `PLATFORM_ADMIN_EMAIL` /
-`PLATFORM_ADMIN_PASSWORD` from your generated `.env` (also printed in the terminal).
+`PLATFORM_ADMIN_PASSWORD` from your generated `.env`.
 
 ## 3. What to review
+
+Uses the demo data (`npm run local:demo`).
 
 See **TEST-3D-FEATURE.md**. In short:
 1. Doctor → Today → open the consultation → **OPEN 3D MODEL TAB** (above Vitals).
 2. Sidebar **3D models** → patient table (PID, name, has-3D-model indicator, open button).
-3. A patient → **Musculoskeletal**, **Heart** and **ENT (nose & throat)** tabs: the same
+3. A patient → **Musculoskeletal**, **Heart**, **Kidney & urinary tract**, **ENT (nose & throat)**
+   and **Ear** tabs (the Eye is hidden until its new model arrives): the same
    viewer everywhere (rotate/pan/mark, layers, sections, mark a finding, click a finding
    to zoom to it, **Download PDF report**).
 
@@ -49,6 +59,8 @@ Main files for the 3D work:
 - `app/(clinic)/models-3d/[patientId]/anatomy-engine.ts`: 3D scene, picking, zoom (all organs)
 - `features/models3d/organ-profiles.ts`: one profile per organ (mesh names, layers, regions,
   units, condition lists). **To add a new organ model, add its GLB and a profile here.**
+- `features/models3d/dental-anatomy.ts`, `dental-rules.ts`, `dental.actions.ts` and
+  `app/(clinic)/models-3d/[patientId]/DentalPanels.tsx`: the dental chart
 - `features/models3d/msk-anatomy.ts`: musculoskeletal regions, tissues, condition lists
 - `app/(clinic)/models-3d/[patientId]/pdf/route.ts` and `lib/pdf/model-findings-pdf.ts`: PDF report
 - `app/(clinic)/models-3d/page.tsx`: patient table

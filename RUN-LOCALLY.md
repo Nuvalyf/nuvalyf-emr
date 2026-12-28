@@ -1,8 +1,8 @@
 # Run NuvaLyf locally (VS Code)
 
 **No Docker or PostgreSQL?** Just run `npm install` then `npm run local`.
-It starts a bundled database, seeds a demo clinic and starts the app.
-See `TEST-3D-FEATURE.md` for the demo logins.
+It starts a bundled, empty database and the app. For a demo clinic with sample
+patients, run `npm run local:demo` instead (logins in `TEST-3D-FEATURE.md`).
 
 Needs Node.js 22 and Docker Desktop (for the database). The `.env` in this
 folder is ready for local use, with fresh random secrets.
@@ -48,7 +48,7 @@ Run these in the VS Code terminal (PowerShell), from this folder.
 4. Open **3D models** in the sidebar (or **3D model** on the patient's record).
 
 Organ models go in `public/3d-models/organs/<organ-key>/model.glb`
-(`msk`, `heart`, `dentistry`, `ear`, `nose-tongue`). Until a model is there, its
+(`msk`, `heart`, `dentistry`, `ear`, `nose-tongue`, `kidney`). Until a model is there, its
 tab says "not delivered yet" and points cannot be placed.
 
 Patient points are saved to `data/3d-model-points/<clinicId>/<patientId>.json`.

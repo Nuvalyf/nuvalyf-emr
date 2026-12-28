@@ -13,7 +13,7 @@ import { todayInTimeZone } from "@/lib/time";
 import { renderModelFindingsPdf } from "@/lib/pdf/model-findings-pdf";
 import { pdfResponse, pharmacyPdfContext } from "@/features/pharmacy/pdf-context";
 import { staffName } from "@/features/clinical/encounters.service";
-import { ORGAN_CATALOG, isOrganKey } from "@/features/models3d/organ-catalog";
+import { ORGAN_CATALOG, isShownOrganKey } from "@/features/models3d/organ-catalog";
 import { ORGAN_PROFILES } from "@/features/models3d/organ-profiles";
 import { patientSnapshot } from "@/features/models3d/models3d.service";
 import { readPoints } from "@/features/models3d/point-store.service";
@@ -48,7 +48,7 @@ function decodeImage(dataUrl: string | undefined) {
 
 async function build(ctx: ClinicContext, patientId: string, input: z.infer<typeof bodySchema>) {
   if (!z.uuid().safeParse(patientId).success) return new Response("Not found.", { status: 404 });
-  const organ = input.organ && isOrganKey(input.organ) ? input.organ : "msk";
+  const organ = input.organ && isShownOrganKey(input.organ) ? input.organ : "msk";
   const meta = await getRequestMeta();
   const data = await withClinic({ clinicId: ctx.clinicId, userId: ctx.userId }, async (tx) => {
     let patient;
@@ -73,7 +73,7 @@ async function build(ctx: ClinicContext, patientId: string, input: z.infer<typeo
       details: { modelKey: organ, points: points.length },
       meta,
     });
-    return { patient, points, names: new Map(staff.map((s) => [s.id, staffName(s)])), context: await pharmacyPdfContext(tx, ctx.clinicId) };
+    return { patient, points, dental: organ === "dentistry" ? doc.dental : null, names: new Map(staff.map((s) => [s.id, staffName(s)])), context: await pharmacyPdfContext(tx, ctx.clinicId) };
   });
   if (!data) return new Response("Not found.", { status: 404 });
 
@@ -88,6 +88,7 @@ async function build(ctx: ClinicContext, patientId: string, input: z.infer<typeo
       credit: ORGAN_PROFILES[organ].credit,
       sideLabels: ORGAN_PROFILES[organ].sideLabels,
       image: decodeImage(input.image),
+      dental: data.dental,
     },
     data.context.letterhead,
     data.context.timezone,

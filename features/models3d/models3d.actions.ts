@@ -8,7 +8,7 @@ import { clinicAction } from "@/lib/auth/actions";
 import { AppError } from "@/lib/errors";
 import { todayInTimeZone } from "@/lib/time";
 import { idField, optionalText, requiredText } from "@/lib/validation";
-import { ORGAN_KEYS } from "./organ-catalog";
+import { SHOWN_ORGAN_KEYS, type OrganKey } from "./organ-catalog";
 import { COORDINATE_LIMIT, MESH_NAME_PATTERN, anatomySchema, POINT_STATUSES, SEVERITIES, addPoint, removePoint, updatePoint } from "./point-rules";
 import { changePoints } from "./point-store.service";
 import { patientSnapshot } from "./models3d.service";
@@ -37,7 +37,7 @@ export const addModelPointAction = clinicAction(
     module: MODULE,
     schema: z.object({
       patientId: idField,
-      modelKey: z.enum(ORGAN_KEYS, { message: "Choose an organ model" }),
+      modelKey: z.enum(SHOWN_ORGAN_KEYS as [OrganKey, ...OrganKey[]], { message: "Choose an organ model" }),
       x: coordinate("X"),
       y: coordinate("Y"),
       z: coordinate("Z"),

@@ -26,6 +26,7 @@ import {
   RotateCcw,
   Rotate3d,
   Scissors,
+  Smile,
   Stethoscope,
   Trash2,
   X,
@@ -39,6 +40,9 @@ import { ORGAN_CATALOG, type OrganKey } from "@/features/models3d/organ-catalog"
 import { ORGAN_PROFILES, structureWithSide, sideText, type OrganProfile, type SideChoice } from "@/features/models3d/organ-profiles";
 import { addModelPointAction, deleteModelPointAction, setModelPointStatusAction, updateModelPointAction } from "@/features/models3d/models3d.actions";
 import type { PointAnatomy } from "@/features/models3d/point-rules";
+import { DENTITIONS, dentalPartKey, dentitionWith, toothOfPart, type Dentition } from "@/features/models3d/dental-anatomy";
+import { hasDentalData, toothStates, type DentalChart, type ToothState } from "@/features/models3d/dental-rules";
+import { DentalPanel } from "./DentalPanels";
 import type { AnatomyEngine, Axis, EngineMarker, EngineState, PickHit, Tool } from "./anatomy-engine";
 
 export type AnatomyPoint = {
@@ -57,6 +61,8 @@ export type AnatomyPoint = {
 
 type Severity = AnatomyPoint["severity"];
 type Status = AnatomyPoint["status"];
+
+type PanelKey = "findings" | "layers" | "sections" | "dental";
 
 const SEVERITIES: Severity[] = ["Low", "Moderate", "High"];
 const SEVERITY_TONE: Record<Severity, BadgeTone> = { Low: "info", Moderate: "warning", High: "danger" };
@@ -79,12 +85,20 @@ export function AnatomyWorkspace({
   modelUrl,
   points,
   canWrite,
+  patientSex,
+  patientAge,
+  dental,
 }: {
   organKey: OrganKey;
   patientId: string;
   modelUrl: string;
   points: AnatomyPoint[];
   canWrite: boolean;
+  /** Sex and age pick the model's variant when the chart opens (kidney: male / female, teeth: adult / mixed / primary). */
+  patientSex: string;
+  patientAge: number | null;
+  /** The dental chart, on the dentistry model only. */
+  dental: DentalChart | null;
 }) {
   const router = useRouter();
   const [, startTransition] = useTransition();
@@ -99,13 +113,17 @@ export function AnatomyWorkspace({
 
   const [load, setLoad] = useState<{ text: string; fraction: number; error?: string; missing?: boolean } | null>({ text: "Loading anatomy model…", fraction: 0 });
   const [engineState, setEngineState] = useState<EngineState | null>(null);
-  const [tab, setTab] = useState<"findings" | "layers" | "sections">("findings");
+  const [tab, setTab] = useState<PanelKey>("findings");
   const [pending, setPending] = useState<PickHit | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [filter, setFilter] = useState<"all" | Status>("all");
 
   const ready = load === null;
-  const shown = useMemo(() => (filter === "all" ? points : points.filter((p) => p.status === filter)), [points, filter]);
+  const [tooth, setTooth] = useState<number | null>(null);
+  const shown = useMemo(
+    () => points.filter((p) => filter === "all" || p.status === filter),
+    [points, filter],
+  );
   const selected = points.find((p) => p.id === selectedId) ?? null;
   const activeCount = points.filter((p) => p.status === "Active").length;
   /** Findings per structure (part key), for the badges in the Structures list. */
@@ -130,8 +148,15 @@ export function AnatomyWorkspace({
     if (!p || !engine) return;
     setSelectedId(id);
     setTab("findings");
+    setTooth(toothOfPart(p.anatomy?.partKey));
     engine.focusPoint(p.position, p.anatomy?.normal ?? null, p.meshName);
     requestAnimationFrame(() => listRef.current?.querySelector(`[data-point="${id}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+  }, []);
+
+  /** Selects a tooth; a finding selected on another tooth is let go. */
+  const chooseTooth = useCallback((t: number | null) => {
+    setTooth(t);
+    setSelectedId((id) => (toothOfPart(pointsRef.current.find((p) => p.id === id)?.anatomy?.partKey) === t ? id : null));
   }, []);
 
   // Create the 3D engine once.
@@ -142,7 +167,11 @@ export function AnatomyWorkspace({
       if (cancelled || !stageRef.current || !canvasRef.current || !tipRef.current || !labelsRef.current) return;
       engine = new AnatomyEngine(ORGAN_PROFILES[organKey], stageRef.current, canvasRef.current, tipRef.current, labelsRef.current, {
         onProgress: (text, fraction) => setLoad({ text, fraction }),
-        onReady: () => setLoad(null),
+        onReady: () => {
+          const variants = ORGAN_PROFILES[organKey].variants;
+          if (variants) engine?.setVariant(variants.forSex(patientSex, patientAge));
+          setLoad(null);
+        },
         onError: (message) =>
           setLoad(
             message === "missing"
@@ -154,7 +183,9 @@ export function AnatomyWorkspace({
           setPending(hit);
           setSelectedId(null);
           setTab("findings");
+          setTooth(toothOfPart(hit.partKey));
         },
+        onPartClick: (partKey) => chooseTooth(toothOfPart(partKey)),
         onMarkerClick: (id) => focus(id),
         onNotice: (text) => toast.info(text.charAt(0).toUpperCase() + text.slice(1)),
       });
@@ -166,7 +197,7 @@ export function AnatomyWorkspace({
       engineRef.current?.dispose();
       engineRef.current = null;
     };
-  }, [organKey, modelUrl, focus]);
+  }, [organKey, modelUrl, focus]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Push markers to the scene whenever the findings or the selection change.
   useEffect(() => {
@@ -179,12 +210,39 @@ export function AnatomyWorkspace({
       normal: p.anatomy?.normal ?? null,
       color: p.status === "Resolved" ? RESOLVED_COLOUR : SEVERITY_COLOUR[p.severity],
       selected: p.id === selectedId,
+      partKey: p.anatomy?.partKey ?? null,
     }));
     if (pending) list.push({ id: "pending", no: "+", position: pending.position, normal: pending.normal, color: PENDING_COLOUR, selected: true, pending: true });
     engine.setMarkers(list);
   }, [shown, selectedId, pending, engineState === null]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const st = engineState;
+
+  /* ---- dental chart */
+  const chart = dental;
+  const dentition = (st?.variant ?? "adult") as Dentition;
+  const teeth = useMemo(() => (chart ? toothStates(chart, points) : null), [chart, points]);
+
+  // Missing teeth, and implants planned or in place, are drawn on the model.
+  useEffect(() => {
+    if (!teeth) return;
+    const parts = (test: (s: ToothState) => boolean) => Object.entries(teeth).flatMap(([t, s]) => (test(s) ? DENTITIONS.map((d) => dentalPartKey(d, Number(t))) : []));
+    engineRef.current?.setPartMarks({
+      absent: parts((s) => s.implant === "planned" || (s.missing && !s.implant)),
+      replaced: parts((s) => s.implant === "placed"),
+      requested: parts((s) => s.implant !== null),
+    });
+  }, [teeth, engineState === null]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (chart) engineRef.current?.selectPart(tooth ? dentalPartKey(dentition, tooth) : null);
+  }, [chart, tooth, dentition]);
+
+  /** From the tooth chart and the lists: select the tooth and turn the model to it. */
+  const goToTooth = (t: number) => {
+    chooseTooth(t);
+    engineRef.current?.framePart(dentalPartKey(dentitionWith(t, dentition), t));
+  };
 
   function setTool(t: Tool) {
     engineRef.current?.setTool(t);
@@ -263,6 +321,15 @@ export function AnatomyWorkspace({
           </OverlayButton>
         </div>
 
+        {profile.variants && (
+          <div className="absolute right-3 top-3 z-10" title={`${profile.variants.title}: set from the patient's ${profile.variants.chosenFrom ?? "sex"}, change if needed`}>
+            <Segmented>
+              {profile.variants.options.map((o) => (
+                <ToolButton key={o.key} active={st?.variant === o.key} onClick={() => engineRef.current?.setVariant(o.key)} label={o.label} />
+              ))}
+            </Segmented>
+          </div>
+        )}
         {profile.presets.length > 0 && (
           <div className="absolute right-3 top-3 z-10">
             <Segmented>
@@ -274,12 +341,12 @@ export function AnatomyWorkspace({
         )}
         {profile.opacity && (
           <label
-            className={cn("absolute right-3 z-10 hidden items-center gap-2 rounded-xl border border-white/15 bg-zinc-900/80 px-3 py-1.5 text-xs font-medium text-zinc-200 backdrop-blur sm:flex", profile.presets.length ? "top-14" : "top-3")}
+            className={cn("absolute right-3 z-10 hidden items-center gap-2 rounded-xl border border-white/15 bg-zinc-900/80 px-3 py-1.5 text-xs font-medium text-zinc-200 backdrop-blur sm:flex", profile.presets.length || profile.variants ? "top-14" : "top-3")}
             title={`Lower to see inside ${profile.subject}`}
           >
             {profile.opacity.label}
-            <input type="range" min={10} max={100} value={st?.opacity ?? 100} disabled={!st} onChange={(e) => engineRef.current?.setOpacity(+e.target.value)} className="w-24 accent-teal-500" />
-            <span className="w-8 text-right font-mono text-[11px] text-zinc-400">{st?.opacity ?? 100}%</span>
+            <input type="range" min={profile.opacity.min ?? 10} max={100} value={st?.opacity ?? profile.opacity.initial ?? 100} disabled={!st} onChange={(e) => engineRef.current?.setOpacity(+e.target.value)} className="w-24 accent-teal-500" />
+            <span className="w-8 text-right font-mono text-[11px] text-zinc-400">{st?.opacity ?? profile.opacity.initial ?? 100}%</span>
           </label>
         )}
 
@@ -309,20 +376,21 @@ export function AnatomyWorkspace({
           </label>
         </div>
 
-        <div className="pointer-events-none absolute bottom-3 right-3 z-10 hidden text-right text-[11px] leading-4 text-zinc-400 lg:block">
+        {/* The dental model is pale and reaches behind this text when zoomed in. */}
+        <div className={cn("pointer-events-none absolute bottom-3 right-3 z-10 hidden max-w-[16rem] text-right text-[11px] leading-4 text-zinc-400 lg:block", chart && "rounded-lg bg-zinc-950/70 px-2 py-1 text-zinc-300")}>
           Coordinates in mm · origin: {profile.coordinateNote}
           <br />
           +X patient left · +Y superior · +Z anterior
           {profile.credit && (
             <>
               <br />
-              <span className="text-zinc-600">{profile.credit}</span>
+              <span className={chart ? "text-zinc-400" : "text-zinc-600"}>{profile.credit}</span>
             </>
           )}
         </div>
 
         {st?.tool === "select" && ready && (
-          <div className={cn("pointer-events-none absolute left-1/2 z-10 -translate-x-1/2 rounded-full bg-amber-400 px-4 py-1.5 text-xs font-semibold text-zinc-950 shadow-lg", profile.opacity && profile.presets.length ? "top-28" : "top-16")}>
+          <div className={cn("pointer-events-none absolute left-1/2 z-10 -translate-x-1/2 rounded-full bg-amber-400 px-4 py-1.5 text-xs font-semibold text-zinc-950 shadow-lg", profile.opacity && (profile.presets.length || profile.variants) ? "top-28" : "top-16")}>
             Marking: click the exact problem site · right-drag to rotate
           </div>
         )}
@@ -351,12 +419,16 @@ export function AnatomyWorkspace({
       {/* ------------------------------------------------ side panel */}
       <div className="flex min-h-0 flex-col rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900 xl:h-[calc(100vh-14rem)] xl:min-h-[560px]">
         <div className="flex gap-1 border-b border-zinc-100 p-2 dark:border-zinc-800">
-          <PanelTab active={tab === "findings"} onClick={() => setTab("findings")} icon={Stethoscope} label="Findings" badge={activeCount || undefined} />
-          <PanelTab active={tab === "layers"} onClick={() => setTab("layers")} icon={Layers} label="Layers" />
-          <PanelTab active={tab === "sections"} onClick={() => setTab("sections")} icon={Scissors} label="Sections" badge={st ? (["x", "y", "z"] as Axis[]).filter((a) => st.sections[a].on).length || undefined : undefined} />
+          <PanelTab fit={!!chart} active={tab === "findings"} onClick={() => setTab("findings")} icon={Stethoscope} label="Findings" badge={activeCount || undefined} />
+          <PanelTab fit={!!chart} active={tab === "layers"} onClick={() => setTab("layers")} icon={Layers} label="Layers" />
+          <PanelTab fit={!!chart} active={tab === "sections"} onClick={() => setTab("sections")} icon={Scissors} label="Sections" badge={st ? (["x", "y", "z"] as Axis[]).filter((a) => st.sections[a].on).length || undefined : undefined} />
+          {chart && <PanelTab fit={!!chart} active={tab === "dental"} onClick={() => setTab("dental")} icon={Smile} label="Dental" alert={chart.alerts.length > 0 || !!chart.alertNotes} />}
         </div>
 
         <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto p-4">
+          {chart && teeth && tab === "dental" && (
+            <DentalPanel patientId={patientId} chart={chart} canWrite={canWrite} tooth={tooth} onTooth={goToTooth} dentition={dentition} states={teeth} />
+          )}
           {tab === "findings" && (
             <div className="space-y-4">
               {canWrite && !pending && (
@@ -442,7 +514,7 @@ export function AnatomyWorkspace({
                 <Legend colour="bg-yellow-400" label="Unsaved" />
               </div>
               <div className="grid grid-cols-[1fr_auto] gap-2">
-                <button type="button" disabled={(!ready && !load?.missing) || pdfBusy || points.length === 0} onClick={downloadPdf} className={buttonClass("primary", "md")} title="PDF on the clinic letterhead with a picture of the current 3D view and every finding">
+                <button type="button" disabled={(!ready && !load?.missing) || pdfBusy || (points.length === 0 && !hasDentalData(chart))} onClick={downloadPdf} className={buttonClass("primary", "md")} title="PDF on the clinic letterhead with a picture of the current 3D view and every finding">
                   {pdfBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />} Download PDF report
                 </button>
                 <a href={`/models-3d/${patientId}/json`} className={buttonClass("secondary", "md")} title="Raw data (JSON)">
@@ -468,11 +540,11 @@ export function AnatomyWorkspace({
                 {profile.opacity && (
                   <div className="mt-3 flex items-center gap-3 text-sm">
                     <span className="w-28 shrink-0 text-zinc-600 dark:text-zinc-400">{profile.opacity.label}</span>
-                    <input type="range" min={10} max={100} value={st.opacity} onChange={(e) => engineRef.current?.setOpacity(+e.target.value)} className="flex-1 accent-teal-600" />
+                    <input type="range" min={profile.opacity.min ?? 10} max={100} value={st.opacity} onChange={(e) => engineRef.current?.setOpacity(+e.target.value)} className="flex-1 accent-teal-600" />
                     <span className="w-10 text-right font-mono text-xs text-zinc-500">{st.opacity}%</span>
                   </div>
                 )}
-                {profile.opacity && <p className="mt-1 text-xs text-zinc-400">Below 60% you can mark structures inside.</p>}
+                {profile.opacity && <p className="mt-1 text-xs text-zinc-400">{profile.opacity.min === 0 ? "Below 60% you can mark structures inside. Raise it to 60% or more to mark the layer itself." : "Below 60% you can mark structures inside."}</p>}
               </section>
               {(profile.regions.length > 0 || profile.sides) && (
                 <section>
@@ -526,7 +598,8 @@ export function AnatomyWorkspace({
                   </div>
                   <p className="mb-2 text-xs text-zinc-400">Tick to show or hide. Click a name to show only that structure and zoom to it.</p>
                   {profile.structures.groups.map((g) => {
-                    const items = profile.structures!.items.filter((i) => i.group === g.key);
+                    const variantOff = profile.variants?.options.find((o) => o.key === st.variant)?.hideParts ?? [];
+                    const items = profile.structures!.items.filter((i) => i.group === g.key && !variantOff.includes(i.key));
                     if (!items.length) return null;
                     return (
                       <div key={g.key} className="mb-3">
@@ -597,7 +670,7 @@ export function AnatomyWorkspace({
               </div>
             </div>
           )}
-          {tab !== "findings" && !st && <p className="text-sm text-zinc-500">Available once the model has loaded.</p>}
+          {(tab === "layers" || tab === "sections") && !st && <p className="text-sm text-zinc-500">Available once the model has loaded.</p>}
         </div>
       </div>
     </div>
@@ -956,18 +1029,24 @@ function OverlayButton({ children, onClick, title, small }: { children: React.Re
   );
 }
 
-function PanelTab({ active, onClick, icon: Icon, label, badge }: { active: boolean; onClick: () => void; icon: React.ComponentType<{ className?: string }>; label: string; badge?: number }) {
+function PanelTab({ active, onClick, icon: Icon, label, badge, alert, fit }: { /** Four tabs: share the width by content, so no label or icon is squeezed. */ fit?: boolean; alert?: boolean; active: boolean; onClick: () => void; icon: React.ComponentType<{ className?: string }>; label: string; badge?: number }) {
   return (
     <button
       type="button"
       onClick={onClick}
       className={cn(
-        "flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-semibold transition-colors",
+        "flex min-w-0 items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-semibold transition-colors",
+        fit ? "flex-auto" : "flex-1",
         active ? "bg-(--accent-soft) text-(--accent-text)" : "text-zinc-500 hover:bg-zinc-50 hover:text-zinc-800 dark:hover:bg-zinc-800",
       )}
     >
-      <Icon className="h-4 w-4" /> {label}
+      <Icon className="h-4 w-4 shrink-0" /> {label}
       {badge ? <span className="rounded-full bg-(--accent-solid) px-1.5 text-[11px] text-white">{badge}</span> : null}
+      {alert && (
+        <span className="rounded-full bg-red-600 px-1.5 text-[11px] text-white" title="Medical alerts recorded" aria-label="medical alerts recorded">
+          !
+        </span>
+      )}
     </button>
   );
 }

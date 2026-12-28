@@ -17,6 +17,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import { z } from "zod";
 import { AppError } from "@/lib/errors";
+import { hasDentalData } from "./dental-rules";
 import { emptyDocument, pointsDocumentSchema, type PointsDocument } from "./point-rules";
 
 export function pointsRoot(): string {
@@ -68,6 +69,32 @@ async function writePoints(doc: PointsDocument): Promise<void> {
   }
 }
 
+/**
+ * Dental X-rays and photos, beside the points file:
+ *   <MODEL_POINTS_DIR>/<clinicId>/<patientId>-images/<imageId>
+ */
+function imageFile(clinicId: string, patientId: string, imageId: string): string {
+  if (!uuid.safeParse(imageId).success) throw new Error("Invalid image id");
+  return path.join(pointsFile(clinicId, patientId).replace(/\.json$/, "-images"), imageId);
+}
+
+export async function writeImage(clinicId: string, patientId: string, imageId: string, bytes: Uint8Array): Promise<void> {
+  const file = imageFile(clinicId, patientId, imageId);
+  await fs.mkdir(path.dirname(file), { recursive: true, mode: 0o700 });
+  await fs.writeFile(file, bytes, { mode: 0o600, flag: "wx" });
+}
+
+export function readImage(clinicId: string, patientId: string, imageId: string): Promise<Buffer | null> {
+  return fs.readFile(imageFile(clinicId, patientId, imageId)).catch((error: NodeJS.ErrnoException) => {
+    if (error.code === "ENOENT") return null;
+    throw error;
+  });
+}
+
+export async function deleteImage(clinicId: string, patientId: string, imageId: string): Promise<void> {
+  await fs.rm(imageFile(clinicId, patientId, imageId), { force: true });
+}
+
 const queues = new Map<string, Promise<unknown>>();
 
 /**
@@ -102,7 +129,7 @@ export type PointsSummary = { total: number; active: number; organs: string[]; u
 
 /**
  * One line per patient of the clinic who has a points file with at least one
- * point. Used by the 3D models list to show who already has a model. A file
+ * point or dental chart entry. Used by the 3D models list to show who already has a model. A file
  * that cannot be read is skipped (the patient's page reports it).
  */
 export async function summarizeClinicPoints(clinicId: string): Promise<Map<string, PointsSummary>> {
@@ -123,11 +150,12 @@ export async function summarizeClinicPoints(clinicId: string): Promise<Map<strin
         if (!uuid.safeParse(patientId).success) return;
         try {
           const doc = await readPoints(clinicId, patientId);
-          if (doc.points.length === 0) return;
+          const dental = hasDentalData(doc.dental);
+          if (doc.points.length === 0 && !dental) return;
           out.set(patientId, {
             total: doc.points.length,
             active: doc.points.filter((p) => p.status === "Active").length,
-            organs: [...new Set(doc.points.map((p) => p.modelKey))],
+            organs: [...new Set([...doc.points.map((p) => p.modelKey), ...(dental ? ["dentistry"] : [])])],
             updatedAt: doc.updatedAt,
           });
         } catch {

@@ -9,6 +9,7 @@
 //
 // Pure data and functions: shared by server and client code.
 import { REGIONS, REGION_KEYS, SYSTEM_TISSUES, TISSUES, TISSUE_KEYS, conditionsFor, parseMeshName, type RegionKey, type TissueKey } from "./msk-anatomy";
+import { DENTITIONS, DENTITION_LABEL, DENTITION_TEETH, dentalConditions, dentalPartKey, dentitionForAge, dentitionParts, isUpperTooth, parseDentalKey, toothName, toothOfPart, toothSide } from "./dental-anatomy";
 import type { OrganKey } from "./organ-catalog";
 
 export type Side = "L" | "R" | "M";
@@ -42,6 +43,7 @@ export type CustomView = {
   section?: { axis: "x" | "y" | "z"; v: number | "centre"; keep: "above" | "below" };
   hideParts?: string[];
   hideRegions?: string[];
+  hideLayers?: string[];
 };
 
 /** What the viewer knows about one mesh of the model. */
@@ -76,7 +78,7 @@ export type OrganProfile = {
   /** Left / right filters make sense for this model. */
   sides: boolean;
   /** A layer whose opacity can be lowered to see inside (muscles, heart walls). */
-  opacity: { layer: string; label: string } | null;
+  opacity: { layer: string; label: string; /** Lowest slider value, in percent (default 10). */ min?: number; /** Value the chart opens with and Reset returns to (default 100). */ initial?: number } | null;
   views: { key: ViewKey; label: string }[];
   sectionHints: { x: string; y: string; z: string };
   /** Model units to millimetres. */
@@ -100,8 +102,23 @@ export type OrganProfile = {
   sideOptions?: (part: { side: Side; partKey: string }) => SideChoice[];
   /** How a recorded side is written (eye: "Right eye (OD)"). */
   sideLabels?: Partial<Record<SideChoice, string>>;
-  /** Use the model's own materials and textures (eye) instead of colouring by layer. */
+  /** Use the model's own materials and textures (eye, ear) instead of colouring by layer. */
   keepMaterials?: boolean;
+  /** Part keys hidden when the chart opens (shown again by the Structures list or by zooming to a finding). */
+  defaultHidden?: string[];
+  /**
+   * Variants of one model, chosen from the patient's sex or age (kidney: male /
+   * female lower tract; teeth: adult / mixed / primary). exclusive: the variants
+   * share no parts, so findings show only on their own variant and opening one
+   * switches to it.
+   */
+  variants?: { title: string; chosenFrom?: string; options: { key: string; label: string; hideParts: string[] }[]; forSex: (sex: string, age?: number | null) => string; exclusive?: boolean };
+  /** Layers shown only for the parts the chart asks for (implants). */
+  onRequestLayers?: string[];
+  /** How a part marked absent is drawn: layers faded, and layers left out (a missing tooth). */
+  absent?: { fade: string[]; hide: string[] };
+  /** Clicking a part outside the Mark tool selects it (teeth). */
+  selectParts?: boolean;
 };
 
 /** The recorded side as the organ writes it, or "" for midline. */
@@ -477,32 +494,289 @@ const eye: OrganProfile = {
   },
 };
 
-/* ------------------------------------------------------------ organs without a model yet */
+/* ------------------------------------------------------------ kidney & urinary tract */
 
-function placeholder(organKey: OrganKey, subject: string): OrganProfile {
-  return {
-    organKey,
-    subject,
-    draco: true,
-    layersTitle: "Visible structures",
-    layers: [{ key: "all", label: "All structures", color: "#d9c7b0", cap: "#bfa98c", def: true }],
-    presets: [],
-    defaultPreset: null,
-    regionsTitle: "",
-    regions: [],
-    sides: false,
-    opacity: null,
-    views: STANDARD_VIEWS,
-    sectionHints: { x: "left ↔ right", y: "top ↔ bottom", z: "front ↔ back" },
-    mmPerUnit: 1000,
-    coordinateNote: "model centre",
-    credit: "",
-    solidCut: false,
-    orientation: { left: 1, ant: 1 },
-    ground: false,
-    classify: (meshName) => ({ structure: meshName.replace(/_/g, " "), label: meshName.replace(/_/g, " "), side: "M", layer: "all", region: null, partKey: meshName }),
-    conditions: () => ["Pain / tenderness", "Swelling / mass / lesion", "Post-operative follow-up"],
-  };
+/** Source name (glTF extras "source", without .l / .r) → [part key, structure, layer, colour]. From the approved renal prototype. */
+const KIDNEY_PARTS: [RegExp, string, string, string, string][] = [
+  [/^Kidney$/, "kidney", "Kidney", "kidney", "#ab423c"],
+  [/^Renal pelvis$/, "renal_pelvis", "Renal pelvis", "collecting", "#ffbf97"],
+  [/^Ureter$/, "ureter", "Ureter", "collecting", "#f0b287"],
+  [/^Suprarenal gland$/, "adrenal", "Adrenal gland", "adrenal", "#e7a556"],
+  [/^Urinary bladder$/, "bladder", "Urinary bladder", "lower", "#d77665"],
+  [/^Prostate$/, "prostate", "Prostate", "lower", "#c48878"],
+  [/^Male urethra$/, "male_urethra", "Urethra (male)", "lower", "#e69885"],
+  [/^Female urethra$/, "female_urethra", "Urethra (female)", "lower", "#e69885"],
+  [/^Abdominal aorta$/, "aorta", "Abdominal aorta", "artery", "#cd3740"],
+  [/renal artery$/i, "renal_artery", "Renal artery", "artery", "#cd3740"],
+  [/^Anterior branch of renal artery$/, "renal_artery_anterior", "Anterior branch of renal artery", "artery", "#cd3740"],
+  [/^Posterior branch of renal artery$/, "renal_artery_posterior", "Posterior branch of renal artery", "artery", "#cd3740"],
+  [/^Intrarenal arteries/, "intrarenal_arteries", "Intrarenal arteries", "artery", "#cd3740"],
+  [/^Inferior vena cava/, "ivc", "Inferior vena cava", "vein", "#426da5"],
+  [/renal vein$/i, "renal_vein", "Renal vein", "vein", "#426da5"],
+  [/^Intrarenal veins/, "intrarenal_veins", "Intrarenal veins", "vein", "#426da5"],
+];
+
+const KIDNEY_CONDITIONS: Record<string, string[]> = {
+  kidney: ["Renal calculus", "Simple renal cyst", "Complex cyst (Bosniak)", "Polycystic kidney", "Pyelonephritis", "Hydronephrosis", "Renal mass (suspicious)", "Angiomyolipoma", "Cortical scarring", "Small / atrophic kidney", "Renal injury"],
+  renal_pelvis: ["Renal pelvis calculus", "Staghorn calculus", "Pelvicalyceal dilatation", "PUJ obstruction", "Urothelial tumour"],
+  ureter: ["Ureteric calculus", "Ureteric stricture", "Hydroureter", "Vesicoureteric reflux", "Ureteric stent (DJ) in situ", "Ureteric tumour"],
+  adrenal: ["Adrenal adenoma", "Adrenal incidentaloma", "Phaeochromocytoma", "Adrenal hyperplasia", "Adrenal haemorrhage"],
+  bladder: ["Cystitis", "Bladder calculus", "Bladder diverticulum", "Bladder mass (suspicious)", "Trabeculated bladder (outflow obstruction)", "Urinary retention", "Neurogenic bladder", "Catheter in situ"],
+  prostate: ["Benign prostatic hyperplasia", "Prostatitis", "Prostate nodule (suspicious)", "After TURP / prostatectomy"],
+  urethra: ["Urethral stricture", "Urethritis", "Urethral calculus", "Meatal stenosis", "Catheter in situ"],
+  aorta: ["Abdominal aortic aneurysm", "Atherosclerosis", "Aortic dissection"],
+  artery: ["Renal artery stenosis", "Renal artery aneurysm", "Renal artery thrombosis / embolism", "Fibromuscular dysplasia"],
+  vein: ["Renal vein thrombosis", "Nutcracker (left renal vein compression)", "IVC thrombosis", "Tumour thrombus"],
+};
+
+const KIDNEY_LAYERS: LayerDef[] = [
+  { key: "kidney", label: "Kidneys", color: "#ab423c", cap: "#7e2b26", def: true },
+  { key: "collecting", label: "Renal pelvis & ureters", color: "#f0b287", cap: "#c98a62", def: true },
+  { key: "lower", label: "Bladder, prostate & urethra", color: "#d77665", cap: "#a8513f", def: true },
+  { key: "adrenal", label: "Adrenal glands", color: "#e7a556", cap: "#b9802f", def: true },
+  { key: "artery", label: "Arteries (aorta, renal)", color: "#cd3740", cap: "#962129", def: true },
+  { key: "vein", label: "Veins (IVC, renal)", color: "#426da5", cap: "#2b4a75", def: true },
+];
+
+const kidney: OrganProfile = {
+  organKey: "kidney",
+  subject: "the urinary tract",
+  draco: true,
+  layersTitle: "Visible tissue",
+  layers: KIDNEY_LAYERS,
+  presets: [],
+  defaultPreset: null,
+  regionsTitle: "",
+  regions: [],
+  sides: true,
+  opacity: { layer: "kidney", label: "Kidney opacity" },
+  views: STANDARD_VIEWS,
+  customViews: [
+    { key: "kidneys", label: "Kidneys", title: "Both kidneys and adrenal glands from the front", target: ["kidney", "adrenal"], dir: [0, 0, 1], zoom: 0.9 },
+    { key: "kidney_cut", label: "Kidney cut", title: "Coronal cut through both kidneys: renal pelvis and intrarenal vessels", target: ["kidney"], dir: [0, 0, 1], zoom: 0.9, section: { axis: "z", v: -16, keep: "below" } },
+    { key: "bladder", label: "Bladder", title: "Bladder, prostate and urethra from the front", target: ["bladder", "prostate", "male_urethra", "female_urethra"], dir: [0, 0.15, 1], zoom: 1.1 },
+  ],
+  structures: {
+    title: "Structures",
+    groups: KIDNEY_LAYERS.map((l) => ({ key: l.key, label: l.label })),
+    items: KIDNEY_PARTS.map(([, key, label, layer, color]) => ({ key, label, group: layer, color })),
+  },
+  variants: {
+    title: "Urinary tract",
+    options: [
+      { key: "male", label: "Male", hideParts: ["female_urethra"] },
+      { key: "female", label: "Female", hideParts: ["prostate", "male_urethra"] },
+    ],
+    forSex: (sex) => (sex === "female" ? "female" : "male"),
+  },
+  sideOptions: ({ side }) => (side === "M" ? ["Midline", "Left", "Right"] : side === "L" ? ["Left", "Right", "Bilateral"] : ["Right", "Left", "Bilateral"]),
+  sectionHints: { x: "left ↔ right", y: "head ↔ feet", z: "front ↔ back" },
+  mmPerUnit: 1000,
+  coordinateNote: "midline, sole level",
+  credit: "Anatomy: Z-Anatomy · CC BY-SA 4.0 (female urethra illustrative)",
+  solidCut: true,
+  orientation: { left: 1, ant: 1 },
+  ground: false,
+  classify(meshName, extras) {
+    const source = typeof extras.source === "string" ? extras.source : meshName.replace(/_/g, " ");
+    const lr = /\.(l|r)$/i.exec(source);
+    const side: Side = lr ? (lr[1].toLowerCase() === "l" ? "L" : "R") : /^left|of left/i.test(source) ? "L" : /^right|of right/i.test(source) ? "R" : "M";
+    const base = source.replace(/\.(l|r)$/i, "");
+    const hit = KIDNEY_PARTS.find(([re]) => re.test(base));
+    if (!hit) return null;
+    const [, partKey, structure, layer, color] = hit;
+    return { structure, label: structure + SIDE_SUFFIX[side], side, layer, region: null, partKey, color };
+  },
+  conditions({ partKey }) {
+    const group = partKey === "male_urethra" || partKey === "female_urethra" ? "urethra" : partKey.startsWith("renal_artery") || partKey === "intrarenal_arteries" ? "artery" : partKey === "ivc" || partKey.endsWith("veins") || partKey === "renal_vein" ? "vein" : partKey;
+    return [...(KIDNEY_CONDITIONS[group] ?? []), "Pain / tenderness", "Post-operative follow-up"];
+  },
+};
+
+/* ------------------------------------------------------------ ear */
+
+/** Part key (glTF extras "part") → [label, layer, colour]. From the approved ear chart prototype (right ear, coronal cutaway). */
+const EAR_PARTS: Record<string, [string, string, string]> = {
+  pinna: ["Pinna (auricle)", "outer", "#f2ab8c"],
+  canal: ["External ear canal", "outer", "#d9786a"],
+  drum: ["Eardrum", "middle", "#d9d3dc"],
+  malleus: ["Malleus", "middle", "#ead7ae"],
+  incus: ["Incus", "middle", "#e3cb9a"],
+  stapes: ["Stapes", "middle", "#efdfbb"],
+  muscles: ["Middle ear muscles", "middle", "#c4574f"],
+  cavity: ["Tympanic cavity", "middle", "#a8574c"],
+  tube: ["Eustachian tube", "middle", "#e07f74"],
+  windows: ["Oval and round windows", "inner", "#c9a184"],
+  vestibule: ["Vestibule", "inner", "#f6e0bc"],
+  scc: ["Semicircular canals", "inner", "#f8e5c4"],
+  cochlea: ["Cochlea", "inner", "#f3dab8"],
+  facial: ["Facial nerve", "nerve", "#eebd45"],
+  vcn: ["Vestibulocochlear nerve", "nerve", "#f2b632"],
+  chorda: ["Chorda tympani", "nerve", "#d99f2c"],
+  bone: ["Temporal bone", "tissue", "#e6c99b"],
+  fat: ["Fat tissue", "tissue", "#f6bf45"],
+  cartilage: ["Cartilage", "tissue", "#dcdcdc"],
+  muscle: ["Muscle", "tissue", "#cf5f57"],
+};
+
+const EAR_CONDITIONS: Record<string, string[]> = {
+  pinna: ["Auricular haematoma", "Perichondritis", "Laceration / trauma", "Suspicious skin lesion", "Preauricular sinus"],
+  canal: ["Otitis externa", "Impacted cerumen", "Foreign body", "Otomycosis", "Exostosis / osteoma"],
+  drum: ["Central perforation", "Marginal / attic perforation", "Bulging eardrum (acute otitis media)", "Retraction pocket", "Tympanosclerosis", "Grommet in situ"],
+  ossicle: ["Ossicular discontinuity", "Ossicular erosion", "Otosclerosis (stapes fixation)"],
+  cavity: ["Acute otitis media", "Otitis media with effusion", "Chronic suppurative otitis media", "Cholesteatoma", "Haemotympanum"],
+  tube: ["Eustachian tube dysfunction", "Patulous Eustachian tube"],
+  muscles: ["Middle ear myoclonus"],
+  windows: ["Perilymph fistula", "Otosclerosis"],
+  cochlea: ["Sensorineural hearing loss", "Sudden sensorineural hearing loss", "Noise-induced hearing loss", "Presbycusis", "Cochlear implant in situ"],
+  balance: ["BPPV", "Labyrinthitis", "Ménière's disease", "Superior canal dehiscence"],
+  vcn: ["Vestibular schwannoma", "Vestibular neuritis"],
+  facial: ["Bell's palsy", "Facial nerve injury"],
+  chorda: ["Chorda tympani injury (taste change)"],
+  bone: ["Mastoiditis", "Temporal bone fracture"],
+  tissue: ["Trauma", "Swelling / mass"],
+};
+
+const EAR_LAYERS: LayerDef[] = [
+  { key: "outer", label: "Outer ear", color: "#f2ab8c", cap: "#c97f63", def: true },
+  { key: "middle", label: "Middle ear", color: "#ead7ae", cap: "#c2ab7e", def: true },
+  { key: "inner", label: "Inner ear", color: "#f3dab8", cap: "#cdb08a", def: true },
+  { key: "nerve", label: "Nerves", color: "#f2b632", cap: "#c48c18", def: true },
+  { key: "tissue", label: "Surrounding tissue", color: "#e6c99b", cap: "#c2a173", def: true },
+];
+
+const ear: OrganProfile = {
+  organKey: "ear",
+  subject: "the ear",
+  draco: true,
+  layersTitle: "Visible tissue",
+  layers: EAR_LAYERS,
+  presets: [],
+  defaultPreset: null,
+  regionsTitle: "",
+  regions: [],
+  sides: false,
+  opacity: { layer: "tissue", label: "Tissue opacity" },
+  views: [
+    { key: "front", label: "Cutaway" },
+    { key: "right", label: "Lateral" },
+    { key: "left", label: "Medial" },
+    { key: "top", label: "Superior" },
+    { key: "back", label: "Posterior" },
+  ],
+  customViews: [
+    { key: "outer", label: "Outer ear", title: "The auricle and ear canal from the side", target: ["pinna"], dir: [-1, 0.1, 0.25], zoom: 0.9 },
+    { key: "middle", label: "Middle ear", title: "Eardrum, ossicles and tympanic cavity (close-up)", target: ["drum", "malleus", "incus", "stapes"], point: [1, 3, 0], dir: [-0.12, 0.08, 1], zoom: 1.2 },
+    { key: "inner", label: "Inner ear", title: "Cochlea, vestibule and semicircular canals (close-up)", target: ["cochlea", "vestibule", "scc"], point: [19, 4, 0], dir: [0.08, 0.1, 1], zoom: 0.9 },
+  ],
+  structures: {
+    title: "Structures",
+    groups: EAR_LAYERS.map((l) => ({ key: l.key, label: l.label })),
+    items: Object.entries(EAR_PARTS).map(([key, [label, group, color]]) => ({ key, label, group, color })),
+  },
+  defaultHidden: ["facial", "chorda"],
+  sideOptions: () => ["Right", "Left", "Bilateral"],
+  sideLabels: { Right: "Right ear", Left: "Left ear", Bilateral: "Both ears" },
+  keepMaterials: true,
+  sectionHints: { x: "medial ↔ lateral", y: "superior ↔ inferior", z: "front ↔ back" },
+  mmPerUnit: 1000,
+  coordinateNote: "eardrum centre, right-ear model",
+  credit: "Anatomy: Z-Anatomy · CC BY-SA 4.0 · middle & inner ear enlarged 1.5×",
+  solidCut: false,
+  orientation: { left: -1, ant: -1 },
+  ground: false,
+  classify(meshName, extras) {
+    const part = typeof extras.part === "string" ? extras.part : null;
+    const p = part ? EAR_PARTS[part] : undefined;
+    if (!part || !p) return null;
+    const structure = typeof extras.structure === "string" ? extras.structure : p[0];
+    return { structure, label: part === "pinna" ? `Pinna – ${structure}` : structure, side: "M", layer: p[1], region: null, partKey: part, color: p[2] };
+  },
+  conditions({ partKey }) {
+    const group = ["malleus", "incus", "stapes"].includes(partKey) ? "ossicle" : ["vestibule", "scc"].includes(partKey) ? "balance" : ["fat", "cartilage", "muscle"].includes(partKey) ? "tissue" : partKey;
+    return [...(EAR_CONDITIONS[group] ?? []), "Pain / tenderness", "Post-operative follow-up"];
+  },
+};
+
+/* ------------------------------------------------------------ dentistry */
+
+const DENTAL_LAYERS: LayerDef[] = [
+  { key: "crown", label: "Tooth crowns", color: "#ece6d8", cap: "#e3cf9f", def: true },
+  { key: "root", label: "Tooth roots", color: "#d8c9a6", cap: "#cdb684", def: true },
+  { key: "pulp", label: "Pulp & root canals", color: "#d14b5a", cap: "#a52a3a", def: true },
+  { key: "gum", label: "Gums", color: "#e39aa3", cap: "#c46f78", def: true },
+  { key: "implant", label: "Implants (planned or placed)", color: "#8a94a6", cap: "#5d6678", def: true },
+];
+
+const DENTAL_JAWS = [
+  { key: "upper", label: "Upper arch" },
+  { key: "lower", label: "Lower arch" },
+];
+
+const jawParts = (jaw: "upper" | "lower") => DENTITIONS.flatMap((d) => DENTITION_TEETH[d][jaw].map((t) => dentalPartKey(d, t)));
+
+const dentistry: OrganProfile = {
+  organKey: "dentistry",
+  subject: "the teeth",
+  draco: true,
+  layersTitle: "Visible tissue",
+  layers: DENTAL_LAYERS,
+  presets: [],
+  defaultPreset: null,
+  regionsTitle: "Visible arches",
+  regions: DENTAL_JAWS,
+  sides: true,
+  opacity: { layer: "gum", label: "Gum opacity", min: 0, initial: 0 },
+  views: STANDARD_VIEWS,
+  customViews: [
+    { key: "upper", label: "Upper arch", title: "Biting surfaces of the upper teeth, seen from below", target: jawParts("upper"), dir: [0, -1, 0.02], zoom: 0.85, hideRegions: ["lower"] },
+    { key: "lower", label: "Lower arch", title: "Biting surfaces of the lower teeth, seen from above", target: jawParts("lower"), dir: [0, 1, 0.02], zoom: 0.85, hideRegions: ["upper"] },
+    { key: "roots", label: "Roots", title: "Teeth with their roots, gums hidden", target: [], dir: [0, 0, 1], zoom: 0.85, hideLayers: ["gum"] },
+    { key: "canals", label: "Root canals", title: "Pulp chambers and root canals only", target: [], dir: [0, 0, 1], zoom: 0.85, hideLayers: ["gum", "crown", "root"] },
+  ],
+  structures: {
+    title: "Teeth",
+    groups: DENTAL_JAWS,
+    items: DENTITIONS.flatMap((d) =>
+      [...DENTITION_TEETH[d].upper, ...DENTITION_TEETH[d].lower].map((t) => ({
+        key: dentalPartKey(d, t),
+        label: `${t} · ${capital(toothName(t).replace(/^(upper|lower) /, ""))} (${toothSide(t) === "R" ? "right" : "left"})`,
+        group: isUpperTooth(t) ? "upper" : "lower",
+        color: "#ece6d8",
+      })),
+    ),
+  },
+  variants: {
+    title: "Dentition",
+    chosenFrom: "age",
+    options: DENTITIONS.map((d) => ({ key: d, label: DENTITION_LABEL[d], hideParts: DENTITIONS.filter((o) => o !== d).flatMap(dentitionParts) })),
+    forSex: (_sex, age) => dentitionForAge(age),
+    exclusive: true,
+  },
+  onRequestLayers: ["implant"],
+  absent: { fade: ["crown"], hide: ["root", "pulp"] },
+  selectParts: true,
+  keepMaterials: true,
+  sectionHints: { x: "left ↔ right", y: "upper ↔ lower", z: "front ↔ back" },
+  mmPerUnit: 1000,
+  coordinateNote: "midline, biting plane, arch centre",
+  credit: "Dental model: procedural reference anatomy (approved prototype)",
+  solidCut: true,
+  orientation: { left: 1, ant: 1 },
+  ground: false,
+  classify(meshName) {
+    const key = parseDentalKey(meshName);
+    if (!key?.layer || !DENTAL_LAYERS.some((l) => l.key === key.layer)) return null;
+    const name = `Tooth ${key.tooth} – ${toothName(key.tooth)}`;
+    const structure = key.layer === "gum" ? `Gum at ${name.toLowerCase()}` : name;
+    const side = toothSide(key.tooth);
+    return { structure, label: structure + SIDE_SUFFIX[side], side, layer: key.layer, region: isUpperTooth(key.tooth) ? "upper" : "lower", partKey: dentalPartKey(key.dentition, key.tooth) };
+  },
+  conditions: ({ layer, partKey }) => [...dentalConditions(layer, toothOfPart(partKey)), "Pain / tenderness", "Post-operative follow-up"],
+};
+
+function capital(s: string) {
+  return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
 export const ORGAN_PROFILES: Record<OrganKey, OrganProfile> = {
@@ -510,8 +784,9 @@ export const ORGAN_PROFILES: Record<OrganKey, OrganProfile> = {
   heart,
   "nose-tongue": ent,
   eye,
-  dentistry: placeholder("dentistry", "the teeth"),
-  ear: placeholder("ear", "the ear"),
+  kidney,
+  ear,
+  dentistry,
 };
 
 /** Condition list for a stored or new point, by the organ's rules. */

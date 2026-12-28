@@ -14,7 +14,7 @@ import { formatDate } from "@/lib/format";
 import { todayInTimeZone } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { listPatientsPage, searchPatients, type PatientSummary } from "@/features/patients/patients.service";
-import { ORGAN_CATALOG, ORGAN_KEYS, isOrganKey } from "@/features/models3d/organ-catalog";
+import { ORGAN_CATALOG, SHOWN_ORGAN_KEYS, isOrganKey } from "@/features/models3d/organ-catalog";
 import { summarizeClinicPoints, type PointsSummary } from "@/features/models3d/point-store.service";
 
 export const metadata = { title: "3D organ models" };
@@ -27,7 +27,7 @@ type Filter = (typeof FILTERS)[number];
 /** Which organ models have been delivered to public/3d-models/organs/. */
 async function deliveredModels() {
   const entries = await Promise.all(
-    ORGAN_KEYS.map(async (key) => {
+    SHOWN_ORGAN_KEYS.map(async (key) => {
       const file = path.join(process.cwd(), "public", ORGAN_CATALOG[key].modelFile);
       const size = await fs.stat(file).then((s) => s.size, () => null);
       return [key, size] as const;
@@ -128,7 +128,7 @@ export default async function ModelsPage({ searchParams }: { searchParams: Promi
       <Panel
         flush
         title={search ? `${total} match${total === 1 ? "" : "es"} for "${search}"` : `${total} patient${total === 1 ? "" : "s"}`}
-        description="A patient has a 3D model once at least one point has been marked on any organ."
+        description="A patient has a 3D model once at least one point has been marked on any organ, or the dental chart has been filled in."
       >
         <DataTable
           rows={tableRows}
@@ -210,7 +210,7 @@ export default async function ModelsPage({ searchParams }: { searchParams: Promi
 
       <Panel title="Organ catalog" description="Shared reference models, one per organ. A model that has not been delivered yet can be opened, but points cannot be placed on it." flush>
         <ul className="divide-y divide-zinc-100 dark:divide-zinc-800">
-          {ORGAN_KEYS.map((key) => {
+          {SHOWN_ORGAN_KEYS.map((key) => {
             const size = delivered.get(key);
             return (
               <li key={key} className="flex items-center justify-between gap-3 px-6 py-3">

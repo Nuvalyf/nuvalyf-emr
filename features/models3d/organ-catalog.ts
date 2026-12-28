@@ -5,8 +5,19 @@
 //
 // Shared by server and client code: no imports.
 
-export const ORGAN_KEYS = ["msk", "heart", "dentistry", "ear", "nose-tongue", "eye"] as const;
+export const ORGAN_KEYS = ["msk", "heart", "dentistry", "ear", "nose-tongue", "eye", "kidney"] as const;
 export type OrganKey = (typeof ORGAN_KEYS)[number];
+
+/**
+ * Organs offered in the app, in tab order. A key left out here (the eye,
+ * waiting for its new model) stays valid for stored data but is not shown
+ * anywhere and cannot take new points.
+ */
+export const SHOWN_ORGAN_KEYS: readonly OrganKey[] = ["msk", "heart", "kidney", "nose-tongue", "ear", "dentistry"];
+
+export function isShownOrganKey(value: string): value is OrganKey {
+  return (SHOWN_ORGAN_KEYS as readonly string[]).includes(value);
+}
 
 export type OrganEntry = {
   organKey: OrganKey;
@@ -34,6 +45,7 @@ export const ORGAN_CATALOG: Record<OrganKey, OrganEntry> = {
   ear: entry("ear", "Ear"),
   "nose-tongue": entry("nose-tongue", "ENT (nose & throat)"),
   eye: entry("eye", "Eye"),
+  kidney: entry("kidney", "Kidney & urinary tract"),
 };
 
 export function isOrganKey(value: string): value is OrganKey {

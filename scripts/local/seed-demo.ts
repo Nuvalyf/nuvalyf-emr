@@ -1,4 +1,4 @@
-// Demo data for local testing (run by `npm run local`). Safe to run again:
+// Demo data for local testing (run by `npm run local:demo`). Safe to run again:
 // the clinic, staff and patients are created once; today's consultation is
 // re-created each day so the doctor always has an open encounter to test.
 //
@@ -48,7 +48,7 @@ async function ensurePlan(): Promise<string> {
   return withPlatform(async (db) => {
     const [existing] = await db.select({ id: plans.id }).from(plans).where(eq(plans.name, DEMO.planName)).limit(1);
     if (existing) return existing.id;
-    const plan = await createPlan(db, { name: DEMO.planName, description: "Created by npm run local", modules: [...OFFERED_MODULE_KEYS] });
+    const plan = await createPlan(db, { name: DEMO.planName, description: "Created by npm run local:demo", modules: [...OFFERED_MODULE_KEYS] });
     console.log(`✓ Plan "${DEMO.planName}" with every module (3D models included)`);
     return plan.id;
   });
@@ -119,7 +119,7 @@ async function main() {
     return { doctorId: doctor.id, patientRows: rows, encounterId: called.encounterId };
   });
 
-  // Four patients already have 3D model points, so the list shows both states.
+  // Three patients already have 3D model points, so the list shows both states.
   if (created) {
     const marks = [
       {
@@ -185,27 +185,68 @@ async function main() {
         },
       },
       {
-        idx: 2,
-        modelKey: "eye" as const,
-        condition: "Dry age-related macular degeneration",
+        idx: 0,
+        modelKey: "kidney" as const,
+        condition: "Renal calculus",
         severity: "Moderate" as const,
-        // The fovea on the eye model (centre of the macula, back of the globe).
-        position: { x: 0, y: 0, z: -0.0105 },
-        meshName: "Macula",
+        // A real point on the kidney model (front of the left kidney).
+        position: { x: 0.06118, y: 1.08033, z: 0.00197 },
+        meshName: "Kidney_l",
         anatomy: {
-          structure: "Macula & fovea",
+          structure: "Kidney",
+          side: "Left" as const,
+          region: "",
+          regionKey: "",
+          tissue: "Kidneys",
+          tissueKey: "kidney",
+          partKey: "kidney",
+          onCutSurface: false,
+          coordinatesMm: { x: 61.2, y: 1080.3, z: 2.0 },
+          normal: { x: 0.008, y: 0.0009, z: 1 },
+        },
+      },
+      {
+        idx: 1,
+        modelKey: "ear" as const,
+        condition: "Central perforation",
+        severity: "Moderate" as const,
+        // The centre of the eardrum on the ear model.
+        position: { x: -0.0007, y: 0.000465, z: 0.000315 },
+        meshName: "drum__Eardrum_pars_tensa_",
+        anatomy: {
+          structure: "Eardrum (pars tensa)",
           side: "Right" as const,
           region: "",
           regionKey: "",
-          tissue: "Retina, macula & choroid",
-          tissueKey: "posterior",
-          partKey: "macula",
+          tissue: "Middle ear",
+          tissueKey: "middle",
+          partKey: "drum",
           onCutSurface: false,
-          coordinatesMm: { x: 0, y: 0, z: -10.5 },
-          normal: { x: 0, y: 0, z: 1 },
+          coordinatesMm: { x: 0.7, y: 0.5, z: -0.3 },
+          normal: { x: 0.77, y: -0.4251, z: -0.4758 },
         },
       },
-      { idx: 3, modelKey: "dentistry" as const, condition: "Caries, lower left molar", severity: "High" as const, position: { x: -0.02, y: -0.01, z: 0.01 } },
+      {
+        idx: 3,
+        modelKey: "dentistry" as const,
+        condition: "Dental caries (dentine)",
+        severity: "High" as const,
+        // The biting surface of the lower left first molar on the dental model.
+        position: { x: 0.030112, y: -0.003212, z: 0.005449 },
+        meshName: "adult_36_crown",
+        anatomy: {
+          structure: "Tooth 36 – lower first molar",
+          side: "Left" as const,
+          region: "Lower arch",
+          regionKey: "lower",
+          tissue: "Tooth crowns",
+          tissueKey: "crown",
+          partKey: "adult_36",
+          onCutSurface: false,
+          coordinatesMm: { x: 30.1, y: -3.2, z: 5.4 },
+          normal: { x: 0.2697, y: 0.694, z: 0.6676 },
+        },
+      },
     ];
     for (const m of marks) {
       const p = patientRows[m.idx];
@@ -219,7 +260,7 @@ async function main() {
         return { doc: next, result: null };
       });
     }
-    console.log("✓ 3D model points for 4 demo patients");
+    console.log("✓ 3D model points for 3 demo patients");
   }
 
   const waiting = await withClinic({ clinicId }, (tx) =>

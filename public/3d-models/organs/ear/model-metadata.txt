@@ -1,0 +1,15 @@
+Ear (right ear, coronal cutaway) - reference model for the 3D chart.
+
+Built from the approved ear chart prototype: Z-Anatomy meshes (CC BY-SA 4.0)
+for the auricle, eardrum, ossicles, windows, vestibule, semicircular canals,
+middle-ear muscles and small nerves, plus illustrative geometry for the ear
+canal, tympanic cavity, cochlea, Eustachian tube, nerve fibres and the
+surrounding bone, fat, cartilage and muscle. The middle and inner ear are
+enlarged 1.5x, as in a teaching illustration: positions are not patient
+measurements.
+
+Units: metres. Origin: centre of the eardrum. Axes of the file: +X lateral,
++Y superior, +Z posterior (the viewer converts to patient axes).
+Each mesh has glTF extras "part" (e.g. drum, cochlea) and "structure"
+(e.g. "Eardrum (pars tensa)"), read by the ear profile in
+features/models3d/organ-profiles.ts. Draco-compressed.

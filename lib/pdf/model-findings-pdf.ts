@@ -5,6 +5,8 @@ import "server-only";
 // browser sent one), and every finding with its exact anatomical location.
 import { formatDateTime } from "@/lib/format";
 import type { ModelPoint, PatientSnapshot } from "@/features/models3d/point-rules";
+import { toothLabel } from "@/features/models3d/dental-anatomy";
+import { PERIO_SITES, POCKET_MM, PROCEDURE_PLAIN, hasDentalData, perioStats, plainFindings, planTarget, type DentalChart } from "@/features/models3d/dental-rules";
 import { structureWithSide, type SideChoice } from "@/features/models3d/organ-profiles";
 import { ACCENT, INK, Letter, MARGIN, MUTED, type Letterhead } from "./letter";
 import { rgb } from "pdf-lib";
@@ -27,6 +29,8 @@ export type ModelFindingsReport = {
   sideLabels?: Partial<Record<SideChoice, string>>;
   /** JPEG or PNG of the current 3D view, with marker numbers drawn on it. */
   image: { bytes: Uint8Array; type: "jpeg" | "png" } | null;
+  /** The dental chart around the findings (dentistry only). */
+  dental?: DentalChart | null;
 };
 
 export async function renderModelFindingsPdf(r: ModelFindingsReport, clinic: Letterhead, timezone: string): Promise<Uint8Array> {
@@ -39,6 +43,10 @@ export async function renderModelFindingsPdf(r: ModelFindingsReport, clinic: Let
   const active = r.points.filter((p) => p.status === "Active").length;
   pdf.text(`Report generated ${formatDateTime(new Date(), timezone)} by ${r.preparedBy} · ${r.points.length} finding${r.points.length === 1 ? "" : "s"} (${active} active, ${r.points.length - active} resolved)`, { size: 9, color: MUTED, gap: 3 });
   pdf.rule(14);
+
+  if (r.dental && (r.dental.alerts.length || r.dental.alertNotes)) {
+    pdf.text(`Medical alerts: ${[r.dental.alerts.join(", "), r.dental.alertNotes].filter(Boolean).join(". ")}`, { size: 9.5, font: pdf.bold, color: SEVERITY_RGB.High, gap: 6 });
+  }
 
   if (r.image) {
     const img = r.image.type === "png" ? await pdf.doc.embedPng(r.image.bytes) : await pdf.doc.embedJpg(r.image.bytes);
@@ -98,6 +106,8 @@ export async function renderModelFindingsPdf(r: ModelFindingsReport, clinic: Let
     pdf.rule(10);
   }
 
+  if (hasDentalData(r.dental ?? null)) dentalSections(pdf, r.dental!, r.points);
+
   pdf.y -= 4;
   pdf.text(
     `Positions are in millimetres (origin: ${r.coordinateNote}); +X towards the patient's left, +Y superior, +Z anterior. ` +
@@ -105,4 +115,51 @@ export async function renderModelFindingsPdf(r: ModelFindingsReport, clinic: Let
     { size: 7.5, color: MUTED },
   );
   return pdf.finish(clinic.footerText, `3D-${r.patient.mrn}`);
+}
+
+/** Gum measurements, bite, treatment plan and the patient's summary. */
+function dentalSections(pdf: Letter, chart: DentalChart, points: ModelPoint[]) {
+  const heading = (title: string) => {
+    pdf.ensure(60);
+    pdf.y -= 8;
+    pdf.text(title, { size: 12, font: pdf.bold, color: ACCENT, gap: 6 });
+  };
+
+  const perio = Object.entries(chart.perio).sort(([a], [b]) => Number(a) - Number(b));
+  if (perio.length) {
+    heading("Gum measurements");
+    const stats = perioStats(perio.map(([, p]) => p.depths));
+    if (stats.average !== null) pdf.text(`Average pocket ${stats.average.toFixed(1)} mm; ${stats.pockets} site(s) of ${POCKET_MM} mm or more. A dash means not probed.`, { size: 8.5, color: MUTED, gap: 6 });
+    const columns = ["Tooth", ...PERIO_SITES.map((s) => s.replace("Buccal", "Buc.").replace("Lingual", "Ling.")), "Bleeding", "Mobility", "Recession"];
+    const width = pdf.contentWidth / columns.length;
+    const line = (cells: string[], bold: (i: number) => boolean, size: number) => {
+      pdf.ensure(14);
+      cells.forEach((c, i) => pdf.page.drawText(pdf.safe(c), { x: MARGIN + i * width, y: pdf.y - 9, size, font: bold(i) ? pdf.bold : pdf.regular, color: size < 8 ? MUTED : INK }));
+      pdf.y -= 14;
+    };
+    line(columns, () => true, 6.5);
+    for (const [tooth, p] of perio) {
+      line([tooth, ...p.depths.map((d) => (d ? String(d) : "-")), p.bleeding ? "Yes" : "No", String(p.mobility), p.recession ? `${p.recession} mm` : "-"], (i) => i === 0 || (i <= 6 && p.depths[i - 1] >= POCKET_MM), 9);
+    }
+  }
+
+  if (chart.occlusion) {
+    const o = chart.occlusion;
+    heading("Bite");
+    pdf.text([o.molar, o.overbite !== null ? `overbite ${o.overbite} mm` : "", o.overjet !== null ? `overjet ${o.overjet} mm` : "", `midline ${o.midline.toLowerCase()}`].filter(Boolean).join(" · "), { size: 9.5 });
+    if (o.notes) pdf.text(o.notes, { size: 9, color: MUTED });
+  }
+
+  if (chart.plan.length) {
+    heading("Treatment plan");
+    for (const p of chart.plan) pdf.text(`${planTarget(p)}: ${p.procedure}${p.detail ? ` (${p.detail})` : ""} · ${p.status}`, { size: 9.5 });
+  }
+
+  const plain = plainFindings(points);
+  if (plain.length || chart.plan.length) {
+    heading("Summary for the patient");
+    for (const f of plain) pdf.text(`${toothLabel(f.tooth)}: ${f.text}.`, { size: 9.5 });
+    for (const p of chart.plan) pdf.text(`${planTarget(p)}: ${p.procedure} (${p.status.toLowerCase()}). ${PROCEDURE_PLAIN[p.procedure] ?? ""}`, { size: 9.5 });
+  }
+  pdf.rule(12);
 }

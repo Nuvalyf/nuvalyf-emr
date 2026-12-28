@@ -13,6 +13,11 @@ describe("organ profiles", () => {
     }
   });
 
+  it("opens the dental chart with the gums fully see-through, and only that one", () => {
+    expect(ORGAN_PROFILES.dentistry.opacity).toMatchObject({ layer: "gum", min: 0, initial: 0 });
+    for (const [key, p] of Object.entries(ORGAN_PROFILES)) if (key !== "dentistry") expect(p.opacity?.initial).toBeUndefined();
+  });
+
   it("reads musculoskeletal mesh names", () => {
     const info = ORGAN_PROFILES.msk.classify("B~Manubrium_of_sternum~M", {});
     expect(info).toMatchObject({ structure: "Manubrium of sternum", side: "M", layer: "bone", region: "thorax_abdomen" });
@@ -59,5 +64,24 @@ describe("organ profiles", () => {
     expect(structureWithSide(ORGAN_PROFILES.heart, "Left ventricle", "Midline")).toBe("Left ventricle");
     expect(eye.structures!.items).toHaveLength(26);
     expect(eye.classify("Orbit_walls", {})).toBeNull();
+  });
+
+  it("reads kidney parts with sides and a male / female variant", () => {
+    const k = ORGAN_PROFILES.kidney;
+    expect(k.classify("Kidney_l", { source: "Kidney.l" })).toMatchObject({ structure: "Kidney", side: "L", layer: "kidney", partKey: "kidney" });
+    expect(k.classify("Left_renal_vein", { source: "Left renal vein" })).toMatchObject({ side: "L", layer: "vein", partKey: "renal_vein" });
+    expect(k.classify("x", { source: "Female urethra" })).toMatchObject({ partKey: "female_urethra", side: "M" });
+    expect(k.conditions({ layer: "vein", region: "", partKey: "renal_vein", structure: "Renal vein" })[0]).toBe("Renal vein thrombosis");
+    expect(k.variants!.forSex("female")).toBe("female");
+    expect(k.variants!.options.find((o) => o.key === "female")!.hideParts).toContain("prostate");
+  });
+
+  it("reads ear parts from the model's extras", () => {
+    const e = ORGAN_PROFILES.ear;
+    const drum = e.classify("drum__Eardrum_pars_tensa_", { part: "drum", structure: "Eardrum (pars tensa)" })!;
+    expect(drum).toMatchObject({ structure: "Eardrum (pars tensa)", layer: "middle", partKey: "drum" });
+    expect(e.conditions({ layer: "middle", region: "", partKey: "incus", structure: "Incus (body)" })).toContain("Ossicular discontinuity");
+    expect(e.classify("x", { part: "pinna", structure: "Helix" })!.label).toBe("Pinna – Helix");
+    expect(structureWithSide(e, "Cochlea", "Bilateral")).toBe("Cochlea (Both ears)");
   });
 });

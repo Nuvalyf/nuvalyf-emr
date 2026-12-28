@@ -3,6 +3,7 @@
 // point-store.service.ts; nothing here touches the disk.
 import { z } from "zod";
 import { ORGAN_CATALOG, ORGAN_KEYS, type OrganKey } from "./organ-catalog";
+import { dentalChartSchema, type DentalChart } from "./dental-rules";
 
 export const SCHEMA_VERSION = 2;
 
@@ -83,11 +84,13 @@ export const pointsDocumentSchema = z.object({
   updatedAt: z.string().nullable().default(null),
   updatedBy: z.string().nullable().default(null),
   points: z.array(pointSchema),
+  /** Dental chart (gum measurements, bite, plan, ...); null until something is charted. */
+  dental: dentalChartSchema.nullable().default(null),
 });
 export type PointsDocument = z.infer<typeof pointsDocumentSchema>;
 
 export function emptyDocument(clinicId: string, patientId: string): PointsDocument {
-  return { schemaVersion: SCHEMA_VERSION, clinicId, patientId, patient: null, updatedAt: null, updatedBy: null, points: [] };
+  return { schemaVersion: SCHEMA_VERSION, clinicId, patientId, patient: null, updatedAt: null, updatedBy: null, points: [], dental: null };
 }
 
 /** P1, P2, ... Ids are never reused, so a deleted point's id stays retired. */
@@ -107,6 +110,10 @@ export type Change = { actorId: string; at: string; patient: PatientSnapshot };
 
 function stamp(doc: PointsDocument, change: Change, points: ModelPoint[]): PointsDocument {
   return { ...doc, patient: change.patient, updatedAt: change.at, updatedBy: change.actorId, points };
+}
+
+export function withDental(doc: PointsDocument, dental: DentalChart, change: Change): PointsDocument {
+  return { ...stamp(doc, change, doc.points), dental };
 }
 
 export function addPoint(
