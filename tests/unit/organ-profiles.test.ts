@@ -1,6 +1,14 @@
+import { readFileSync } from "fs";
 import { describe, expect, it } from "vitest";
 import { ORGAN_KEYS } from "@/features/models3d/organ-catalog";
 import { ORGAN_PROFILES, structureWithSide } from "@/features/models3d/organ-profiles";
+
+/** Meshes of an installed model: name and glTF extras. */
+function meshes(organKey: string) {
+  const b = readFileSync(`public/3d-models/organs/${organKey}/model.glb`);
+  const j = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString("utf8")) as { nodes: { name: string; mesh?: number; extras?: Record<string, unknown> }[] };
+  return j.nodes.filter((n) => n.mesh !== undefined);
+}
 
 describe("organ profiles", () => {
   it("has one profile per organ, each with the shared viewer settings", () => {
@@ -62,7 +70,11 @@ describe("organ profiles", () => {
     expect(eye.conditions({ layer: lr.layer, region: "", partKey: lr.partKey, structure: lr.structure })[0]).toBe("Sixth nerve palsy");
     expect(structureWithSide(eye, "Cornea", "Right")).toBe("Cornea (Right eye, OD)");
     expect(structureWithSide(ORGAN_PROFILES.heart, "Left ventricle", "Midline")).toBe("Left ventricle");
-    expect(eye.structures!.items).toHaveLength(26);
+    expect(eye.structures!.items).toHaveLength(42);
+    expect(eye.classify("Cornea_L", { part: "Cornea", side: "L" })).toMatchObject({ label: "Cornea (Left eye, OS)", side: "L", partKey: "cornea" });
+    expect(eye.sideOptions!({ side: "L", partKey: "cornea" })[0]).toBe("Left");
+    // Every structure offers its own conditions, not only the generic ones.
+    for (const i of eye.structures!.items.filter((x) => x.group !== "nerve" && x.key !== "corrugator")) expect(eye.conditions({ layer: i.group, region: "", partKey: i.key, structure: i.label }).length, i.key).toBeGreaterThan(2);
     expect(eye.classify("Orbit_walls", {})).toBeNull();
   });
 
@@ -83,5 +95,15 @@ describe("organ profiles", () => {
     expect(e.conditions({ layer: "middle", region: "", partKey: "incus", structure: "Incus (body)" })).toContain("Ossicular discontinuity");
     expect(e.classify("x", { part: "pinna", structure: "Helix" })!.label).toBe("Pinna – Helix");
     expect(structureWithSide(e, "Cochlea", "Bilateral")).toBe("Cochlea (Both ears)");
+  });
+
+  it("recognises every part of the eye model file, and lists no part they lack", () => {
+    for (const key of ["eye"] as const) {
+      const p = ORGAN_PROFILES[key];
+      const found = new Set(meshes(key).map((n) => p.classify(n.name, n.extras ?? {})?.partKey ?? `unknown: ${n.name}`));
+      expect([...found].sort()).toEqual([...new Set(p.structures!.items.map((i) => i.key))].sort());
+      const known = new Set(found);
+      for (const v of p.customViews!) for (const k of [...v.target, ...(v.hideParts ?? []), ...(v.showParts ?? [])]) expect(known, `${key} ${v.key}`).toContain(k);
+    }
   });
 });

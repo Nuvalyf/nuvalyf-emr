@@ -65,7 +65,7 @@ Open any patient → **Open 3D model** → **Musculoskeletal** tab.
 There is no patient picker: the chart always belongs to the patient whose page
 is open. Findings are saved per patient on the server and audited.
 
-## Heart, Kidney, ENT and Ear charts (same viewer)
+## Heart, Kidney, Eye, ENT and Ear charts (same viewer)
 
 The **Heart**, **Kidney & urinary tract**, **ENT (nose & throat)** and **Ear**
 tabs use exactly the same viewer,
@@ -93,10 +93,10 @@ the model-specific parts differ:
 - From the prototypes only what doctors need was kept; their patient pickers,
   coordinate grid, JSON side panel and demo-only buttons were left out.
 
-The **Eye** is hidden everywhere (tab, list, marking, PDF) until the new eye
-model arrives; its settings stay in `features/models3d/organ-profiles.ts` and it
-comes back by adding the file and listing `eye` in `SHOWN_ORGAN_KEYS`
-(`features/models3d/organ-catalog.ts`).
+- **Eye**: both eyes. **External / Inner anatomy / Globe** switch between the
+  lids and what lies under them; **Right fundus** and **Left fundus** show disc,
+  macula and vessels; **Right section** and **Left section** cut the eye down the
+  middle. The side (OD / OS) comes from the eye you click.
 
 ## Dental chart (same viewer, one extra Dental tab)
 

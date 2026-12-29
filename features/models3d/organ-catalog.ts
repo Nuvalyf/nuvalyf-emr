@@ -9,11 +9,10 @@ export const ORGAN_KEYS = ["msk", "heart", "dentistry", "ear", "nose-tongue", "e
 export type OrganKey = (typeof ORGAN_KEYS)[number];
 
 /**
- * Organs offered in the app, in tab order. A key left out here (the eye,
- * waiting for its new model) stays valid for stored data but is not shown
- * anywhere and cannot take new points.
+ * Organs offered in the app, in tab order. A key left out here stays valid for
+ * stored data but is not shown anywhere and cannot take new points.
  */
-export const SHOWN_ORGAN_KEYS: readonly OrganKey[] = ["msk", "heart", "kidney", "nose-tongue", "ear", "dentistry"];
+export const SHOWN_ORGAN_KEYS: readonly OrganKey[] = ["msk", "heart", "kidney", "eye", "nose-tongue", "ear", "dentistry"];
 
 export function isShownOrganKey(value: string): value is OrganKey {
   return (SHOWN_ORGAN_KEYS as readonly string[]).includes(value);
