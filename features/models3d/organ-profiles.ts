@@ -41,9 +41,17 @@ export type CustomView = {
   zoom?: number;
   /** One cross-section, in patient mm; "centre" is the model centre. keep: which side of the cut stays. */
   section?: { axis: "x" | "y" | "z"; v: number | "centre"; keep: "above" | "below" };
+  /** An oblique cut, in patient mm: a point on it and the direction of the half that stays. */
+  plane?: { point: [number, number, number]; keep: [number, number, number] };
+  /** Show and frame one side only. */
+  side?: "L" | "R";
   hideParts?: string[];
+  /** Shown although hidden when the chart opens. */
+  showParts?: string[];
   hideRegions?: string[];
   hideLayers?: string[];
+  /** Layers turned on for this view beyond the default ones. */
+  showLayers?: string[];
 };
 
 /** What the viewer knows about one mesh of the model. */
@@ -60,6 +68,12 @@ export type PartInfo = {
   partKey: string;
   /** Own colour, when the model defines one per structure. */
   color?: string;
+  /** Own colour of the cut face (default: the layer's). */
+  cap?: string;
+  /** A tube or sac: a cut shows its inside instead of filled tissue. */
+  hollow?: boolean;
+  /** Tissue grain (tissue-shader.ts), measured from origin in the mesh's own coordinates. */
+  tissue?: { kind: "cortex" | "pyramid" | "sclera" | "iris" | "fat"; origin?: [number, number, number]; axis?: [number, number, number] };
 };
 
 export type OrganProfile = {
@@ -498,7 +512,10 @@ const eye: OrganProfile = {
 
 /** Source name (glTF extras "source", without .l / .r) → [part key, structure, layer, colour]. From the approved renal prototype. */
 const KIDNEY_PARTS: [RegExp, string, string, string, string][] = [
-  [/^Kidney$/, "kidney", "Kidney", "kidney", "#ab423c"],
+  [/^Kidney$/, "kidney", "Kidney", "kidney", "#a8483c"],
+  [/^Renal pyramid/, "renal_pyramid", "Renal pyramid (medulla)", "medulla", "#a03a42"],
+  [/^Renal sinus fat$/, "renal_sinus", "Renal sinus", "medulla", "#e3bf78"],
+  [/^Minor calyces$/, "minor_calyces", "Minor calyces", "collecting", "#f2c6a0"],
   [/^Renal pelvis$/, "renal_pelvis", "Renal pelvis", "collecting", "#ffbf97"],
   [/^Ureter$/, "ureter", "Ureter", "collecting", "#f0b287"],
   [/^Suprarenal gland$/, "adrenal", "Adrenal gland", "adrenal", "#e7a556"],
@@ -507,9 +524,9 @@ const KIDNEY_PARTS: [RegExp, string, string, string, string][] = [
   [/^Male urethra$/, "male_urethra", "Urethra (male)", "lower", "#e69885"],
   [/^Female urethra$/, "female_urethra", "Urethra (female)", "lower", "#e69885"],
   [/^Abdominal aorta$/, "aorta", "Abdominal aorta", "artery", "#cd3740"],
-  [/renal artery$/i, "renal_artery", "Renal artery", "artery", "#cd3740"],
   [/^Anterior branch of renal artery$/, "renal_artery_anterior", "Anterior branch of renal artery", "artery", "#cd3740"],
   [/^Posterior branch of renal artery$/, "renal_artery_posterior", "Posterior branch of renal artery", "artery", "#cd3740"],
+  [/renal artery$/i, "renal_artery", "Renal artery", "artery", "#cd3740"],
   [/^Intrarenal arteries/, "intrarenal_arteries", "Intrarenal arteries", "artery", "#cd3740"],
   [/^Inferior vena cava/, "ivc", "Inferior vena cava", "vein", "#426da5"],
   [/renal vein$/i, "renal_vein", "Renal vein", "vein", "#426da5"],
@@ -518,6 +535,9 @@ const KIDNEY_PARTS: [RegExp, string, string, string, string][] = [
 
 const KIDNEY_CONDITIONS: Record<string, string[]> = {
   kidney: ["Renal calculus", "Simple renal cyst", "Complex cyst (Bosniak)", "Polycystic kidney", "Pyelonephritis", "Hydronephrosis", "Renal mass (suspicious)", "Angiomyolipoma", "Cortical scarring", "Small / atrophic kidney", "Renal injury"],
+  renal_pyramid: ["Medullary nephrocalcinosis", "Papillary necrosis", "Medullary sponge kidney", "Medullary cyst", "Renal mass (suspicious)"],
+  renal_sinus: ["Parapelvic cyst", "Renal sinus lipomatosis", "Renal sinus haemorrhage"],
+  minor_calyces: ["Calyceal calculus", "Caliectasis (dilated calyx)", "Calyceal diverticulum", "Infundibular stenosis", "Urothelial tumour"],
   renal_pelvis: ["Renal pelvis calculus", "Staghorn calculus", "Pelvicalyceal dilatation", "PUJ obstruction", "Urothelial tumour"],
   ureter: ["Ureteric calculus", "Ureteric stricture", "Hydroureter", "Vesicoureteric reflux", "Ureteric stent (DJ) in situ", "Ureteric tumour"],
   adrenal: ["Adrenal adenoma", "Adrenal incidentaloma", "Phaeochromocytoma", "Adrenal hyperplasia", "Adrenal haemorrhage"],
@@ -530,7 +550,8 @@ const KIDNEY_CONDITIONS: Record<string, string[]> = {
 };
 
 const KIDNEY_LAYERS: LayerDef[] = [
-  { key: "kidney", label: "Kidneys", color: "#ab423c", cap: "#7e2b26", def: true },
+  { key: "kidney", label: "Kidney cortex", color: "#a8483c", cap: "#ab5743", def: true },
+  { key: "medulla", label: "Renal pyramids & sinus", color: "#a03a42", cap: "#8c2f3a", def: true },
   { key: "collecting", label: "Renal pelvis & ureters", color: "#f0b287", cap: "#c98a62", def: true },
   { key: "lower", label: "Bladder, prostate & urethra", color: "#d77665", cap: "#a8513f", def: true },
   { key: "adrenal", label: "Adrenal glands", color: "#e7a556", cap: "#b9802f", def: true },
@@ -553,7 +574,9 @@ const kidney: OrganProfile = {
   views: STANDARD_VIEWS,
   customViews: [
     { key: "kidneys", label: "Kidneys", title: "Both kidneys and adrenal glands from the front", target: ["kidney", "adrenal"], dir: [0, 0, 1], zoom: 0.9 },
-    { key: "kidney_cut", label: "Kidney cut", title: "Coronal cut through both kidneys: renal pelvis and intrarenal vessels", target: ["kidney"], dir: [0, 0, 1], zoom: 0.9, section: { axis: "z", v: -16, keep: "below" } },
+// Each kidney is tilted its own way: the cut follows the plane its calyces lie in.
+    { key: "kidney_cut", label: "Left kidney cut", title: "Left kidney opened from the front: cortex, pyramids, calyces, renal pelvis and vessels", target: ["kidney"], side: "L", dir: [0.216, 0.192, 1], zoom: 0.92, plane: { point: [65.1, 1109.2, -18.7], keep: [-0.216, -0.192, -1] } },
+    { key: "kidney_cut_right", label: "Right kidney cut", title: "Right kidney opened from the front: cortex, pyramids, calyces, renal pelvis and vessels", target: ["kidney"], side: "R", dir: [-0.227, 0.141, 1], zoom: 0.92, plane: { point: [-58.7, 1093.8, -9], keep: [0.227, -0.141, -1] } },
     { key: "bladder", label: "Bladder", title: "Bladder, prostate and urethra from the front", target: ["bladder", "prostate", "male_urethra", "female_urethra"], dir: [0, 0.15, 1], zoom: 1.1 },
   ],
   structures: {
@@ -585,7 +608,10 @@ const kidney: OrganProfile = {
     const hit = KIDNEY_PARTS.find(([re]) => re.test(base));
     if (!hit) return null;
     const [, partKey, structure, layer, color] = hit;
-    return { structure, label: structure + SIDE_SUFFIX[side], side, layer, region: null, partKey, color };
+    const apex = Array.isArray(extras.apex) ? (extras.apex as [number, number, number]) : undefined;
+    const tissue: PartInfo["tissue"] = partKey === "kidney" ? { kind: "cortex" } : partKey === "renal_pyramid" ? { kind: "pyramid", origin: apex } : partKey === "renal_sinus" || partKey === "adrenal" ? { kind: "fat" } : undefined;
+    const hollow = ["renal_pelvis", "ureter", "aorta", "ivc", "renal_vein", "renal_artery"].includes(partKey);
+    return { structure, label: structure + SIDE_SUFFIX[side], side, layer, region: null, partKey, color, cap: partKey === "renal_sinus" ? "#d9b26a" : undefined, tissue, hollow };
   },
   conditions({ partKey }) {
     const group = partKey === "male_urethra" || partKey === "female_urethra" ? "urethra" : partKey.startsWith("renal_artery") || partKey === "intrarenal_arteries" ? "artery" : partKey === "ivc" || partKey.endsWith("veins") || partKey === "renal_vein" ? "vein" : partKey;
