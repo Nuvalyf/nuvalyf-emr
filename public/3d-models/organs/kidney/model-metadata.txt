@@ -7,6 +7,11 @@ aorta, IVC, renal arteries and veins, intrarenal vessels. The female urethra
 is an illustrative tube (not scanned anatomy). Kidney reference credited to
 Lissie Cowley, CC BY-NC 4.0: clarify rights before commercial use.
 
+The inside of the kidneys (cortex and renal pyramids, minor calyces, sinus fat,
+arcuate and interlobular vessels) is illustrative: it was built on the seven
+scanned calyces of each kidney by scripts/models3d/build-kidney-model.mjs. The
+outer shapes and positions are unchanged.
+
 Units: metres. Origin: body midline at sole level (same frame as the
 musculoskeletal model). Axes: +X patient left, +Y superior, +Z anterior.
 Each mesh keeps its Z-Anatomy name in glTF extras "source" (e.g. Kidney.l),

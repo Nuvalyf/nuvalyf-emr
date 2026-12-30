@@ -83,8 +83,10 @@ the model-specific parts differ:
   structure from the ENT prototype (e.g. deviated septum, tonsillitis).
 - **Kidney & urinary tract** (P-000001 Arjun Kumar has a demo renal calculus on
   the left kidney): kidneys, collecting system, ureters, adrenals, bladder and
-  renal vessels; views Kidneys / Kidney cut / Bladder; a Male/Female toggle set
+  renal vessels; views Kidneys / Left kidney cut / Right kidney cut / Bladder; a Male/Female toggle set
   from the patient's sex (prostate or female urethra); Left/Right per finding.
+  The two cut views open a kidney along its calyces: cortex, pyramids, calyces,
+  sinus fat and vessels, each markable.
 - **Ear** (P-000002 Priya Sharma has a demo central perforation of the eardrum):
   right-ear coronal cutaway, middle and inner ear enlarged 1.5×; views Outer
   ear / Middle ear / Inner ear; Right ear / Left ear / Both ears per finding.

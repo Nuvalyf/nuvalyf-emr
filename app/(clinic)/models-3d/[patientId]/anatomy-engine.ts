@@ -192,18 +192,21 @@ export class AnatomyEngine {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.08;
+    // Neutral keeps tissue colours true; ACES washed light tissue out to white.
+    this.renderer.toneMapping = THREE.NeutralToneMapping;
+    this.renderer.toneMappingExposure = 1;
     this.renderer.localClippingEnabled = true;
 
     const pmrem = new THREE.PMREMGenerator(this.renderer);
     this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.035).texture;
-    this.scene.add(new THREE.HemisphereLight(0xdfeaff, 0x3a2a22, 0.55));
-    const key = new THREE.DirectionalLight(0xfff4e6, 1.7);
+    // One main light with soft fill: shape comes from shading, not from glare.
+    this.scene.environmentIntensity = 0.42;
+    this.scene.add(new THREE.HemisphereLight(0xe6ecf5, 0x4a3a34, 0.35));
+    const key = new THREE.DirectionalLight(0xfff6ec, 1.35);
     key.position.set(1.8, 3.2, 2.6);
-    const fill = new THREE.DirectionalLight(0xbfd4ff, 0.7);
-    fill.position.set(-2.4, 1.6, 1.4);
-    const rim = new THREE.DirectionalLight(0xffffff, 0.9);
+    const fill = new THREE.DirectionalLight(0xd5e0f5, 0.4);
+    fill.position.set(-2.4, 1.0, 2.0);
+    const rim = new THREE.DirectionalLight(0xffffff, 0.45);
     rim.position.set(0, 2.2, -3);
     this.scene.add(key, fill, rim, this.root, this.markerRoot, this.helperRoot);
 
@@ -469,9 +472,9 @@ export class AnatomyEngine {
       roughness: mus ? 0.4 : 0.56,
       metalness: 0,
       side: THREE.DoubleSide,
-      clearcoat: mus ? 0.45 : 0.1,
+      clearcoat: mus ? 0.3 : 0.1,
       clearcoatRoughness: mus ? 0.3 : 0.55,
-      sheen: mus ? 0.6 : 0.25,
+      sheen: mus ? 0.2 : 0.08,
       sheenRoughness: 0.5,
       sheenColor: new THREE.Color(mus ? 0xff9a8a : 0xfff0d0),
       envMapIntensity: mus ? 0.95 : 1.0,

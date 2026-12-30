@@ -11,6 +11,16 @@ function meshes(organKey: string) {
 }
 
 describe("organ profiles", () => {
+  it("recognises every part of the kidney model file, and lists no part they lack", () => {
+    for (const key of ["kidney"] as const) {
+      const p = ORGAN_PROFILES[key];
+      const found = new Set(meshes(key).map((n) => p.classify(n.name, n.extras ?? {})?.partKey ?? `unknown: ${n.name}`));
+      expect([...found].sort()).toEqual([...new Set(p.structures!.items.map((i) => i.key))].sort());
+      const known = new Set(found);
+      for (const v of p.customViews!) for (const k of [...v.target, ...(v.hideParts ?? []), ...(v.showParts ?? [])]) expect(known, `${key} ${v.key}`).toContain(k);
+    }
+  });
+
   it("has one profile per organ, each with the shared viewer settings", () => {
     for (const key of ORGAN_KEYS) {
       const p = ORGAN_PROFILES[key];
@@ -84,6 +94,9 @@ describe("organ profiles", () => {
     expect(k.classify("Left_renal_vein", { source: "Left renal vein" })).toMatchObject({ side: "L", layer: "vein", partKey: "renal_vein" });
     expect(k.classify("x", { source: "Female urethra" })).toMatchObject({ partKey: "female_urethra", side: "M" });
     expect(k.conditions({ layer: "vein", region: "", partKey: "renal_vein", structure: "Renal vein" })[0]).toBe("Renal vein thrombosis");
+    expect(k.classify("Renal_pyramid_1_l", { source: "Renal pyramid 1.l", apex: [0, 1, 0] })).toMatchObject({ partKey: "renal_pyramid", side: "L", layer: "medulla", tissue: { kind: "pyramid", origin: [0, 1, 0] } });
+    expect(k.classify("x", { source: "Intrarenal veins of right kidney, arcuate and interlobular" })).toMatchObject({ partKey: "intrarenal_veins", side: "R" });
+    expect(k.conditions({ layer: "medulla", region: "", partKey: "renal_pyramid", structure: "Renal pyramid (medulla)" })).toContain("Papillary necrosis");
     expect(k.variants!.forSex("female")).toBe("female");
     expect(k.variants!.options.find((o) => o.key === "female")!.hideParts).toContain("prostate");
   });
