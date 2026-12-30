@@ -41,9 +41,17 @@ export type CustomView = {
   zoom?: number;
   /** One cross-section, in patient mm; "centre" is the model centre. keep: which side of the cut stays. */
   section?: { axis: "x" | "y" | "z"; v: number | "centre"; keep: "above" | "below" };
+  /** An oblique cut, in patient mm: a point on it and the direction of the half that stays. */
+  plane?: { point: [number, number, number]; keep: [number, number, number] };
+  /** Show and frame one side only. */
+  side?: "L" | "R";
   hideParts?: string[];
+  /** Shown although hidden when the chart opens. */
+  showParts?: string[];
   hideRegions?: string[];
   hideLayers?: string[];
+  /** Layers turned on for this view beyond the default ones. */
+  showLayers?: string[];
 };
 
 /** What the viewer knows about one mesh of the model. */
@@ -60,6 +68,12 @@ export type PartInfo = {
   partKey: string;
   /** Own colour, when the model defines one per structure. */
   color?: string;
+  /** Own colour of the cut face (default: the layer's). */
+  cap?: string;
+  /** A tube or sac: a cut shows its inside instead of filled tissue. */
+  hollow?: boolean;
+  /** Tissue grain (tissue-shader.ts), measured from origin in the mesh's own coordinates. */
+  tissue?: { kind: "cortex" | "pyramid" | "sclera" | "iris" | "fat"; origin?: [number, number, number]; axis?: [number, number, number] };
 };
 
 export type OrganProfile = {
@@ -371,42 +385,67 @@ const ent: OrganProfile = {
 
 /* ------------------------------------------------------------ eye */
 
-/** Mesh name → [label, layer]. The eye model is built from the approved eye prototype, keeping only the structures a clinic marks. */
+/** Part name (glTF extras "part") → [label, layer]. From the approved eye marking page, both eyes; built by scripts/models3d/build-eye-model.mjs. */
 const EYE_PARTS: Record<string, [string, string]> = {
   Upper_eyelid: ["Upper eyelid", "lids"],
   Lower_eyelid: ["Lower eyelid", "lids"],
-  Upper_lid_margin: ["Upper lid margin", "lids"],
-  Lower_lid_margin: ["Lower lid margin", "lids"],
   Eyelashes: ["Eyelashes", "lids"],
-  Caruncle: ["Caruncle", "lids"],
-  Upper_lacrimal_punctum: ["Upper lacrimal punctum", "lids"],
-  Lower_lacrimal_punctum: ["Lower lacrimal punctum", "lids"],
+  Caruncle: ["Lacrimal caruncle", "surface"],
   Conjunctiva: ["Conjunctiva", "surface"],
   Cornea: ["Cornea", "surface"],
   Sclera: ["Sclera", "surface"],
-  Iris: ["Iris & pupil", "anterior"],
-  Lens: ["Lens", "anterior"],
-  Ciliary_body: ["Ciliary body", "anterior"],
+  Anterior_chamber: ["Anterior chamber", "anterior"],
   Drainage_angle: ["Drainage angle (trabecular meshwork)", "anterior"],
+  Iris: ["Iris", "anterior"],
+  Pupil: ["Pupil", "anterior"],
+  Lens: ["Lens", "anterior"],
+  Zonular_fibres: ["Zonular fibres", "anterior"],
+  Ciliary_body: ["Ciliary body", "anterior"],
+  Vitreous: ["Vitreous body", "posterior"],
   Retina: ["Retina", "posterior"],
   Macula: ["Macula & fovea", "posterior"],
   Optic_disc: ["Optic disc", "posterior"],
   Choroid: ["Choroid", "posterior"],
+  Central_retinal_artery: ["Central retinal artery & branches", "posterior"],
   Medial_rectus: ["Medial rectus", "muscle"],
   Lateral_rectus: ["Lateral rectus", "muscle"],
   Superior_rectus: ["Superior rectus", "muscle"],
   Inferior_rectus: ["Inferior rectus", "muscle"],
   Superior_oblique: ["Superior oblique", "muscle"],
   Inferior_oblique: ["Inferior oblique", "muscle"],
+  Trochlea: ["Trochlea", "muscle"],
+  Suspensory_ligament: ["Suspensory ligament of eyeball", "muscle"],
+  Levator_palpebrae: ["Levator palpebrae superioris", "lidmuscle"],
+  Orbicularis_oculi: ["Orbicularis oculi (palpebral part)", "lidmuscle"],
+  Upper_tarsus: ["Superior tarsus", "lidmuscle"],
+  Lower_tarsus: ["Inferior tarsus", "lidmuscle"],
+  Corrugator: ["Corrugator supercilii", "lidmuscle"],
+  Lacrimal_gland: ["Lacrimal gland", "lacrimal"],
+  Lacrimal_canaliculi: ["Lacrimal canaliculi", "lacrimal"],
+  Lacrimal_sac: ["Lacrimal sac", "lacrimal"],
+  Nasolacrimal_duct: ["Nasolacrimal duct", "lacrimal"],
   Optic_nerve: ["Optic nerve", "nerve"],
+  Trochlear_nerve: ["Trochlear nerve (IV)", "nerve"],
+  Central_retinal_artery_orbital: ["Central retinal artery (orbital part)", "nerve"],
+  Ciliary_arteries: ["Long posterior ciliary arteries", "nerve"],
+  Supratrochlear_artery: ["Supratrochlear artery", "nerve"],
 };
 
 const EYE_CONDITIONS: Record<string, string[]> = {
   eyelid: ["Chalazion", "Hordeolum (stye)", "Blepharitis", "Ptosis", "Entropion", "Ectropion", "Lid laceration", "Xanthelasma", "Lid lesion (suspicious, e.g. BCC)"],
-  margin: ["Blepharitis", "Meibomian gland dysfunction", "Trichiasis", "Lid margin lesion"],
+  tarsus: ["Chalazion", "Meibomian gland dysfunction", "Trachoma scarring", "Entropion", "Ectropion"],
+  levator: ["Ptosis", "Levator dehiscence", "Thyroid lid retraction"],
+  orbicularis: ["Blepharospasm", "Facial nerve palsy (lagophthalmos)", "Lid laceration"],
   lashes: ["Trichiasis", "Distichiasis", "Madarosis (lash loss)", "Demodex / lice"],
   caruncle: ["Caruncular cyst / naevus", "Inflammation"],
-  punctum: ["Epiphora (watering)", "Punctal stenosis", "Nasolacrimal duct obstruction", "Canaliculitis", "Punctal plug in situ"],
+  gland: ["Dacryoadenitis", "Lacrimal gland mass", "Dry eye (reduced tears)"],
+  canaliculi: ["Epiphora (watering)", "Punctal stenosis", "Canaliculitis", "Canalicular laceration", "Punctal plug in situ"],
+  duct: ["Acute dacryocystitis", "Chronic dacryocystitis", "Nasolacrimal duct obstruction", "Epiphora (watering)", "After DCR surgery"],
+  chamber: ["Hyphaema", "Hypopyon", "Cells and flare (anterior uveitis)", "Shallow anterior chamber"],
+  pupil: ["Relative afferent pupillary defect", "Abnormal pupil / anisocoria", "Posterior synechiae", "Leukocoria"],
+  zonules: ["Lens subluxation", "Zonular weakness", "Pseudoexfoliation"],
+  vitreous: ["Posterior vitreous detachment", "Vitreous haemorrhage", "Floaters / opacities", "Vitritis"],
+  vessels: ["Central retinal artery occlusion", "Branch retinal artery occlusion", "Hypertensive vessel changes", "Diabetic microvascular changes"],
   conjunctiva: ["Bacterial conjunctivitis", "Viral conjunctivitis", "Allergic conjunctivitis", "Subconjunctival haemorrhage", "Pterygium", "Pinguecula", "Conjunctival foreign body", "Conjunctival naevus / lesion"],
   cornea: ["Corneal abrasion", "Corneal ulcer / keratitis", "Corneal foreign body", "Corneal opacity / scar", "Keratoconus", "Corneal oedema", "Dry eye (punctate keratopathy)", "After refractive surgery / graft"],
   sclera: ["Episcleritis", "Scleritis", "Scleral thinning", "Globe laceration / rupture"],
@@ -423,9 +462,11 @@ const EYE_CONDITIONS: Record<string, string[]> = {
 };
 
 const EYE_GROUP: Record<string, string> = {
-  upper_eyelid: "eyelid", lower_eyelid: "eyelid", upper_lid_margin: "margin", lower_lid_margin: "margin", eyelashes: "lashes", caruncle: "caruncle",
-  upper_lacrimal_punctum: "punctum", lower_lacrimal_punctum: "punctum", conjunctiva: "conjunctiva", cornea: "cornea", sclera: "sclera", iris: "iris", lens: "lens",
-  ciliary_body: "ciliary", drainage_angle: "angle", retina: "retina", macula: "macula", optic_disc: "disc", choroid: "choroid", optic_nerve: "nerve",
+  upper_eyelid: "eyelid", lower_eyelid: "eyelid", eyelashes: "lashes", caruncle: "caruncle", conjunctiva: "conjunctiva", cornea: "cornea", sclera: "sclera",
+  anterior_chamber: "chamber", drainage_angle: "angle", iris: "iris", pupil: "pupil", lens: "lens", zonular_fibres: "zonules", ciliary_body: "ciliary",
+  vitreous: "vitreous", retina: "retina", macula: "macula", optic_disc: "disc", choroid: "choroid", central_retinal_artery: "vessels", central_retinal_artery_orbital: "vessels",
+  levator_palpebrae: "levator", orbicularis_oculi: "orbicularis", upper_tarsus: "tarsus", lower_tarsus: "tarsus",
+  lacrimal_gland: "gland", lacrimal_canaliculi: "canaliculi", lacrimal_sac: "duct", nasolacrimal_duct: "duct", optic_nerve: "nerve",
 };
 
 const EYE_PALSY: Record<string, string> = {
@@ -433,63 +474,93 @@ const EYE_PALSY: Record<string, string> = {
 };
 
 const EYE_LAYERS: LayerDef[] = [
-  { key: "lids", label: "Eyelids & lacrimal", color: "#d9a48f", cap: "#b9806c", def: true },
-  { key: "surface", label: "Conjunctiva, cornea & sclera", color: "#efe9df", cap: "#d8cfc0", def: true },
-  { key: "anterior", label: "Iris, lens & angle", color: "#7a5a46", cap: "#5a3e2e", def: true },
-  { key: "posterior", label: "Retina, macula & choroid", color: "#c8643a", cap: "#9a4526", def: true },
-  { key: "muscle", label: "Extraocular muscles", color: "#b5524a", cap: "#8a3a33", def: true },
-  { key: "nerve", label: "Optic nerve", color: "#e9e2d4", cap: "#cfc6b4", def: true },
+  { key: "lids", label: "Eyelids & lashes", color: "#c68e72", cap: "#b9806c", def: true },
+  { key: "surface", label: "Conjunctiva, cornea & sclera", color: "#eee6dc", cap: "#d8cfc0", def: true },
+  { key: "anterior", label: "Iris, lens & angle", color: "#6b4226", cap: "#6a4a38", def: true },
+  { key: "posterior", label: "Retina, macula & choroid", color: "#d9704f", cap: "#7a2d2a", def: true },
+  { key: "muscle", label: "Eye muscles", color: "#a8423c", cap: "#8a3a33", def: false },
+  { key: "lidmuscle", label: "Lid muscles & tarsus", color: "#b5564c", cap: "#8a3a33", def: false },
+  { key: "lacrimal", label: "Tear system", color: "#d99a8a", cap: "#b87868", def: false },
+  { key: "nerve", label: "Nerves & arteries", color: "#e6cf8a", cap: "#cdb878", def: false },
 ];
+
+/** Cut faces that differ from their layer. */
+const EYE_CAP: Record<string, string> = { Lens: "#dccf9c", Ciliary_body: "#7a4636", Drainage_angle: "#d8b46a", Zonular_fibres: "#d9cdb8", Upper_tarsus: "#d2ad97", Lower_tarsus: "#d2ad97", Suspensory_ligament: "#bfb09a", Trochlea: "#bfae94", Central_retinal_artery: "#8f1a22", Central_retinal_artery_orbital: "#8f1a22", Ciliary_arteries: "#8f1a22", Supratrochlear_artery: "#8f1a22" };
+const EYE_HOLLOW = ["Sclera", "Retina", "Conjunctiva", "Macula", "Optic_disc", "Upper_eyelid", "Lower_eyelid", "Pupil", "Optic_nerve"];
+
+/** Right globe: centre and forward axis in patient mm (the left one is its mirror image). */
+const EYE_GLOBE: [number, number, number] = [-30.55, 1590.7, 63.31];
+const EYE_AXIS: [number, number, number] = [-0.051, 0.056, 0.997];
+const eyeBack: [number, number, number] = [-EYE_AXIS[0], -EYE_AXIS[1], -EYE_AXIS[2]];
+const mirrored = ([x, y, z]: [number, number, number]): [number, number, number] => [-x, y, z];
+
+function eyeViews(side: "R" | "L"): CustomView[] {
+  const at = side === "R" ? (p: [number, number, number]) => p : mirrored;
+  const [key, eyeName] = side === "R" ? ["", "Right"] : ["_left", "Left"];
+  return [
+    { key: `fundus${key}`, label: `${eyeName} fundus`, title: `${eyeName} eye, posterior pole from the front (front of the eye cut away): disc, macula and vessels`, target: ["retina"], side, dir: at(EYE_AXIS), zoom: 0.95, plane: { point: at(EYE_GLOBE), keep: at(eyeBack) }, hideParts: ["vitreous", "zonular_fibres"], hideLayers: ["lids"] },
+    { key: `section${key}`, label: `${eyeName} section`, title: `${eyeName} eye cut down the middle, seen from the outer side: cornea, angle, iris, lens, retina and optic nerve`, target: ["sclera"], side, dir: at([-1, 0.12, 0.12]), zoom: 1.05, plane: { point: at(EYE_GLOBE), keep: at([0.998, 0, 0.051]) }, hideLayers: ["lids"], showLayers: ["nerve"], showParts: ["drainage_angle", "zonular_fibres"], hideParts: ["trochlear_nerve", "ciliary_arteries", "supratrochlear_artery", "central_retinal_artery_orbital"] },
+  ];
+}
 
 const eye: OrganProfile = {
   organKey: "eye",
-  subject: "the eye",
+  subject: "the eyes",
   draco: true,
   layersTitle: "Visible tissue",
   layers: EYE_LAYERS,
   presets: [
-    { key: "external", label: "External", layers: ["lids", "surface", "anterior", "posterior", "muscle", "nerve"] },
+    { key: "external", label: "External", layers: ["lids", "surface", "anterior", "posterior"] },
+    { key: "anatomy", label: "Inner anatomy", layers: ["surface", "anterior", "posterior", "muscle", "lidmuscle", "lacrimal", "nerve"] },
     { key: "globe", label: "Globe", layers: ["surface", "anterior", "posterior", "muscle", "nerve"] },
   ],
   defaultPreset: "external",
   regionsTitle: "",
   regions: [],
-  sides: false,
-  opacity: { layer: "lids", label: "Eyelid opacity" },
-  views: [
-    { key: "front", label: "Front" },
-    { key: "left", label: "Nasal side" },
-    { key: "right", label: "Temporal side" },
-    { key: "top", label: "Superior" },
-    { key: "back", label: "Posterior" },
-  ],
-  customViews: [
-    { key: "fundus", label: "Fundus", title: "Posterior pole from the front (anterior eye cut away): disc, macula and vessels", target: ["retina"], point: [0, 0, -9], dir: [0, 0, 1], zoom: 0.75, section: { axis: "z", v: -1, keep: "below" } },
-    { key: "section", label: "Horizontal section", title: "The globe cut through its equator, seen from above: cornea, angle, iris, lens, retina and optic nerve", target: ["sclera"], dir: [0, 1, -0.02], zoom: 1.05, section: { axis: "y", v: 0, keep: "below" }, hideParts: ["eyelashes"] },
-  ],
+  sides: true,
+  opacity: { layer: "surface", label: "Eye surface opacity" },
+  views: STANDARD_VIEWS,
+  customViews: [...eyeViews("R"), ...eyeViews("L")],
   structures: {
     title: "Structures",
     groups: EYE_LAYERS.map((l) => ({ key: l.key, label: l.label })),
     items: Object.entries(EYE_PARTS).map(([name, [label, layer]]) => ({ key: name.toLowerCase(), label, group: layer })),
   },
-  sideOptions: () => ["Right", "Left", "Bilateral"],
+  // Behind the limbus in life; the section views bring them in.
+  defaultHidden: ["anterior_chamber", "drainage_angle", "zonular_fibres"],
+  sideOptions: ({ side }) => (side === "L" ? ["Left", "Right", "Bilateral"] : ["Right", "Left", "Bilateral"]),
   sideLabels: { Right: "Right eye, OD", Left: "Left eye, OS", Bilateral: "Both eyes, OU" },
   keepMaterials: true,
-  sectionHints: { x: "nasal ↔ temporal", y: "superior ↔ inferior", z: "front ↔ back" },
+  sectionHints: { x: "left ↔ right", y: "superior ↔ inferior", z: "front ↔ back" },
   mmPerUnit: 1000,
-  coordinateNote: "globe centre, right-eye model",
-  credit: "Eye model: procedural reference anatomy (approved prototype)",
+  coordinateNote: "midline, sole level",
+  credit: "Anatomy: Z-Anatomy · CC BY-SA 4.0 (eyelids, lashes, optic nerve, choroid, ciliary body, angle, macula and disc illustrative)",
   solidCut: true,
   orientation: { left: 1, ant: 1 },
   ground: false,
-  classify(meshName) {
-    const p = EYE_PARTS[meshName];
+  classify(meshName, extras) {
+    const part = typeof extras.part === "string" ? extras.part : meshName;
+    const p = EYE_PARTS[part];
     if (!p) return null;
-    return { structure: p[0], label: p[0], side: "M", layer: p[1], region: null, partKey: meshName.toLowerCase() };
+    const side: Side = extras.side === "L" ? "L" : extras.side === "R" ? "R" : "M";
+    const point = (v: unknown) => (Array.isArray(v) ? (v as [number, number, number]) : undefined);
+    const kind = part === "Sclera" ? "sclera" : part === "Iris" ? "iris" : null;
+    return {
+      structure: p[0],
+      label: p[0] + (side === "L" ? " (Left eye, OS)" : side === "R" ? " (Right eye, OD)" : ""),
+      side,
+      layer: p[1],
+      region: null,
+      partKey: part.toLowerCase(),
+      cap: EYE_CAP[part],
+      hollow: EYE_HOLLOW.includes(part),
+      tissue: kind ? { kind, origin: point(extras.origin), axis: point(extras.axis) } : undefined,
+    };
   },
   conditions({ layer, partKey }) {
     const generic = ["Trauma / injury", "Post-operative follow-up"];
-    if (layer === "muscle") return [EYE_PALSY[partKey] ?? "Nerve palsy", ...EYE_CONDITIONS.muscle, ...generic];
+    if (EYE_PALSY[partKey]) return [EYE_PALSY[partKey], ...EYE_CONDITIONS.muscle, ...generic];
+    if (layer === "muscle") return [...EYE_CONDITIONS.muscle, ...generic];
     return [...(EYE_CONDITIONS[EYE_GROUP[partKey] ?? ""] ?? []), ...generic];
   },
 };

@@ -14,7 +14,8 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { acceleratedRaycast, computeBoundsTree, disposeBoundsTree } from "three-mesh-bvh";
-import type { CustomView, OrganProfile, Side, ViewKey } from "@/features/models3d/organ-profiles";
+import type { CustomView, OrganProfile, PartInfo, Side, ViewKey } from "@/features/models3d/organ-profiles";
+import { TISSUE_GLSL, TISSUE_KIND } from "./tissue-shader";
 
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
 THREE.BufferGeometry.prototype.disposeBoundsTree = disposeBoundsTree;
@@ -98,10 +99,14 @@ type Part = {
   hl: { value: number };
   /** Invisible pick target (eye: optic disc and macula patches over the retina); shown only while hovered. */
   ghost: boolean;
+  /** A tube or sac: a cut opens it instead of showing filled tissue. */
+  hollow: boolean;
 };
 
 const AXES: Axis[] = ["x", "y", "z"];
 const AXIS_COLOUR: Record<Axis, number> = { x: 0xff6b6b, y: 0x4dc8ff, z: 0x7dffa0 };
+
+const vec = (a: [number, number, number]): Vec3 => ({ x: a[0], y: a[1], z: a[2] });
 
 function hash(s: string) {
   let h = 2166136261;
@@ -128,6 +133,8 @@ export class AnatomyEngine {
   private parts: Part[] = [];
   private byName = new Map<string, Part>();
   private pickables: THREE.Mesh[] = [];
+  /** An oblique cut of the current clinical view, besides the x / y / z sections. */
+  private viewPlane: THREE.Plane | null = null;
   private raycaster = new THREE.Raycaster();
   private bounds = new THREE.Box3();
   private H = 1.75;
@@ -356,10 +363,10 @@ export class AnatomyEngine {
       const hl = { value: 0 };
       let ghost = false;
       if (this.profile.keepMaterials) {
-        const own = this.adoptMaterial(o, info.layer, hl);
+        const own = this.adoptMaterial(o, info, hl);
         o.material = own.material;
         ghost = own.ghost;
-      } else o.material = this.makeMaterial(info.layer, info.color, unique, hl);
+      } else o.material = this.makeMaterial(info, unique, hl, o);
       o.matrixAutoUpdate = false;
       o.updateMatrix();
       const fallbackRegion = this.profile.regions[0]?.key ?? "";
@@ -376,6 +383,7 @@ export class AnatomyEngine {
         center,
         hl,
         ghost,
+        hollow: !!info.hollow,
       };
       o.userData.part = part;
       pending.push(part);
@@ -430,7 +438,8 @@ export class AnatomyEngine {
     while (i < total && !this.disposed) {
       const t0 = performance.now();
       while (i < total && performance.now() - t0 < 30) {
-        pending[i].mesh.geometry.computeBoundsTree();
+        // The two eyes share their geometry.
+        if (!pending[i].mesh.geometry.boundsTree) pending[i].mesh.geometry.computeBoundsTree();
         i++;
       }
       this.cb.onProgress(`Building picking index… ${Math.round((100 * i) / total)}%`, 0.7 + (0.3 * i) / total);
@@ -442,7 +451,8 @@ export class AnatomyEngine {
     this.cb.onReady();
   }
 
-  private makeMaterial(layer: string, own: string | undefined, name: string, hl: { value: number }) {
+  private makeMaterial(info: PartInfo, name: string, hl: { value: number }, mesh: THREE.Mesh) {
+    const { layer, color: own } = info;
     const def = this.profile.layers.find((l) => l.key === layer) ?? this.profile.layers[0];
     const c = new THREE.Color(own ?? def.color);
     const h = hash(name);
@@ -467,48 +477,66 @@ export class AnatomyEngine {
       envMapIntensity: mus ? 0.95 : 1.0,
       clippingPlanes: this.clipPlanes,
     });
-    if (!this.profile.solidCut) return m;
-    this.applyCap(m, def.cap, hl);
+    if (this.profile.solidCut && (!info.hollow || info.tissue)) this.applyTissue(m, info.hollow ? null : (info.cap ?? def.cap), hl, info.tissue, mesh);
     return m;
   }
 
   /** Keeps the model's own material(s) (textures, transparency), made clippable and private to this mesh. */
-  private adoptMaterial(o: THREE.Mesh, layer: string, hl: { value: number }): { material: THREE.Material | THREE.Material[]; ghost: boolean } {
+  private adoptMaterial(o: THREE.Mesh, info: PartInfo, hl: { value: number }): { material: THREE.Material | THREE.Material[]; ghost: boolean } {
     if (Array.isArray(o.material)) {
-      const list = o.material.map((src) => this.adoptOne(src as THREE.MeshStandardMaterial, layer, hl));
+      const list = o.material.map((src) => this.adoptOne(src as THREE.MeshStandardMaterial, info, hl, o));
       return { material: list.map((x) => x.material), ghost: false };
     }
-    return this.adoptOne(o.material as THREE.MeshStandardMaterial, layer, hl);
+    return this.adoptOne(o.material as THREE.MeshStandardMaterial, info, hl, o);
   }
 
-  private adoptOne(src: THREE.MeshStandardMaterial, layer: string, hl: { value: number }) {
+  private adoptOne(src: THREE.MeshStandardMaterial, info: PartInfo, hl: { value: number }, mesh: THREE.Mesh) {
     const m = src.clone();
     m.clippingPlanes = this.clipPlanes;
     m.side = THREE.DoubleSide;
     const ghost = m.transparent && m.opacity < 0.02;
     if (ghost) m.userData.ghost = true;
-    if (!m.transparent && this.profile.solidCut) {
-      const def = this.profile.layers.find((l) => l.key === layer) ?? this.profile.layers[0];
-      this.applyCap(m, def.cap, hl);
+    if (!m.transparent && this.profile.solidCut && (!info.hollow || info.tissue)) {
+      const def = this.profile.layers.find((l) => l.key === info.layer) ?? this.profile.layers[0];
+      this.applyTissue(m, info.hollow ? null : (info.cap ?? def.cap), hl, info.tissue, mesh);
     }
     return { material: m, ghost };
   }
 
-  private applyCap(m: THREE.MeshStandardMaterial, capColour: string, hl: { value: number }) {
-    const cap = new THREE.Color(capColour).convertLinearToSRGB();
-    // Back faces (seen through a cut) are drawn as a flat "cap" colour, so a
-    // cross-section reads as solid tissue.
+  /**
+   * Back faces (seen through a cut) are drawn as a flat "cap" colour, so a
+   * cross-section reads as solid tissue. A part with a tissue pattern (kidney
+   * cortex, pyramids, sclera, iris) also gets its grain, on the surface and on
+   * the cut face.
+   */
+  private applyTissue(m: THREE.MeshStandardMaterial, capColour: string | null, hl: { value: number }, tissue: PartInfo["tissue"], mesh: THREE.Mesh) {
+    const cap = new THREE.Color(capColour ?? 0).convertLinearToSRGB();
+    const kind = tissue ? TISSUE_KIND[tissue.kind] : 0;
     m.onBeforeCompile = (sh) => {
       sh.uniforms.capColor = { value: cap };
       sh.uniforms.uHL = hl;
+      let head = "uniform vec3 capColor;\nuniform float uHL;\n";
+      let capExpr = "capColor";
+      if (tissue) {
+        sh.uniforms.uOrigin = { value: new THREE.Vector3(...(tissue.origin ?? [0, 0, 0])) };
+        sh.uniforms.uAxis = { value: new THREE.Vector3(...(tissue.axis ?? [0, 0, 1])) };
+        sh.uniforms.uMM = { value: this.MM };
+        sh.uniforms.uToLocal = { value: mesh.matrixWorld.clone().invert() };
+        head += TISSUE_GLSL;
+        capExpr = "tissueCap(capColor)";
+        sh.vertexShader = sh.vertexShader.replace("void main() {", "varying vec3 vTissue;\nvoid main() {").replace("#include <begin_vertex>", "#include <begin_vertex>\n vTissue = position;");
+        sh.fragmentShader = sh.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\n diffuseColor.rgb = tissueSurface(diffuseColor.rgb);");
+      }
       sh.fragmentShader = sh.fragmentShader
-        .replace("void main() {", "uniform vec3 capColor;\nuniform float uHL;\nvoid main() {")
-        .replace(
-          "#include <dithering_fragment>",
-          "#include <dithering_fragment>\n if(!gl_FrontFacing){ gl_FragColor = vec4(mix(capColor, vec3(1.0,0.8,0.35), uHL*0.85), 1.0); }",
-        );
+        // After the clipping uniforms, which the cut face needs.
+        .replace("void main() {", `${head}void main() {`);
+      if (capColour !== null) sh.fragmentShader = sh.fragmentShader.replace("#include <dithering_fragment>", `#include <dithering_fragment>\n if(!gl_FrontFacing){ gl_FragColor = vec4(mix(${capExpr}, vec3(1.0,0.8,0.35), uHL*0.85), 1.0); }`);
     };
-    m.customProgramCacheKey = () => "msk-cap-v1";
+    if (kind) {
+      const own = m as THREE.Material & { defines?: Record<string, unknown> };
+      own.defines = { ...own.defines, TISSUE: kind };
+    }
+    m.customProgramCacheKey = () => `msk-cap-v2-${kind}-${capColour !== null}`;
   }
 
   private addGround() {
@@ -610,6 +638,7 @@ export class AnatomyEngine {
     }
     this.state.side = { L: true, R: true };
     this.state.preset = null;
+    this.viewPlane = null;
     for (const a of AXES) this.state.sections[a].on = false;
     this.updateClip();
     this.applyVisibility();
@@ -623,16 +652,21 @@ export class AnatomyEngine {
     const v = this.profile.customViews?.find((x) => x.key === key);
     if (!v || !this.parts.length) return;
     this.state.hiddenParts = this.defaultHidden();
+    for (const k of v.showParts ?? []) delete this.state.hiddenParts[k];
     for (const k of v.hideParts ?? []) this.state.hiddenParts[k] = true;
     for (const r of this.profile.regions) this.state.region[r.key] = !(v.hideRegions ?? []).includes(r.key);
-    this.state.side = { L: true, R: true };
+    this.state.side = { L: v.side !== "R", R: v.side !== "L" };
     if (this.profile.defaultPreset) {
       const preset = this.profile.presets.find((p) => p.key === this.profile.defaultPreset);
       for (const l of this.profile.layers) this.state.layer[l.key] = preset ? preset.layers.includes(l.key) : l.def;
       this.state.preset = this.profile.defaultPreset;
     } else for (const l of this.profile.layers) this.state.layer[l.key] = l.def;
     for (const k of v.hideLayers ?? []) this.state.layer[k] = false;
+    for (const k of v.showLayers ?? []) this.state.layer[k] = true;
     for (const a of AXES) this.state.sections[a].on = false;
+    this.viewPlane = v.plane
+      ? new THREE.Plane().setFromNormalAndCoplanarPoint(this.fromCanon(vec(v.plane.keep)).normalize(), this.fromCanon(vec(v.plane.point)))
+      : null;
     // The cut itself is the view: no tinted plane over it.
     if (v.section) this.state.showPlanes = false;
     if (v.section) {
@@ -650,7 +684,7 @@ export class AnatomyEngine {
   }
 
   private frameView(v: CustomView) {
-    const targets = this.parts.filter((p) => (!v.target.length || v.target.includes(p.partKey)) && !this.offVariant.has(p.partKey));
+    const targets = this.parts.filter((p) => (!v.target.length || v.target.includes(p.partKey)) && (!v.side || p.side === v.side) && !this.offVariant.has(p.partKey));
     const box = new THREE.Box3();
     for (const p of targets) box.expandByObject(p.mesh);
     if (box.isEmpty()) box.copy(this.bounds);
@@ -743,6 +777,7 @@ export class AnatomyEngine {
   }
 
   private initSectionRanges() {
+    this.viewPlane = null;
     const b = this.bounds;
     const R = {} as Record<Axis, [number, number]>;
     for (const a of AXES) {
@@ -762,6 +797,7 @@ export class AnatomyEngine {
   }
 
   setSection(a: Axis, patch: Partial<Pick<SectionState, "on" | "v" | "flip">>) {
+    this.viewPlane = null;
     Object.assign(this.state.sections[a], patch);
     this.updateClip();
   }
@@ -802,6 +838,7 @@ export class AnatomyEngine {
 
   private updateClip() {
     this.clipPlanes.length = 0;
+    if (this.viewPlane) this.clipPlanes.push(this.viewPlane);
     for (const a of AXES) {
       const sec = this.state.sections[a];
       const s = this.sgn(a);
@@ -912,6 +949,7 @@ export class AnatomyEngine {
       }
     }
     if (this.isClipped(point)) {
+      this.viewPlane = null;
       for (const a of AXES) this.state.sections[a].on = false;
       this.updateClip();
       notes.push("cross-sections turned off");
@@ -998,11 +1036,11 @@ export class AnatomyEngine {
       }
       const part = h.object.userData.part as Part;
       if (!part || !h.face) continue;
-      const back = h.face.normal.dot(ray.direction) > 0;
       let point = h.point.clone();
       let normal = h.face.normal.clone().transformDirection(h.object.matrixWorld);
+      const back = normal.dot(ray.direction) > 0;
       let cut = false;
-      if (back && this.profile.solidCut && skipped.has(h.object)) {
+      if (back && this.profile.solidCut && !part.hollow && skipped.has(h.object)) {
         // Looking into a cut: the point is on the cutting plane.
         let t = -Infinity;
         let pn: THREE.Vector3 | null = null;
