@@ -290,6 +290,27 @@ async function main() {
         },
       },
       {
+        idx: 0,
+        modelKey: "podiatry" as const,
+        condition: "Infected diabetic foot ulcer, deep",
+        severity: "High" as const,
+        // On the edge of the wound under the left big-toe joint.
+        position: { x: 0.06885, y: 0.00327, z: 0.07204 },
+        meshName: "ulcer_3_Skin_L",
+        anatomy: {
+          structure: "Skin",
+          side: "Left" as const,
+          region: "Diabetic foot ulcer: under the big-toe joint · Stage 3",
+          regionKey: "ulcer/3",
+          tissue: "Skin",
+          tissueKey: "skin",
+          partKey: "skin",
+          onCutSurface: false,
+          coordinatesMm: { x: 68.9, y: 3.3, z: 72 },
+          normal: { x: 0.1, y: -0.99, z: 0.1 },
+        },
+      },
+      {
         idx: 1,
         modelKey: "ear" as const,
         condition: "Central perforation",

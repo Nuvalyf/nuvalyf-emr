@@ -335,7 +335,7 @@ export function AnatomyWorkspace({
         </div>
 
         {profile.variants && (
-          <div className="absolute right-3 top-14 z-10 sm:top-3" title={`${profile.variants.title}: set from the patient's ${profile.variants.chosenFrom ?? "sex"}, change if needed`}>
+          <div className="absolute right-3 top-14 z-10 sm:top-3" title={profile.variants.hint ?? `${profile.variants.title}: set from the patient's ${profile.variants.chosenFrom ?? "sex"}, change if needed`}>
             <Segmented>
               {profile.variants.options.map((o) => (
                 <ToolButton key={o.key} active={st?.variant === o.key} onClick={() => engineRef.current?.setVariant(o.key)} label={o.label} />

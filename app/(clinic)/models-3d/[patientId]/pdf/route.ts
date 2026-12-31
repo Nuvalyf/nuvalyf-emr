@@ -24,7 +24,7 @@ const MAX_IMAGE_BYTES = 6 * 1024 * 1024;
 const bodySchema = z.object({
   organ: z.string().max(40).optional(),
   image: z.string().max(Math.ceil(MAX_IMAGE_BYTES * 1.4)).optional(),
-  /** The condition picture on screen (Oncology, Hepatology, Infectious diseases, Pediatrics). */
+  /** The condition picture on screen (Oncology, Hepatology, Infectious diseases, Pediatrics, Podiatry). */
   scene: z.object({ key: z.string().max(40), stage: z.number().int().min(1).max(20) }).optional(),
   pointIds: z.array(z.string().regex(/^P[1-9][0-9]*$/)).max(500).optional(),
 });

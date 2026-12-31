@@ -5,14 +5,14 @@
 //
 // Shared by server and client code: no imports.
 
-export const ORGAN_KEYS = ["msk", "heart", "dentistry", "ear", "nose-tongue", "eye", "kidney", "oncology", "hepatology", "infectious-diseases", "pediatrics"] as const;
+export const ORGAN_KEYS = ["msk", "heart", "dentistry", "ear", "nose-tongue", "eye", "kidney", "oncology", "hepatology", "infectious-diseases", "pediatrics", "podiatry"] as const;
 export type OrganKey = (typeof ORGAN_KEYS)[number];
 
 /**
  * Organs offered in the app, in tab order. A key left out here stays valid for
  * stored data but is not shown anywhere and cannot take new points.
  */
-export const SHOWN_ORGAN_KEYS: readonly OrganKey[] = ["msk", "heart", "kidney", "eye", "nose-tongue", "ear", "dentistry", "oncology", "hepatology", "infectious-diseases", "pediatrics"];
+export const SHOWN_ORGAN_KEYS: readonly OrganKey[] = ["msk", "heart", "kidney", "eye", "nose-tongue", "ear", "dentistry", "oncology", "hepatology", "infectious-diseases", "pediatrics", "podiatry"];
 
 export function isShownOrganKey(value: string): value is OrganKey {
   return (SHOWN_ORGAN_KEYS as readonly string[]).includes(value);
@@ -49,6 +49,7 @@ export const ORGAN_CATALOG: Record<OrganKey, OrganEntry> = {
   hepatology: entry("hepatology", "Hepatology"),
   "infectious-diseases": entry("infectious-diseases", "Infectious diseases"),
   pediatrics: entry("pediatrics", "Pediatrics"),
+  podiatry: entry("podiatry", "Podiatry"),
 };
 
 export function isOrganKey(value: string): value is OrganKey {

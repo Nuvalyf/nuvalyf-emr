@@ -30,7 +30,7 @@ export type ModelFindingsReport = {
   /** JPEG or PNG of the current 3D view, with marker numbers drawn on it. */
   image: { bytes: Uint8Array; type: "jpeg" | "png" } | null;
   /** The condition picture on screen and its explanation for the patient (condition models). */
-  picture?: { caption: string; plain: string } | null;
+  picture?: { caption: string; plain: string; help?: string[] } | null;
   /** The dental chart around the findings (dentistry only). */
   dental?: DentalChart | null;
 };
@@ -64,6 +64,7 @@ export async function renderModelFindingsPdf(r: ModelFindingsReport, clinic: Let
     if (r.picture) {
       pdf.text(r.picture.caption, { size: 10, font: pdf.bold, gap: 3 });
       pdf.text(r.picture.plain, { size: 9.5, gap: 3 });
+      if (r.picture.help?.length) pdf.text(`What usually helps: ${r.picture.help.join("; ")}.`, { size: 9.5, gap: 3 });
       pdf.text("An illustration of the condition, not the patient's own scan.", { size: 7.5, color: MUTED, gap: 10 });
     }
   }

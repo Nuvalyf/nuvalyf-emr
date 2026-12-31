@@ -1,7 +1,7 @@
 "use client";
 
 // The Conditions tab of the condition models (Oncology, Hepatology, Infectious
-// diseases, Pediatrics): choose a condition, step through its stages, compare
+// diseases, Pediatrics, Podiatry): choose a condition, step through its stages, compare
 // with the healthy body and mark a finding on it. The pictures come from the
 // model file; the wording from features/models3d/condition-models/.
 import { useMemo, useState } from "react";
@@ -48,7 +48,7 @@ export function ConditionsPanel({
     return (
       <div className="space-y-4">
         <button type="button" onClick={onHealthy} className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200">
-          <ArrowLeft className="h-4 w-4" /> All conditions · healthy body
+          <ArrowLeft className="h-4 w-4" /> All conditions · healthy model
         </button>
         <div>
           <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">{current.name}</h3>
@@ -93,7 +93,17 @@ export function ConditionsPanel({
 
         <Text title="About">{current.about}</Text>
         {current.note && <Text title="Note">{current.note}</Text>}
-        <Text title="In plain words, for the patient">{current.plain[1]}</Text>
+        <Text title="In plain words, for the patient">{current.stages[scene.stage - 1].plain ?? current.plain[1]}</Text>
+        {current.help && !current.stages[scene.stage - 1].normal && (
+          <section>
+            <h4 className="mb-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">What usually helps</h4>
+            <ul className="list-disc space-y-1 pl-5 text-sm leading-6 text-zinc-700 dark:text-zinc-300">
+              {current.help.map((h) => (
+                <li key={h}>{h}</li>
+              ))}
+            </ul>
+          </section>
+        )}
         <p className="border-t border-zinc-100 pt-3 text-xs text-zinc-400 dark:border-zinc-800">
           Illustration of a typical course, not the patient&apos;s own scan.
           {current.url && (

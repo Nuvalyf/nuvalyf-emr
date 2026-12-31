@@ -5,7 +5,7 @@ import { sceneText } from "@/features/models3d/condition-models";
 import { ORGAN_PROFILES } from "@/features/models3d/organ-profiles";
 import { MESH_NAME_PATTERN } from "@/features/models3d/point-rules";
 
-const KEYS = ["oncology", "hepatology", "infectious-diseases", "pediatrics"] as const;
+const KEYS = ["oncology", "hepatology", "infectious-diseases", "pediatrics", "podiatry"] as const;
 
 /** Meshes of an installed model: name and glTF extras. */
 function meshes(organKey: string) {
@@ -18,7 +18,7 @@ describe.each(KEYS)("%s model", (key) => {
   const profile = ORGAN_PROFILES[key];
   const scenes = profile.scenes!;
   const parts = meshes(key).map((n) => ({ name: n.name, info: profile.classify(n.name, n.extras ?? {}) }));
-  const pictures = scenes.flatMap((s) => s.stages.map((_, i) => ({ scene: s, id: `${s.key}/${i + 1}` })));
+  const pictures = scenes.flatMap((s) => s.stages.map((st, i) => ({ scene: s, normal: st.normal, id: `${s.key}/${i + 1}` })));
   const opacity = (shown: Record<string, number> | undefined, id: string) => shown?.[id] ?? shown?.[id.split("/")[0]] ?? 0;
 
   it("recognises every mesh, with a name a finding can be stored under", () => {
@@ -39,11 +39,12 @@ describe.each(KEYS)("%s model", (key) => {
   it("shows the disease in every stage of every condition, for the sex it needs", () => {
     const known = new Set([...scenes.map((s) => s.key), ...pictures.map((p) => p.id)]);
     for (const p of parts) for (const k of Object.keys(p.info!.scenes ?? {})) expect(known, p.name).toContain(k);
-    for (const { scene, id } of pictures) {
+    for (const { scene, normal, id } of pictures) {
       const sex = scene.sex ?? "male";
       const hidden = profile.variants?.options.find((o) => o.key === sex)?.hideParts ?? [];
       const visible = parts.filter((p) => opacity(p.info!.scenes, id) > 0 && !hidden.includes(p.info!.partKey));
-      expect(visible.some((p) => p.info!.lesion), id).toBe(true);
+      expect(visible.length, id).toBeGreaterThan(0);
+      expect(visible.some((p) => p.info!.lesion), id).toBe(!normal);
     }
   });
 
@@ -93,6 +94,41 @@ describe("condition models", () => {
     expect(sceneText(scenes, "fracture", 9)).toBeNull();
     expect(sceneText(scenes, "nothing", 1)).toBeNull();
     expect(sceneText(undefined, "fracture", 1)).toBeNull();
+  });
+});
+
+describe("podiatry", () => {
+  const profile = ORGAN_PROFILES.podiatry;
+  const hidden = (key: string) => new Set(profile.variants!.options.find((o) => o.key === key)!.hideParts);
+
+  it("shows one foot at a time, and both hold the same", () => {
+    const parts = meshes("podiatry").map((n) => profile.classify(n.name, n.extras ?? {})!);
+    const left = parts.filter((p) => !hidden("left").has(p.partKey));
+    const right = parts.filter((p) => !hidden("right").has(p.partKey));
+    expect(left.length + right.length).toBe(parts.length);
+    expect(left.every((p) => p.side === "L") && right.every((p) => p.side === "R")).toBe(true);
+    expect(right.map((p) => p.structure).sort()).toEqual(left.map((p) => p.structure).sort());
+    expect(profile.variants!.forSex("female", 40)).toBe("left");
+  });
+
+  it("records a finding on the foot it was marked on", () => {
+    expect(profile.sideOptions!({ side: "L", partKey: "talus" })).toEqual(["Left", "Bilateral"]);
+    expect(profile.sideOptions!({ side: "R", partKey: "right_talus" })).toEqual(["Right", "Bilateral"]);
+  });
+
+  it("offers the diagnosis of the stage on screen first, on either foot", () => {
+    const first = (region: string, partKey: string) => profile.conditions({ layer: "bone", region, partKey, structure: "" })[0];
+    expect(first("anklefx/3", "fibula")).toBe("Fibula fracture above the ankle joint (Weber C)");
+    expect(first("anklefx/3", "right_fibula")).toBe("Fibula fracture above the ankle joint (Weber C)");
+    expect(first("ulcer/1", "skin")).toBe("Pre-ulcerative callus");
+    for (const s of profile.scenes!) for (const st of s.stages) if (!st.normal) expect(s.conditions, `${s.key} ${st.label}`).toContain(st.dx);
+  });
+
+  it("explains the stage on screen to the patient, not the condition in general", () => {
+    expect(sceneText(profile.scenes, "ulcer", 1)!.plain).toMatch(/This is a warning/);
+    expect(sceneText(profile.scenes, "ulcer", 2)!.plain).toMatch(/worn a hole/);
+    expect(sceneText(profile.scenes, "bunion", 1)!.help).toBeUndefined();
+    expect(sceneText(profile.scenes, "bunion", 3)!.help!.length).toBeGreaterThan(0);
   });
 });
 

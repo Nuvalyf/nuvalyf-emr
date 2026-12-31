@@ -15,6 +15,7 @@ import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { acceleratedRaycast, computeBoundsTree, disposeBoundsTree } from "three-mesh-bvh";
 import type { CustomView, OrganProfile, PartInfo, Side, ViewKey } from "@/features/models3d/organ-profiles";
+import { RIGHT, type SceneStage } from "@/features/models3d/condition-models";
 import { childShape, type ChildShape } from "@/features/models3d/child-shape";
 import { TISSUE_GLSL, TISSUE_KIND } from "./tissue-shader";
 
@@ -256,12 +257,55 @@ export class AnatomyEngine {
     return v ? v.hideParts : [];
   }
 
+  /** The variant shown is the mirror image of the one the profile describes (right foot). */
+  private get mirrored() {
+    return !!this.profile.variants?.options.find((o) => o.key === this.state.variant)?.mirror;
+  }
+
+  /** Camera and cut of a stage, for the side on screen. */
+  private stageView(st: SceneStage) {
+    if (!this.mirrored) return { ...st.view, cut: st.cut };
+    const [x, y, z] = st.view.at;
+    const [a, b, c] = st.view.dir;
+    return { at: [-x, y, z], size: st.view.size, dir: [-a, b, c], cut: st.cut.x === undefined ? st.cut : { ...st.cut, x: -st.cut.x } };
+  }
+
+  /** Size and middle of the body; of the side shown, where the model holds a mirrored pair. */
+  private measure() {
+    const pair = this.profile.variants?.options.some((o) => o.mirror);
+    this.bounds = new THREE.Box3();
+    for (const p of this.parts) if (!p.lesion && !(pair && this.offVariant.has(p.partKey))) this.bounds.expandByObject(p.mesh);
+    this.bounds.getCenter(this.center);
+  }
+
   setVariant(key: string) {
     if (!this.profile.variants?.options.some((o) => o.key === key)) return;
+    const wasMirrored = this.mirrored;
+    const turned = this.state.variant !== key;
     this.state.variant = key;
+    if (turned && this.parts.length && this.mirrored !== wasMirrored) return this.showOtherSide();
     const scene = this.profile.scenes?.find((s) => s.key === this.state.scene?.key);
     if (scene?.sex && scene.sex !== key) return this.clearScene();
     if (this.profile.variants.exclusive) this.offVariant = new Set(this.variantHidden());
+    this.applyVisibility();
+  }
+
+  /** Changes to the other foot: the same picture, hidden parts, cuts and view, mirrored. */
+  private showOtherSide() {
+    this.offVariant = new Set(this.variantHidden());
+    this.state.hiddenParts = Object.fromEntries(Object.entries(this.state.hiddenParts).map(([k, v]) => [k.startsWith(RIGHT) ? k.slice(RIGHT.length) : RIGHT + k, v]));
+    this.measure();
+    const cuts = AXES.map((a) => ({ a, ...this.state.sections[a] }));
+    this.initSectionRanges();
+    for (const { a, on, v, flip } of cuts) Object.assign(this.state.sections[a], a === "x" ? { on, v: -v, flip: !flip } : { on, v, flip });
+    this.placeHome(false);
+    const pos = this.tween?.p1 ?? this.camera.position;
+    const target = this.tween?.t1 ?? this.controls.target;
+    this.camera.position.set(-pos.x, pos.y, pos.z);
+    this.controls.target.set(-target.x, target.y, target.z);
+    this.tween = null;
+    this.controls.update();
+    this.updateClip();
     this.applyVisibility();
   }
 
@@ -415,9 +459,8 @@ export class AnatomyEngine {
     for (const p of pending) this.byName.set(p.name, p);
     this.root.add(gltfScene);
     this.root.updateMatrixWorld(true);
-    this.bounds = new THREE.Box3();
-    for (const p of pending) if (!p.lesion) this.bounds.expandByObject(p.mesh);
-    this.bounds.getCenter(this.center);
+    if (this.profile.variants?.exclusive) this.offVariant = new Set(this.variantHidden());
+    this.measure();
     const size = this.bounds.getSize(new THREE.Vector3());
     const H = Math.max(size.x, size.y, size.z);
     this.H = H;
@@ -449,7 +492,6 @@ export class AnatomyEngine {
 
     this.buildSectionHelpers();
     this.initSectionRanges();
-    if (this.profile.variants?.exclusive) this.offVariant = new Set(this.variantHidden());
     if (this.profile.opacity?.initial !== undefined) this.setOpacity(this.profile.opacity.initial);
     if (this.profile.defaultPreset) this.setPreset(this.profile.defaultPreset);
     else this.applyMarks();
@@ -732,7 +774,8 @@ export class AnatomyEngine {
     this.applySceneCut();
     this.applyVisibility();
     const sameView = same && JSON.stringify(same.view) === JSON.stringify(st.view);
-    if (move && !sameView) this.frameBox(this.sceneBox(st.view.at, st.view.size), new THREE.Vector3(...(st.view.dir as [number, number, number])).normalize(), 0.9);
+    const v = this.stageView(st);
+    if (move && !sameView) this.frameBox(this.sceneBox(v.at, v.size), new THREE.Vector3(...(v.dir as [number, number, number])).normalize(), 0.9);
   }
 
   /** Back to the healthy body. */
@@ -758,16 +801,17 @@ export class AnatomyEngine {
     const st = this.profile.scenes?.find((x) => x.key === now?.key)?.stages[now!.stage - 1];
     if (!now || !st) return;
     this.viewPlane = null;
+    const view = this.stageView(st);
     for (const a of AXES) {
       const sec = this.state.sections[a];
-      const at = st.cut[a];
+      const at = view.cut[a];
       sec.on = now.cut && at !== undefined;
       if (at === undefined || !sec.on) continue;
-      const [x, y, z] = st.view.at;
+      const [x, y, z] = view.at;
       const p = this.toCanon(this.toWorld({ x: (a === "x" ? at : x) / 1000, y: (a === "y" ? at : y) / 1000, z: (a === "z" ? at : z) / 1000 }));
       sec.v = THREE.MathUtils.clamp(Math.round(p[a] * 10) / 10, sec.min, sec.max);
       // The half facing the camera is taken away.
-      sec.flip = st.view.dir["xyz".indexOf(a)] >= -0.2;
+      sec.flip = view.dir["xyz".indexOf(a)] >= -0.2;
     }
     if (now.cut) this.state.showPlanes = false;
     this.updateClip();
@@ -824,7 +868,7 @@ export class AnatomyEngine {
       const half = box.getSize(new THREE.Vector3()).multiplyScalar(0.5);
       box.set(c.clone().sub(half), c.clone().add(half));
     }
-    const dir = new THREE.Vector3(v.dir[0] * this.AX.left, v.dir[1], v.dir[2] * this.AX.ant).normalize();
+    const dir = new THREE.Vector3(v.dir[0] * this.AX.left * (this.mirrored ? -1 : 1), v.dir[1], v.dir[2] * this.AX.ant).normalize();
     this.frameBox(box, dir, v.zoom ?? 1);
   }
 
@@ -1001,13 +1045,16 @@ export class AnatomyEngine {
 
   /* ------------------------------------------------------------ camera */
 
-  private placeHome() {
+  private placeHome(move = true) {
     const size = this.bounds.getSize(new THREE.Vector3());
     const tall = Math.max(size.y, size.x / Math.max(0.3, this.camera.aspect));
     const d = (tall * 0.62) / Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)) * Math.max(1, 1.15 / Math.min(1, this.camera.aspect)) + size.z * 0.5;
     const c = this.center;
     this.home.tgt.copy(c);
     this.home.pos.set(c.x, c.y + size.y * 0.04, c.z + this.AX.ant * d);
+    const from = this.profile.homeDir;
+    if (from) this.home.pos.set(from[0] * this.AX.left * (this.mirrored ? -1 : 1), from[1], from[2] * this.AX.ant).setLength(d).add(c);
+    if (!move) return;
     this.camera.position.copy(this.home.pos);
     this.controls.target.copy(this.home.tgt);
     this.controls.update();
@@ -1055,7 +1102,8 @@ export class AnatomyEngine {
     if (this.profile.scenes) this.openSceneOf(part, sceneRef ?? null);
     if (part && this.offVariant.has(part.partKey)) {
       const label = this.showVariantOf(part.partKey);
-      if (label) notes.push(`switched to ${label.toLowerCase()} ${this.profile.variants!.title.toLowerCase()}`);
+      const title = this.profile.variants!.title.toLowerCase();
+      if (label) notes.push(`switched to ${label.toLowerCase().replace(` ${title}`, "")} ${title}`);
     }
     if (part) {
       let changed = false;
@@ -1096,7 +1144,7 @@ export class AnatomyEngine {
     const curDir = this.camera.position.clone().sub(this.controls.target).normalize();
     const dir = normal ? new THREE.Vector3(normal.x, normal.y, normal.z).normalize().multiplyScalar(0.8).add(curDir.clone().multiplyScalar(0.2)).normalize() : curDir;
     const open = this.profile.scenes?.find((s) => s.key === this.state.scene?.key)?.stages[this.state.scene!.stage - 1];
-    const dist = open ? Math.min(this.H * 0.28, Math.max(this.H * 0.06, this.sceneBox(open.view.at, open.view.size).getSize(new THREE.Vector3()).length() * 0.9)) : this.H * 0.28;
+    const dist = open ? Math.min(this.H * 0.28, Math.max(this.H * 0.06, this.sceneBox(this.stageView(open).at, open.view.size).getSize(new THREE.Vector3()).length() * 0.9)) : this.H * 0.28;
     const camPos = point.clone().addScaledVector(dir, dist);
 
     // Anything of another tissue between the camera and the point?

@@ -1,14 +1,16 @@
-// Profiles of the condition models: Oncology, Hepatology, Infectious diseases
-// and Pediatrics. Besides the healthy anatomy, their model files hold every
+// Profiles of the condition models: Oncology, Hepatology, Infectious diseases,
+// Pediatrics and Podiatry. Besides the healthy anatomy, their model files hold every
 // stage of a list of conditions; the Conditions tab of the shared viewer shows
 // one stage at a time.
 //
 // The structures, conditions, stages and wording are in condition-models/*.json,
-// written together with the model file by scripts/models3d/build-condition-model.mjs.
+// written together with the model file by scripts/models3d/build-condition-model.mjs
+// (podiatry: build-podiatry-model.mjs).
 import hepatologyData from "./condition-models/hepatology.json";
 import infectionData from "./condition-models/infectious-diseases.json";
 import oncologyData from "./condition-models/oncology.json";
 import pediatricsData from "./condition-models/pediatrics.json";
+import podiatryData from "./condition-models/podiatry.json";
 import type { CustomView, LayerDef, OrganProfile, Side } from "./organ-profiles";
 
 export type SceneStage = {
@@ -19,6 +21,12 @@ export type SceneStage = {
   cut: { x?: number; y?: number; z?: number };
   /** This stage is best seen inside: it opens already cut. */
   opens?: boolean;
+  /** The diagnosis of this stage, where the stages differ in it. */
+  dx?: string;
+  /** Explanation for the patient, where the one of the condition does not fit this stage. */
+  plain?: string;
+  /** The normal shape, shown to compare: no disease in this picture. */
+  normal?: boolean;
 };
 
 /** One condition with its stages. */
@@ -41,6 +49,8 @@ export type ConditionScene = {
   conditions: string[];
   /** Title and explanation for the patient. */
   plain: string[];
+  /** What usually helps, for the patient. */
+  help?: string[];
   stages: SceneStage[];
 };
 
@@ -79,6 +89,19 @@ const BODY_LAYERS: LayerDef[] = [
   layer("skin", "Skin", "#d9a588", false),
 ];
 
+const FOOT_LAYERS: LayerDef[] = [
+  layer("bone", "Bones", "#dcc99c", true, "#d2b987"),
+  layer("joint", "Ligaments", "#cfcdb6"),
+  layer("tendon", "Tendons & fascia", "#e2d6b8"),
+  layer("muscle", "Muscles", "#a2433b"),
+  layer("vessel", "Arteries & veins", "#c0261f"),
+  layer("nerve", "Nerves", "#e5c546"),
+  layer("nail", "Nails", "#dcab98"),
+  layer("capsule", "Joint capsules", "#a9bdb9", false),
+  layer("bursa", "Bursae", "#8fb9c4", false),
+  layer("skin", "Skin", "#d9a17e", false),
+];
+
 const VIEWS: OrganProfile["views"] = [
   { key: "front", label: "Anterior" },
   { key: "back", label: "Posterior" },
@@ -89,10 +112,15 @@ const VIEWS: OrganProfile["views"] = [
 
 const SIDE_SUFFIX: Record<Side, string> = { L: " (Left)", R: " (Right)", M: "" };
 
-type Setup = Pick<OrganProfile, "organKey" | "subject" | "credit"> & { data: ConditionData; layers: LayerDef[]; views: CustomView[]; sexes: boolean; childShape?: boolean };
+type Setup = Pick<OrganProfile, "organKey" | "subject" | "credit"> & { data: ConditionData; layers: LayerDef[]; views: CustomView[]; sexes: boolean; childShape?: boolean; /** The model is one foot and its mirror image. */ feet?: boolean };
 
-function conditionProfile({ data, layers, views, sexes, ...own }: Setup): OrganProfile {
-  const { parts, scenes } = data;
+/** Structures of the right foot: the same as the left ones, under their own keys. */
+export const RIGHT = "right_";
+
+function conditionProfile({ data, layers, views, sexes, feet, ...own }: Setup): OrganProfile {
+  const { scenes } = data;
+  const mirrored = (keys: string[]) => (feet ? [...keys, ...keys.map((k) => RIGHT + k)] : keys);
+  const parts: Record<string, PartEntry> = feet ? { ...data.parts, ...Object.fromEntries(Object.entries(data.parts).map(([k, p]) => [RIGHT + k, p])) } : data.parts;
   const used = new Set(Object.values(parts).map((p) => p.layer));
   const all = [...layers.filter((l) => used.has(l.key)), DISEASE];
   const ofOther = (sex: string) => Object.keys(parts).filter((k) => parts[k].sex && parts[k].sex !== sex);
@@ -108,7 +136,7 @@ function conditionProfile({ data, layers, views, sexes, ...own }: Setup): OrganP
     sides: true,
     opacity: used.has("skin") ? { layer: "skin", label: "Skin opacity" } : null,
     views: VIEWS,
-    customViews: views,
+    customViews: views.map((v) => ({ ...v, target: mirrored(v.target), hideParts: v.hideParts && mirrored(v.hideParts) })),
     structures: {
       title: "Structures",
       groups: all.filter((l) => l !== DISEASE).map((l) => ({ key: l.key, label: l.label })),
@@ -126,9 +154,21 @@ function conditionProfile({ data, layers, views, sexes, ...own }: Setup): OrganP
           ],
           forSex: (sex) => (sex === "female" ? "female" : "male"),
         }
-      : undefined,
+      : feet
+        ? {
+            title: "Foot",
+            hint: "The foot shown. Findings are recorded on this side.",
+            options: [
+              { key: "right", label: "Right foot", hideParts: Object.keys(parts).filter((k) => !k.startsWith(RIGHT)), mirror: true },
+              { key: "left", label: "Left foot", hideParts: Object.keys(parts).filter((k) => k.startsWith(RIGHT)) },
+            ],
+            forSex: () => "left",
+            exclusive: true,
+          }
+        : undefined,
+    homeDir: feet ? [0.75, 0.5, 0.7] : undefined,
     // The click decides; a lesion on the midline can still be given a side.
-    sideOptions: ({ side }) => (side === "M" ? ["Midline", "Left", "Right", "Bilateral"] : side === "L" ? ["Left", "Right", "Bilateral"] : ["Right", "Left", "Bilateral"]),
+    sideOptions: ({ side }) => (feet ? [side === "R" ? "Right" : "Left", "Bilateral"] : side === "M" ? ["Midline", "Left", "Right", "Bilateral"] : side === "L" ? ["Left", "Right", "Bilateral"] : ["Right", "Left", "Bilateral"]),
     keepMaterials: true,
     sectionHints: { x: "left ↔ right", y: "head ↔ feet", z: "front ↔ back" },
     mmPerUnit: 1000,
@@ -137,7 +177,7 @@ function conditionProfile({ data, layers, views, sexes, ...own }: Setup): OrganP
     orientation: { left: 1, ant: 1 },
     ground: false,
     classify(_meshName, extras) {
-      const partKey = String(extras.part ?? "");
+      const partKey = (feet && extras.side === "R" ? RIGHT : "") + String(extras.part ?? "");
       const part = parts[partKey];
       if (!part) return null;
       const side = (["L", "R"].includes(extras.side as string) ? extras.side : "M") as Side;
@@ -158,7 +198,9 @@ function conditionProfile({ data, layers, views, sexes, ...own }: Setup): OrganP
     conditions: ({ partKey, region }) => {
       const own = parts[partKey]?.conditions ?? [];
       // Marked on a picture ("hcc/3"): that condition's diagnoses first, where they fit the structure.
-      const shown = scenes.find((s) => region.startsWith(`${s.key}/`))?.conditions ?? [];
+      const scene = scenes.find((s) => region.startsWith(`${s.key}/`));
+      const stage = scene?.stages[Number(region.split("/")[1]) - 1];
+      const shown = [...(stage?.dx ? [stage.dx] : []), ...(scene?.conditions ?? [])];
       return [...new Set([...shown.filter((c) => own.includes(c)), ...own, "Pain / tenderness", "Post-operative follow-up"])];
     },
   };
@@ -229,9 +271,27 @@ export const pediatrics = conditionProfile({
   childShape: true,
 });
 
+export const podiatry = conditionProfile({
+  organKey: "podiatry",
+  subject: "the foot",
+  credit: "Anatomy: Z-Anatomy / BodyParts3D · CC BY-SA 4.0 (skin, nails and conditions illustrative)",
+  data: podiatryData as ConditionData,
+  layers: FOOT_LAYERS,
+  sexes: false,
+  feet: true,
+  views: [
+    view("inner", "Inner side", "The arch, from the inner side of the foot", [], { dir: [-1, 0.15, 0.1] }),
+    view("outer", "Outer side", "The outer ankle and edge of the foot", [], { dir: [1, 0.15, 0.1] }),
+    view("sole", "Sole", "The sole from below", ["plantar_fascia"], { dir: [0.05, -1, 0.1], zoom: 1.35 }),
+    view("bones", "Bones", "Bones and ligaments only", [], { dir: [0.75, 0.5, 0.7], hideLayers: ["tendon", "muscle", "vessel", "nerve"] }),
+    view("vessels", "Vessels & nerves", "Arteries, veins and nerves on the bones", [], { dir: [0.4, 0.8, 0.7], hideLayers: ["tendon", "muscle"] }),
+    view("skin", "Skin", "The whole foot with its skin", [], { dir: [0.75, 0.5, 0.7], showLayers: ["skin"] }),
+  ],
+});
+
 /** The picture on screen in words, for the PDF; null when it does not exist. */
-export function sceneText(scenes: ConditionScene[] | undefined, key: string, stage: number): { caption: string; plain: string } | null {
+export function sceneText(scenes: ConditionScene[] | undefined, key: string, stage: number): { caption: string; plain: string; help?: string[] } | null {
   const s = scenes?.find((x) => x.key === key);
   const st = s?.stages[stage - 1];
-  return s && st ? { caption: `${s.name} · ${s.word} ${stage}: ${st.label}`, plain: s.plain[1] } : null;
+  return s && st ? { caption: `${s.name} · ${s.word} ${stage}: ${st.label}`, plain: st.plain ?? s.plain[1], ...(s.help && !st.normal ? { help: s.help } : {}) } : null;
 }
