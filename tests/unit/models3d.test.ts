@@ -24,7 +24,7 @@ const origin = { x: 0.01, y: -0.02, z: 0.03 };
 
 describe("organ catalog", () => {
   it("has the initial keys with the specified paths", () => {
-    expect(ORGAN_KEYS).toEqual(["msk", "heart", "dentistry", "ear", "nose-tongue", "eye", "kidney"]);
+    expect(ORGAN_KEYS).toEqual(["msk", "heart", "dentistry", "ear", "nose-tongue", "eye", "kidney", "oncology", "hepatology", "infectious-diseases", "pediatrics", "podiatry"]);
     expect(ORGAN_CATALOG.heart.modelFile).toBe("/3d-models/organs/heart/model.glb");
     expect(ORGAN_CATALOG["nose-tongue"].metadataFile).toBe("/3d-models/organs/nose-tongue/model-metadata.txt");
     expect(isOrganKey("liver")).toBe(false);

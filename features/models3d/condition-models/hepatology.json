@@ -1,0 +1,3185 @@
+{
+ "parts": {
+  "great_vessels": {
+   "label": "Great vessels",
+   "layer": "vessel",
+   "conditions": [
+    "Inferior vena cava thrombosis",
+    "Inferior vena cava compression",
+    "Portosystemic shunt",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "pancreas": {
+   "label": "Pancreas",
+   "layer": "organ",
+   "conditions": [
+    "Acute pancreatitis",
+    "Chronic pancreatitis",
+    "Pancreatic head mass compressing the bile duct",
+    "Pancreatic cyst",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "liver": {
+   "label": "Liver",
+   "layer": "organ",
+   "conditions": [
+    "Steatosis (fatty liver)",
+    "Fibrosis",
+    "Cirrhosis",
+    "Hepatocellular carcinoma",
+    "Metastasis",
+    "Haemangioma",
+    "Focal nodular hyperplasia",
+    "Hepatocellular adenoma",
+    "Simple cyst",
+    "Hydatid cyst",
+    "Liver abscess",
+    "Haematoma / laceration",
+    "Biopsy site",
+    "Ablation or resection site",
+    "Metabolic dysfunction-associated steatotic liver disease (MASLD)",
+    "MASH (steatohepatitis)",
+    "Alcohol-associated liver disease",
+    "MetALD (metabolic and alcohol)",
+    "Drug-induced steatosis",
+    "Acute fatty liver of pregnancy",
+    "Acute hepatitis A",
+    "Acute hepatitis B",
+    "Acute hepatitis C",
+    "Acute hepatitis E",
+    "Alcohol-associated hepatitis",
+    "Autoimmune hepatitis",
+    "Drug-induced liver injury",
+    "Paracetamol toxicity",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "colon": {
+   "label": "Colon",
+   "layer": "organ",
+   "conditions": [
+    "Ulcerative colitis (with PSC)",
+    "Crohn disease",
+    "Rectal varices",
+    "Colorectal cancer",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "spine": {
+   "label": "Spine",
+   "layer": "bone",
+   "conditions": [
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "rib_cage": {
+   "label": "Rib cage",
+   "layer": "bone",
+   "conditions": [
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "lymph_nodes": {
+   "label": "Lymph nodes",
+   "layer": "node",
+   "conditions": [
+    "Reactive nodes",
+    "Nodal metastasis",
+    "Suspicious enlarged node",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "small_intestine": {
+   "label": "Small intestine",
+   "layer": "organ",
+   "conditions": [
+    "Duodenal varices",
+    "Duodenal ulcer",
+    "Ampullary tumour",
+    "Portal hypertensive enteropathy",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "gallbladder_bile_ducts": {
+   "label": "Gallbladder & bile ducts",
+   "layer": "organ",
+   "conditions": [
+    "Gallstones",
+    "Acute cholecystitis",
+    "Gallbladder polyp",
+    "Gallbladder cancer",
+    "Porcelain gallbladder",
+    "Removed gallbladder (cholecystectomy)",
+    "Metabolic dysfunction-associated steatotic liver disease (MASLD)",
+    "MASH (steatohepatitis)",
+    "Alcohol-associated liver disease",
+    "MetALD (metabolic and alcohol)",
+    "Drug-induced steatosis",
+    "Acute fatty liver of pregnancy",
+    "Acute hepatitis A",
+    "Acute hepatitis B",
+    "Acute hepatitis C",
+    "Acute hepatitis E",
+    "Alcohol-associated hepatitis",
+    "Autoimmune hepatitis",
+    "Drug-induced liver injury",
+    "Paracetamol toxicity",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "pelvis": {
+   "label": "Pelvis",
+   "layer": "bone",
+   "conditions": [
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "lungs": {
+   "label": "Lungs",
+   "layer": "organ",
+   "conditions": [
+    "Hepatopulmonary syndrome",
+    "Hepatic hydrothorax",
+    "Portopulmonary hypertension",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "kidneys_ureters": {
+   "label": "Kidneys & ureters",
+   "layer": "organ",
+   "conditions": [
+    "Hepatorenal syndrome (HRS-AKI)",
+    "Acute kidney injury",
+    "Polycystic kidneys",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "heart": {
+   "label": "Heart",
+   "layer": "vessel",
+   "conditions": [
+    "Cirrhotic cardiomyopathy",
+    "Right heart failure with liver congestion",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "oesophagus": {
+   "label": "Oesophagus",
+   "layer": "organ",
+   "conditions": [
+    "Oesophageal varices",
+    "Variceal bleeding",
+    "Banded varices",
+    "Mallory-Weiss tear",
+    "Cirrhosis due to MASLD / MASH",
+    "Cirrhosis due to alcohol",
+    "Cirrhosis due to hepatitis B",
+    "Cirrhosis due to hepatitis C",
+    "Cirrhosis due to autoimmune hepatitis",
+    "Cirrhosis due to primary biliary cholangitis",
+    "Cryptogenic cirrhosis",
+    "Decompensated cirrhosis",
+    "Hepatic encephalopathy",
+    "Hepatorenal syndrome (HRS-AKI)",
+    "Oesophageal varices, not bleeding",
+    "Oesophageal variceal bleeding",
+    "Gastric varices",
+    "Portal hypertensive gastropathy",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "spleen": {
+   "label": "Spleen",
+   "layer": "organ",
+   "conditions": [
+    "Splenomegaly",
+    "Hypersplenism",
+    "Splenic infarct",
+    "Splenic rupture",
+    "Cirrhosis due to MASLD / MASH",
+    "Cirrhosis due to alcohol",
+    "Cirrhosis due to hepatitis B",
+    "Cirrhosis due to hepatitis C",
+    "Cirrhosis due to autoimmune hepatitis",
+    "Cirrhosis due to primary biliary cholangitis",
+    "Cryptogenic cirrhosis",
+    "Decompensated cirrhosis",
+    "Hepatic encephalopathy",
+    "Hepatorenal syndrome (HRS-AKI)",
+    "Oesophageal varices, not bleeding",
+    "Oesophageal variceal bleeding",
+    "Gastric varices",
+    "Portal hypertensive gastropathy",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "regional_veins": {
+   "label": "Regional veins",
+   "layer": "vessel",
+   "conditions": [
+    "Splenic vein thrombosis",
+    "Superior mesenteric vein thrombosis",
+    "Collateral veins",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "stomach": {
+   "label": "Stomach",
+   "layer": "organ",
+   "conditions": [
+    "Gastric varices",
+    "Portal hypertensive gastropathy",
+    "Peptic ulcer",
+    "Oesophageal varices, not bleeding",
+    "Oesophageal variceal bleeding",
+    "Clinically significant portal hypertension",
+    "Non-cirrhotic portal hypertension",
+    "Hypersplenism",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "adrenal_glands": {
+   "label": "Adrenal glands",
+   "layer": "organ",
+   "conditions": [
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "liver_vessels_bile_ducts": {
+   "label": "Liver vessels & bile ducts",
+   "layer": "organ",
+   "conditions": [
+    "Portal vein thrombosis",
+    "Hepatic vein thrombosis (Budd-Chiari)",
+    "Hepatic artery thrombosis",
+    "Hepatic artery aneurysm",
+    "TIPS site",
+    "Bile duct stone",
+    "Bile duct stricture",
+    "Dilated bile ducts",
+    "Cholangiocarcinoma",
+    "Bile leak",
+    "Biliary stent",
+    "Metabolic dysfunction-associated steatotic liver disease (MASLD)",
+    "MASH (steatohepatitis)",
+    "Alcohol-associated liver disease",
+    "MetALD (metabolic and alcohol)",
+    "Drug-induced steatosis",
+    "Acute fatty liver of pregnancy",
+    "Acute hepatitis A",
+    "Acute hepatitis B",
+    "Acute hepatitis C",
+    "Acute hepatitis E",
+    "Alcohol-associated hepatitis",
+    "Autoimmune hepatitis",
+    "Drug-induced liver injury",
+    "Paracetamol toxicity",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_masld": {
+   "label": "Fatty liver disease (MASLD / MASH)",
+   "layer": "disease",
+   "conditions": [
+    "Metabolic dysfunction-associated steatotic liver disease (MASLD)",
+    "MASH (steatohepatitis)",
+    "Alcohol-associated liver disease",
+    "MetALD (metabolic and alcohol)",
+    "Drug-induced steatosis",
+    "Acute fatty liver of pregnancy",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_hepatitis": {
+   "label": "Acute hepatitis and liver failure",
+   "layer": "disease",
+   "conditions": [
+    "Acute hepatitis A",
+    "Acute hepatitis B",
+    "Acute hepatitis C",
+    "Acute hepatitis E",
+    "Alcohol-associated hepatitis",
+    "Autoimmune hepatitis",
+    "Drug-induced liver injury",
+    "Paracetamol toxicity",
+    "Ischaemic hepatitis",
+    "Acute liver failure",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_fibrosis": {
+   "label": "Liver fibrosis (F1 to F4)",
+   "layer": "disease",
+   "conditions": [
+    "Chronic hepatitis B",
+    "Chronic hepatitis C",
+    "MASH with fibrosis",
+    "Alcohol-associated fibrosis",
+    "Autoimmune hepatitis",
+    "Primary biliary cholangitis",
+    "Wilson disease",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_cirrhosis": {
+   "label": "Cirrhosis",
+   "layer": "disease",
+   "conditions": [
+    "Cirrhosis due to MASLD / MASH",
+    "Cirrhosis due to alcohol",
+    "Cirrhosis due to hepatitis B",
+    "Cirrhosis due to hepatitis C",
+    "Cirrhosis due to autoimmune hepatitis",
+    "Cirrhosis due to primary biliary cholangitis",
+    "Cryptogenic cirrhosis",
+    "Decompensated cirrhosis",
+    "Hepatic encephalopathy",
+    "Hepatorenal syndrome (HRS-AKI)",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_varices": {
+   "label": "Portal hypertension and varices",
+   "layer": "disease",
+   "conditions": [
+    "Oesophageal varices, not bleeding",
+    "Oesophageal variceal bleeding",
+    "Gastric varices",
+    "Portal hypertensive gastropathy",
+    "Clinically significant portal hypertension",
+    "Non-cirrhotic portal hypertension",
+    "Hypersplenism",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_ascites": {
+   "label": "Ascites",
+   "layer": "disease",
+   "conditions": [
+    "Ascites due to cirrhosis",
+    "Refractory ascites",
+    "Spontaneous bacterial peritonitis",
+    "Hepatic hydrothorax",
+    "Malignant ascites",
+    "Cardiac ascites",
+    "Tuberculous peritonitis",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_hcc": {
+   "label": "Liver cancer (hepatocellular carcinoma)",
+   "layer": "disease",
+   "conditions": [
+    "Hepatocellular carcinoma",
+    "Fibrolamellar carcinoma",
+    "Combined HCC-cholangiocarcinoma",
+    "Intrahepatic cholangiocarcinoma",
+    "Hepatoblastoma",
+    "Indeterminate nodule (LI-RADS 3)",
+    "Probably HCC (LI-RADS 4)",
+    "Regenerative / dysplastic nodule",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_cca": {
+   "label": "Bile duct cancer at the hilum (cholangiocarcinoma)",
+   "layer": "disease",
+   "conditions": [
+    "Hilar (Klatskin) cholangiocarcinoma",
+    "Distal cholangiocarcinoma",
+    "Intrahepatic cholangiocarcinoma",
+    "Gallbladder cancer reaching the hilum",
+    "IgG4-related cholangitis",
+    "Benign biliary stricture",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_livermets": {
+   "label": "Liver metastases",
+   "layer": "disease",
+   "conditions": [
+    "Metastasis: colorectal primary",
+    "Metastasis: pancreatic primary",
+    "Metastasis: breast primary",
+    "Metastasis: neuroendocrine tumour",
+    "Metastasis: unknown primary",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_haemangioma": {
+   "label": "Haemangioma",
+   "layer": "disease",
+   "conditions": [
+    "Haemangioma",
+    "Giant haemangioma",
+    "Kasabach-Merritt phenomenon",
+    "Hepatic haemangiomatosis",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_benign": {
+   "label": "FNH and adenoma",
+   "layer": "disease",
+   "conditions": [
+    "Focal nodular hyperplasia",
+    "Hepatocellular adenoma, HNF1A-inactivated",
+    "Hepatocellular adenoma, inflammatory",
+    "Hepatocellular adenoma, beta-catenin activated",
+    "Bleeding adenoma",
+    "Angiomyolipoma",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_cysts": {
+   "label": "Liver cysts and polycystic liver",
+   "layer": "disease",
+   "conditions": [
+    "Simple hepatic cyst",
+    "Polycystic liver disease",
+    "Infected cyst",
+    "Cyst with bleeding inside",
+    "Mucinous cystic neoplasm",
+    "Biliary hamartomas",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_hydatid": {
+   "label": "Hydatid cyst (echinococcosis)",
+   "layer": "disease",
+   "conditions": [
+    "Cystic echinococcosis, active",
+    "Cystic echinococcosis, transitional",
+    "Cystic echinococcosis, inactive",
+    "Ruptured hydatid cyst",
+    "Hydatid cyst open to the bile ducts",
+    "Alveolar echinococcosis",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_abscess": {
+   "label": "Liver abscess",
+   "layer": "disease",
+   "conditions": [
+    "Pyogenic liver abscess",
+    "Amoebic liver abscess",
+    "Klebsiella pneumoniae abscess",
+    "Fungal abscess",
+    "Tuberculous abscess",
+    "Ruptured liver abscess",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_gallstones": {
+   "label": "Gallstones and blocked bile duct",
+   "layer": "disease",
+   "conditions": [
+    "Gallstones without symptoms",
+    "Biliary colic",
+    "Acute cholecystitis",
+    "Chronic cholecystitis",
+    "Common bile duct stone",
+    "Acute cholangitis",
+    "Mirizzi syndrome",
+    "Gallstone pancreatitis",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_psc": {
+   "label": "Sclerosing cholangitis (PSC)",
+   "layer": "disease",
+   "conditions": [
+    "Primary sclerosing cholangitis",
+    "Small-duct PSC",
+    "Primary biliary cholangitis",
+    "IgG4-related sclerosing cholangitis",
+    "Secondary sclerosing cholangitis",
+    "Dominant stricture",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_pvt": {
+   "label": "Portal vein thrombosis",
+   "layer": "disease",
+   "conditions": [
+    "Portal vein thrombosis, recent",
+    "Portal vein thrombosis, chronic",
+    "Portal cavernoma",
+    "Tumour thrombus",
+    "Superior mesenteric vein thrombosis",
+    "Pylephlebitis (infected clot)",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_buddchiari": {
+   "label": "Budd-Chiari syndrome",
+   "layer": "disease",
+   "conditions": [
+    "Budd-Chiari syndrome, primary",
+    "Budd-Chiari syndrome, secondary",
+    "Inferior vena cava web",
+    "Sinusoidal obstruction syndrome",
+    "Congestive hepatopathy",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_trauma": {
+   "label": "Liver injury",
+   "layer": "disease",
+   "conditions": [
+    "Blunt liver injury",
+    "Penetrating liver injury",
+    "Subcapsular haematoma",
+    "Active bleeding",
+    "Bile leak",
+    "Injury after a procedure",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_iron": {
+   "label": "Iron overload (haemochromatosis)",
+   "layer": "disease",
+   "conditions": [
+    "Hereditary haemochromatosis (HFE)",
+    "Non-HFE haemochromatosis",
+    "Secondary iron overload (transfusion)",
+    "Dysmetabolic iron overload",
+    "Wilson disease (copper overload)",
+    "Alpha-1 antitrypsin deficiency",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_transplant": {
+   "label": "Liver transplant: graft types",
+   "layer": "disease",
+   "conditions": [
+    "Awaiting liver transplant",
+    "Living-donor transplant",
+    "Deceased-donor transplant",
+    "Split-liver transplant",
+    "Acute rejection",
+    "Chronic rejection",
+    "Hepatic artery thrombosis",
+    "Biliary complication after transplant",
+    "Needs further imaging",
+    "Biopsy planned",
+    "Under surveillance",
+    "Post-treatment change",
+    "Pain at this site",
+    "Other (specify in notes)"
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "key": "masld",
+   "name": "Fatty liver disease (MASLD / MASH)",
+   "group": "Whole-liver disease",
+   "about": "Fat builds up in the liver cells. The liver grows larger, yellow and greasy; in the last step fine scarring begins.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Metabolic dysfunction-associated steatotic liver disease (MASLD)",
+    "MASH (steatohepatitis)",
+    "Alcohol-associated liver disease",
+    "MetALD (metabolic and alcohol)",
+    "Drug-induced steatosis",
+    "Acute fatty liver of pregnancy"
+   ],
+   "plain": [
+    "Fatty liver",
+    "The liver cleans the blood and stores energy. This picture shows a liver holding too much fat, so it looks larger and more yellow. In the early stages this can often improve. In the last picture the fat has started to cause scarring."
+   ],
+   "stages": [
+    {
+     "label": "S1: mild, 5-33% of liver cells hold fat",
+     "view": {
+      "at": [
+       -12.5,
+       1175.3,
+       22.9
+      ],
+      "size": [
+       207.1,
+       167.5,
+       155.8
+      ],
+      "dir": [
+       -0.35,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.6
+     }
+    },
+    {
+     "label": "S2: moderate, 34-66%",
+     "view": {
+      "at": [
+       -12.2,
+       1175,
+       22.9
+      ],
+      "size": [
+       212.1,
+       172.5,
+       160.2
+      ],
+      "dir": [
+       -0.35,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.6
+     }
+    },
+    {
+     "label": "S3: severe, over 66%",
+     "view": {
+      "at": [
+       -12,
+       1174.8,
+       22.9
+      ],
+      "size": [
+       217.2,
+       177.4,
+       164.9
+      ],
+      "dir": [
+       -0.35,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.6
+     }
+    },
+    {
+     "label": "MASH: fat, inflammation and scarring",
+     "view": {
+      "at": [
+       -12.4,
+       1175.1,
+       23
+      ],
+      "size": [
+       214.4,
+       174.9,
+       162.9
+      ],
+      "dir": [
+       -0.35,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.6
+     }
+    }
+   ]
+  },
+  {
+   "key": "hepatitis",
+   "name": "Acute hepatitis and liver failure",
+   "group": "Whole-liver disease",
+   "about": "Red, swollen liver; then patches of dead tissue; then a small, wrinkled liver after massive cell loss.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Acute hepatitis A",
+    "Acute hepatitis B",
+    "Acute hepatitis C",
+    "Acute hepatitis E",
+    "Alcohol-associated hepatitis",
+    "Autoimmune hepatitis",
+    "Drug-induced liver injury",
+    "Paracetamol toxicity",
+    "Ischaemic hepatitis",
+    "Acute liver failure"
+   ],
+   "plain": [
+    "Inflamed liver (hepatitis)",
+    "Hepatitis means the liver is inflamed. Viruses, alcohol and some medicines can cause it. This picture shows a liver that is red and swollen. Many people recover. The last picture shows a rare, serious form in which the liver stops working."
+   ],
+   "stages": [
+    {
+     "label": "Mild inflammation",
+     "view": {
+      "at": [
+       -12.5,
+       1175.3,
+       22.9
+      ],
+      "size": [
+       207.1,
+       167.5,
+       155.8
+      ],
+      "dir": [
+       -0.35,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.6
+     }
+    },
+    {
+     "label": "Acute hepatitis: swollen liver",
+     "view": {
+      "at": [
+       -12.1,
+       1174.9,
+       22.9
+      ],
+      "size": [
+       213.9,
+       174.2,
+       161.8
+      ],
+      "dir": [
+       -0.35,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.6
+     }
+    },
+    {
+     "label": "Severe: patches of dead tissue",
+     "view": {
+      "at": [
+       -12.5,
+       1175.6,
+       23
+      ],
+      "size": [
+       208.7,
+       168.3,
+       157.4
+      ],
+      "dir": [
+       -0.35,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.6
+     }
+    },
+    {
+     "label": "Acute liver failure: shrunken liver",
+     "view": {
+      "at": [
+       -11.6,
+       1174.4,
+       22.6
+      ],
+      "size": [
+       205.4,
+       165.3,
+       152.3
+      ],
+      "dir": [
+       -0.35,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.6
+     }
+    }
+   ]
+  },
+  {
+   "key": "fibrosis",
+   "name": "Liver fibrosis (F1 to F4)",
+   "group": "Whole-liver disease",
+   "about": "Scar bands join up step by step until nodules form. The caudate lobe grows and the right lobe shrinks.",
+   "note": "METAVIR stages",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Chronic hepatitis B",
+    "Chronic hepatitis C",
+    "MASH with fibrosis",
+    "Alcohol-associated fibrosis",
+    "Autoimmune hepatitis",
+    "Primary biliary cholangitis",
+    "Wilson disease"
+   ],
+   "plain": [
+    "Scarring in the liver",
+    "When the liver is hurt for a long time, scar tissue forms. This picture shows how much scarring there is. The four pictures go from light scarring to cirrhosis, where the liver is hard and lumpy."
+   ],
+   "stages": [
+    {
+     "label": "F1: portal scarring, no septa",
+     "view": {
+      "at": [
+       -12.2,
+       1175.1,
+       22.9
+      ],
+      "size": [
+       206.5,
+       166.7,
+       154.6
+      ],
+      "dir": [
+       -0.35,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.6
+     }
+    },
+    {
+     "label": "F2: a few septa",
+     "view": {
+      "at": [
+       -12.4,
+       1175.4,
+       22.9
+      ],
+      "size": [
+       206.9,
+       167.2,
+       155.3
+      ],
+      "dir": [
+       -0.35,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.6
+     }
+    },
+    {
+     "label": "F3: many septa, no cirrhosis",
+     "view": {
+      "at": [
+       -12.4,
+       1175.2,
+       23
+      ],
+      "size": [
+       206.9,
+       166.8,
+       155.8
+      ],
+      "dir": [
+       -0.35,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.6
+     }
+    },
+    {
+     "label": "F4: cirrhosis",
+     "view": {
+      "at": [
+       -8.7,
+       1174.4,
+       26.2
+      ],
+      "size": [
+       211.2,
+       165.3,
+       159.6
+      ],
+      "dir": [
+       -0.35,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.6
+     }
+    }
+   ]
+  },
+  {
+   "key": "cirrhosis",
+   "name": "Cirrhosis",
+   "group": "Whole-liver disease",
+   "about": "Nodular shrunken liver with a large caudate lobe. Later steps add a larger spleen, varices, ascites and veins around the navel.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Cirrhosis due to MASLD / MASH",
+    "Cirrhosis due to alcohol",
+    "Cirrhosis due to hepatitis B",
+    "Cirrhosis due to hepatitis C",
+    "Cirrhosis due to autoimmune hepatitis",
+    "Cirrhosis due to primary biliary cholangitis",
+    "Cryptogenic cirrhosis",
+    "Decompensated cirrhosis",
+    "Hepatic encephalopathy",
+    "Hepatorenal syndrome (HRS-AKI)"
+   ],
+   "plain": [
+    "Cirrhosis",
+    "Cirrhosis means heavy scarring has made the liver hard and lumpy. Blood cannot pass through it easily. In later pictures the spleen gets bigger, some veins swell and fluid collects in the belly."
+   ],
+   "stages": [
+    {
+     "label": "Compensated, no varices",
+     "view": {
+      "at": [
+       -9.6,
+       1174.4,
+       24.9
+      ],
+      "size": [
+       209.6,
+       165.3,
+       157
+      ],
+      "dir": [
+       -0.2,
+       0.12,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.6
+     }
+    },
+    {
+     "label": "Compensated, with varices",
+     "view": {
+      "at": [
+       1.3,
+       1186.7,
+       23.7
+      ],
+      "size": [
+       231.4,
+       189.8,
+       164.7
+      ],
+      "dir": [
+       -0.2,
+       0.12,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.6
+     }
+    },
+    {
+     "label": "Decompensated: ascites appears",
+     "view": {
+      "at": [
+       2.6,
+       1074.8,
+       21.1
+      ],
+      "size": [
+       233.8,
+       456.1,
+       170
+      ],
+      "dir": [
+       -0.2,
+       0.12,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.6
+     }
+    },
+    {
+     "label": "Decompensated: ascites, varices and shunts",
+     "view": {
+      "at": [
+       0.3,
+       1077.4,
+       25.9
+      ],
+      "size": [
+       242.9,
+       461.6,
+       189.4
+      ],
+      "dir": [
+       -0.2,
+       0.12,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.6
+     }
+    }
+   ]
+  },
+  {
+   "key": "varices",
+   "name": "Portal hypertension and varices",
+   "group": "Portal hypertension & vessels",
+   "about": "High pressure in the portal vein forces blood through veins in the wall of the oesophagus and stomach. They widen, twist and can bleed.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Oesophageal varices, not bleeding",
+    "Oesophageal variceal bleeding",
+    "Gastric varices",
+    "Portal hypertensive gastropathy",
+    "Clinically significant portal hypertension",
+    "Non-cirrhotic portal hypertension",
+    "Hypersplenism"
+   ],
+   "plain": [
+    "Swollen veins in the food pipe",
+    "When blood cannot flow easily through the liver, it takes other routes. This picture shows veins in the food pipe that have swollen because of this. They can bleed, so doctors check them and can treat them."
+   ],
+   "stages": [
+    {
+     "label": "Grade 1: small varices",
+     "view": {
+      "at": [
+       0.8,
+       1176.8,
+       24.8
+      ],
+      "size": [
+       230.3,
+       170.1,
+       162.5
+      ],
+      "dir": [
+       0.25,
+       0.12,
+       1
+      ]
+     },
+     "cut": {
+      "z": -2.3
+     }
+    },
+    {
+     "label": "Grade 2: medium varices",
+     "view": {
+      "at": [
+       1.7,
+       1187.2,
+       22.9
+      ],
+      "size": [
+       232.1,
+       190.8,
+       166.2
+      ],
+      "dir": [
+       0.25,
+       0.12,
+       1
+      ]
+     },
+     "cut": {
+      "z": -4.1
+     }
+    },
+    {
+     "label": "Grade 3: large, with gastric varices",
+     "view": {
+      "at": [
+       2.8,
+       1197.4,
+       20.5
+      ],
+      "size": [
+       234.4,
+       211.2,
+       171.1
+      ],
+      "dir": [
+       0.25,
+       0.12,
+       1
+      ]
+     },
+     "cut": {
+      "z": -6.7
+     }
+    },
+    {
+     "label": "Bleeding varices",
+     "view": {
+      "at": [
+       2.8,
+       1200,
+       20.5
+      ],
+      "size": [
+       234.4,
+       216.5,
+       171.1
+      ],
+      "dir": [
+       0.25,
+       0.12,
+       1
+      ]
+     },
+     "cut": {
+      "z": 49.9
+     }
+    }
+   ]
+  },
+  {
+   "key": "ascites",
+   "name": "Ascites",
+   "group": "Portal hypertension & vessels",
+   "about": "Fluid collects in the abdominal cavity, from the pelvis upwards.",
+   "note": "Shown standing, so fluid settles low",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Ascites due to cirrhosis",
+    "Refractory ascites",
+    "Spontaneous bacterial peritonitis",
+    "Hepatic hydrothorax",
+    "Malignant ascites",
+    "Cardiac ascites",
+    "Tuberculous peritonitis"
+   ],
+   "plain": [
+    "Fluid in the belly",
+    "This picture shows fluid that has collected in the belly. It is usually caused by liver disease. It can make the belly feel tight and heavy. Medicines, less salt or draining the fluid can help."
+   ],
+   "stages": [
+    {
+     "label": "Grade 1: seen only on ultrasound",
+     "view": {
+      "at": [
+       -11.9,
+       1051.9,
+       24.9
+      ],
+      "size": [
+       214.3,
+       410.3,
+       157
+      ],
+      "dir": [
+       -0.2,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.6
+     }
+    },
+    {
+     "label": "Grade 2: moderate swelling",
+     "view": {
+      "at": [
+       -8.7,
+       1051.9,
+       26.2
+      ],
+      "size": [
+       211.2,
+       410.3,
+       159.6
+      ],
+      "dir": [
+       -0.2,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.6
+     }
+    },
+    {
+     "label": "Grade 3: large swelling",
+     "view": {
+      "at": [
+       0,
+       1051.8,
+       32.3
+      ],
+      "size": [
+       242.3,
+       410.6,
+       171.8
+      ],
+      "dir": [
+       -0.2,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.6
+     }
+    },
+    {
+     "label": "Tense ascites",
+     "view": {
+      "at": [
+       0,
+       1051.5,
+       41.7
+      ],
+      "size": [
+       253.5,
+       411.1,
+       190.5
+      ],
+      "dir": [
+       -0.2,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.6
+     }
+    }
+   ]
+  },
+  {
+   "key": "hcc",
+   "name": "Liver cancer (hepatocellular carcinoma)",
+   "group": "Tumours & cysts",
+   "about": "Lobulated tumours with a capsule, new vessels and a dead centre; the last step grows along the portal vein.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Hepatocellular carcinoma",
+    "Fibrolamellar carcinoma",
+    "Combined HCC-cholangiocarcinoma",
+    "Intrahepatic cholangiocarcinoma",
+    "Hepatoblastoma",
+    "Indeterminate nodule (LI-RADS 3)",
+    "Probably HCC (LI-RADS 4)",
+    "Regenerative / dysplastic nodule"
+   ],
+   "plain": [
+    "Liver cancer",
+    "This picture shows a cancer that started in the liver. It often grows in a liver that already has scarring. In later pictures there are more tumours, and one grows into a blood vessel."
+   ],
+   "stages": [
+    {
+     "label": "BCLC 0: single, up to 2 cm",
+     "view": {
+      "at": [
+       -9.6,
+       1174.4,
+       24.9
+      ],
+      "size": [
+       209.6,
+       165.3,
+       157
+      ],
+      "dir": [
+       -0.6,
+       0.2,
+       1
+      ]
+     },
+     "cut": {
+      "z": 21.1
+     }
+    },
+    {
+     "label": "BCLC A: up to 3 nodules, each up to 3 cm",
+     "view": {
+      "at": [
+       -9.6,
+       1174.4,
+       24.9
+      ],
+      "size": [
+       209.6,
+       165.3,
+       157
+      ],
+      "dir": [
+       -0.6,
+       0.2,
+       1
+      ]
+     },
+     "cut": {
+      "z": 43.2
+     }
+    },
+    {
+     "label": "BCLC B: multinodular",
+     "view": {
+      "at": [
+       -8.7,
+       1174.4,
+       26.2
+      ],
+      "size": [
+       211.2,
+       165.3,
+       159.6
+      ],
+      "dir": [
+       -0.6,
+       0.2,
+       1
+      ]
+     },
+     "cut": {
+      "z": 29.6
+     }
+    },
+    {
+     "label": "BCLC C: grows into the portal vein",
+     "view": {
+      "at": [
+       -8.7,
+       1174.4,
+       26.2
+      ],
+      "size": [
+       211.2,
+       165.3,
+       159.6
+      ],
+      "dir": [
+       -0.6,
+       0.2,
+       1
+      ]
+     },
+     "cut": {
+      "z": 27.9
+     }
+    }
+   ]
+  },
+  {
+   "key": "cca",
+   "name": "Bile duct cancer at the hilum (cholangiocarcinoma)",
+   "group": "Tumours & cysts",
+   "about": "The tumour follows the ducts, and every branch upstream of it is widened.",
+   "note": "Bismuth-Corlette types",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Hilar (Klatskin) cholangiocarcinoma",
+    "Distal cholangiocarcinoma",
+    "Intrahepatic cholangiocarcinoma",
+    "Gallbladder cancer reaching the hilum",
+    "IgG4-related cholangitis",
+    "Benign biliary stricture"
+   ],
+   "plain": [
+    "Bile duct cancer",
+    "Bile ducts are small tubes that carry digestive fluid out of the liver. This picture shows a cancer growing in these tubes. It blocks the flow, so the tubes behind it become wide. This can turn the skin and eyes yellow."
+   ],
+   "stages": [
+    {
+     "label": "Type I: below the confluence",
+     "view": {
+      "at": [
+       -18.4,
+       1166,
+       45.7
+      ],
+      "size": [
+       147.9,
+       119,
+       109.7
+      ],
+      "dir": [
+       -0.1,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 45.7
+     }
+    },
+    {
+     "label": "Type II: at the confluence",
+     "view": {
+      "at": [
+       -15.2,
+       1176.7,
+       48.2
+      ],
+      "size": [
+       147.9,
+       119,
+       109.7
+      ],
+      "dir": [
+       -0.1,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 48.2
+     }
+    },
+    {
+     "label": "Type IIIa: into the right duct",
+     "view": {
+      "at": [
+       -20.5,
+       1176.7,
+       47
+      ],
+      "size": [
+       147.9,
+       119,
+       109.7
+      ],
+      "dir": [
+       -0.1,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 47
+     }
+    },
+    {
+     "label": "Type IV: into both ducts",
+     "view": {
+      "at": [
+       -12.2,
+       1183.3,
+       55.4
+      ],
+      "size": [
+       147.9,
+       119,
+       109.7
+      ],
+      "dir": [
+       -0.1,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 55.4
+     }
+    }
+   ]
+  },
+  {
+   "key": "livermets",
+   "name": "Liver metastases",
+   "group": "Tumours & cysts",
+   "about": "Deposits from a cancer elsewhere, spread through all segments; the larger ones have a dead centre.",
+   "note": "Staging follows the primary cancer",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Metastasis: colorectal primary",
+    "Metastasis: pancreatic primary",
+    "Metastasis: breast primary",
+    "Metastasis: neuroendocrine tumour",
+    "Metastasis: unknown primary"
+   ],
+   "plain": [
+    "Cancer that has spread to the liver",
+    "This picture shows tumours in the liver that came from a cancer in another part of the body. The pictures go from one or two tumours to many."
+   ],
+   "stages": [
+    {
+     "label": "1-2 deposits",
+     "view": {
+      "at": [
+       -11.6,
+       1174.4,
+       22.6
+      ],
+      "size": [
+       205.4,
+       165.3,
+       152.3
+      ],
+      "dir": [
+       -0.3,
+       0.2,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0.6
+     }
+    },
+    {
+     "label": "About 6 deposits",
+     "view": {
+      "at": [
+       -11.6,
+       1174.4,
+       22.6
+      ],
+      "size": [
+       205.4,
+       165.3,
+       152.3
+      ],
+      "dir": [
+       -0.3,
+       0.2,
+       1
+      ]
+     },
+     "cut": {
+      "z": 26
+     }
+    },
+    {
+     "label": "Both lobes: about 16 deposits",
+     "view": {
+      "at": [
+       -11.6,
+       1174.4,
+       22.6
+      ],
+      "size": [
+       205.4,
+       165.3,
+       152.3
+      ],
+      "dir": [
+       -0.3,
+       0.2,
+       1
+      ]
+     },
+     "cut": {
+      "z": 27.1
+     }
+    },
+    {
+     "label": "Widespread",
+     "view": {
+      "at": [
+       -11.6,
+       1174.4,
+       22.6
+      ],
+      "size": [
+       205.4,
+       165.3,
+       152.3
+      ],
+      "dir": [
+       -0.3,
+       0.2,
+       1
+      ]
+     },
+     "cut": {
+      "z": 29.4
+     }
+    }
+   ]
+  },
+  {
+   "key": "haemangioma",
+   "name": "Haemangioma",
+   "group": "Tumours & cysts",
+   "about": "Soft, lobulated mass of blood spaces; larger ones have a central scar.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Haemangioma",
+    "Giant haemangioma",
+    "Kasabach-Merritt phenomenon",
+    "Hepatic haemangiomatosis"
+   ],
+   "plain": [
+    "Haemangioma: a harmless lump",
+    "This picture shows a lump made of blood vessels in the liver. It is not cancer. Most people never notice it and do not need treatment."
+   ],
+   "stages": [
+    {
+     "label": "Small, about 2 cm",
+     "view": {
+      "at": [
+       -11.6,
+       1174.4,
+       22.6
+      ],
+      "size": [
+       205.4,
+       165.3,
+       152.3
+      ],
+      "dir": [
+       -0.5,
+       0.2,
+       1
+      ]
+     },
+     "cut": {
+      "z": 18.3
+     }
+    },
+    {
+     "label": "Medium, about 5 cm",
+     "view": {
+      "at": [
+       -11.6,
+       1174.4,
+       22.6
+      ],
+      "size": [
+       205.4,
+       165.3,
+       152.3
+      ],
+      "dir": [
+       -0.5,
+       0.2,
+       1
+      ]
+     },
+     "cut": {
+      "z": 18.1
+     }
+    },
+    {
+     "label": "Giant, about 8 cm",
+     "view": {
+      "at": [
+       -11.6,
+       1174.4,
+       22.6
+      ],
+      "size": [
+       205.4,
+       165.3,
+       152.3
+      ],
+      "dir": [
+       -0.5,
+       0.2,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.1
+     }
+    },
+    {
+     "label": "Several haemangiomas",
+     "view": {
+      "at": [
+       -11.6,
+       1174.4,
+       22.6
+      ],
+      "size": [
+       205.4,
+       165.3,
+       152.3
+      ],
+      "dir": [
+       -0.5,
+       0.2,
+       1
+      ]
+     },
+     "cut": {
+      "z": 28.4
+     }
+    }
+   ]
+  },
+  {
+   "key": "benign",
+   "name": "FNH and adenoma",
+   "group": "Tumours & cysts",
+   "about": "Focal nodular hyperplasia has a star-shaped scar and a feeding artery. Adenoma is smooth and may bleed inside.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Focal nodular hyperplasia",
+    "Hepatocellular adenoma, HNF1A-inactivated",
+    "Hepatocellular adenoma, inflammatory",
+    "Hepatocellular adenoma, beta-catenin activated",
+    "Bleeding adenoma",
+    "Angiomyolipoma"
+   ],
+   "plain": [
+    "A lump in the liver that is not cancer",
+    "This picture shows a lump in the liver that is not cancer. The first two pictures show a type that rarely needs treatment. The last two show a type that is watched more closely because it can bleed."
+   ],
+   "stages": [
+    {
+     "label": "FNH, about 2 cm",
+     "view": {
+      "at": [
+       -11.6,
+       1174.4,
+       22.6
+      ],
+      "size": [
+       205.4,
+       165.3,
+       152.3
+      ],
+      "dir": [
+       -0.5,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 30.2
+     }
+    },
+    {
+     "label": "FNH, about 5 cm",
+     "view": {
+      "at": [
+       -11.6,
+       1174.4,
+       22.6
+      ],
+      "size": [
+       205.4,
+       165.3,
+       152.3
+      ],
+      "dir": [
+       -0.5,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 30
+     }
+    },
+    {
+     "label": "Adenoma, about 4-5 cm",
+     "view": {
+      "at": [
+       -11.6,
+       1174.4,
+       22.6
+      ],
+      "size": [
+       205.4,
+       165.3,
+       152.3
+      ],
+      "dir": [
+       -0.5,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 30
+     }
+    },
+    {
+     "label": "Adenoma with bleeding, about 7.5 cm",
+     "view": {
+      "at": [
+       -11.6,
+       1174.4,
+       22.6
+      ],
+      "size": [
+       205.4,
+       165.3,
+       152.3
+      ],
+      "dir": [
+       -0.5,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 29.5
+     }
+    }
+   ]
+  },
+  {
+   "key": "cysts",
+   "name": "Liver cysts and polycystic liver",
+   "group": "Tumours & cysts",
+   "about": "Thin-walled, fluid-filled cysts. In polycystic disease they fill the liver and its surface bulges around them.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Simple hepatic cyst",
+    "Polycystic liver disease",
+    "Infected cyst",
+    "Cyst with bleeding inside",
+    "Mucinous cystic neoplasm",
+    "Biliary hamartomas"
+   ],
+   "plain": [
+    "Liver cysts",
+    "A cyst is a small bag of fluid. This picture shows cysts in the liver. One or a few are common and usually cause no trouble. Some people are born with a condition that makes many cysts, and the liver can grow large."
+   ],
+   "stages": [
+    {
+     "label": "Single simple cyst",
+     "view": {
+      "at": [
+       -11.6,
+       1174.4,
+       22.6
+      ],
+      "size": [
+       205.4,
+       165.3,
+       152.3
+      ],
+      "dir": [
+       -0.3,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 38
+     }
+    },
+    {
+     "label": "Several simple cysts",
+     "view": {
+      "at": [
+       -11.6,
+       1174.4,
+       22.6
+      ],
+      "size": [
+       205.4,
+       165.3,
+       152.3
+      ],
+      "dir": [
+       -0.3,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 29.7
+     }
+    },
+    {
+     "label": "Polycystic liver, moderate",
+     "view": {
+      "at": [
+       -12,
+       1174.8,
+       22.9
+      ],
+      "size": [
+       216.1,
+       176.5,
+       163.9
+      ],
+      "dir": [
+       -0.3,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 28.8
+     }
+    },
+    {
+     "label": "Polycystic liver, severe",
+     "view": {
+      "at": [
+       -12.7,
+       1174.8,
+       17.6
+      ],
+      "size": [
+       234.5,
+       199.6,
+       193
+      ],
+      "dir": [
+       -0.3,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 17.1
+     }
+    }
+   ]
+  },
+  {
+   "key": "hydatid",
+   "name": "Hydatid cyst (echinococcosis)",
+   "group": "Infection & injury",
+   "about": "A layered wall holding sand, daughter cysts, a detached lining or solid calcified contents. Best seen cut open.",
+   "note": "WHO-IWGE stages",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Cystic echinococcosis, active",
+    "Cystic echinococcosis, transitional",
+    "Cystic echinococcosis, inactive",
+    "Ruptured hydatid cyst",
+    "Hydatid cyst open to the bile ducts",
+    "Alveolar echinococcosis"
+   ],
+   "plain": [
+    "Hydatid cyst",
+    "This picture shows a cyst in the liver caused by a tiny worm that is usually passed on by dogs. The pictures show how the cyst changes, from an active cyst to an old, hardened one."
+   ],
+   "stages": [
+    {
+     "label": "CE1: single fluid cyst (active)",
+     "view": {
+      "at": [
+       -65.9,
+       1196.2,
+       13.6
+      ],
+      "size": [
+       164.3,
+       132.2,
+       121.9
+      ],
+      "dir": [
+       -0.5,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 13.6
+     }
+    },
+    {
+     "label": "CE2: daughter cysts (active)",
+     "view": {
+      "at": [
+       -65.9,
+       1196.2,
+       13.6
+      ],
+      "size": [
+       164.3,
+       132.2,
+       121.9
+      ],
+      "dir": [
+       -0.5,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 13.6
+     }
+    },
+    {
+     "label": "CE3a: detached lining (transitional)",
+     "view": {
+      "at": [
+       -65.9,
+       1196.2,
+       13.6
+      ],
+      "size": [
+       164.3,
+       132.2,
+       121.9
+      ],
+      "dir": [
+       -0.5,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 13.6
+     }
+    },
+    {
+     "label": "CE4-5: solid, calcified (inactive)",
+     "view": {
+      "at": [
+       -66.2,
+       1196.3,
+       13.3
+      ],
+      "size": [
+       164.3,
+       132.2,
+       121.9
+      ],
+      "dir": [
+       -0.5,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 13.3
+     }
+    }
+   ]
+  },
+  {
+   "key": "abscess",
+   "name": "Liver abscess",
+   "group": "Infection & injury",
+   "about": "Small pockets join into one cavity with an inflamed wall, then inner walls, then a leak through the capsule.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Pyogenic liver abscess",
+    "Amoebic liver abscess",
+    "Klebsiella pneumoniae abscess",
+    "Fungal abscess",
+    "Tuberculous abscess",
+    "Ruptured liver abscess"
+   ],
+   "plain": [
+    "Liver abscess",
+    "This picture shows a pocket of pus in the liver caused by an infection. It can cause fever and pain. It is treated with medicines, and sometimes the pus is drained."
+   ],
+   "stages": [
+    {
+     "label": "Early: cluster of small pockets",
+     "view": {
+      "at": [
+       -11.6,
+       1174.4,
+       22.6
+      ],
+      "size": [
+       205.4,
+       165.3,
+       152.3
+      ],
+      "dir": [
+       -0.6,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 7.9
+     }
+    },
+    {
+     "label": "Single abscess, about 6 cm",
+     "view": {
+      "at": [
+       -11.6,
+       1174.4,
+       22.6
+      ],
+      "size": [
+       205.4,
+       165.3,
+       152.3
+      ],
+      "dir": [
+       -0.6,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 8.7
+     }
+    },
+    {
+     "label": "Large, with inner walls, about 8 cm",
+     "view": {
+      "at": [
+       -11.6,
+       1174.4,
+       22.6
+      ],
+      "size": [
+       205.4,
+       165.3,
+       152.3
+      ],
+      "dir": [
+       -0.6,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 11.8
+     }
+    },
+    {
+     "label": "Ruptured: pus around the liver",
+     "view": {
+      "at": [
+       -15.5,
+       1174.4,
+       22.6
+      ],
+      "size": [
+       213,
+       165.3,
+       152.3
+      ],
+      "dir": [
+       -0.6,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0.8
+     }
+    }
+   ]
+  },
+  {
+   "key": "gallstones",
+   "name": "Gallstones and blocked bile duct",
+   "group": "Bile ducts & transplant",
+   "about": "Stones form in the gallbladder. A stone in the common duct widens every duct above it.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Gallstones without symptoms",
+    "Biliary colic",
+    "Acute cholecystitis",
+    "Chronic cholecystitis",
+    "Common bile duct stone",
+    "Acute cholangitis",
+    "Mirizzi syndrome",
+    "Gallstone pancreatitis"
+   ],
+   "plain": [
+    "Gallstones",
+    "The gallbladder is a small bag under the liver that stores bile. This picture shows stones inside it. A stone can cause pain. If it gets stuck in the tube below, bile cannot flow and an infection can start."
+   ],
+   "stages": [
+    {
+     "label": "Gallstones, no inflammation",
+     "view": {
+      "at": [
+       -52.4,
+       1124.9,
+       65
+      ],
+      "size": [
+       184.9,
+       148.8,
+       137.1
+      ],
+      "dir": [
+       -0.15,
+       0.05,
+       1
+      ]
+     },
+     "cut": {
+      "z": 65
+     }
+    },
+    {
+     "label": "Acute cholecystitis: inflamed gallbladder",
+     "view": {
+      "at": [
+       -44,
+       1137.2,
+       56.6
+      ],
+      "size": [
+       184.9,
+       148.8,
+       137.1
+      ],
+      "dir": [
+       -0.15,
+       0.05,
+       1
+      ]
+     },
+     "cut": {
+      "z": 56.6
+     }
+    },
+    {
+     "label": "Stone in the common bile duct",
+     "view": {
+      "at": [
+       -53.8,
+       1107.4,
+       54.5
+      ],
+      "size": [
+       184.9,
+       148.8,
+       137.1
+      ],
+      "dir": [
+       -0.15,
+       0.05,
+       1
+      ]
+     },
+     "cut": {
+      "z": 66.7
+     }
+    },
+    {
+     "label": "Cholangitis: blocked and infected ducts",
+     "view": {
+      "at": [
+       -33,
+       1142.7,
+       56.4
+      ],
+      "size": [
+       184.9,
+       148.8,
+       137.1
+      ],
+      "dir": [
+       -0.15,
+       0.05,
+       1
+      ]
+     },
+     "cut": {
+      "z": 43.2
+     }
+    }
+   ]
+  },
+  {
+   "key": "psc",
+   "name": "Sclerosing cholangitis (PSC)",
+   "group": "Bile ducts & transplant",
+   "about": "Duct width rises and falls along every branch, with scar tissue around the ducts and cirrhosis at the end.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Primary sclerosing cholangitis",
+    "Small-duct PSC",
+    "Primary biliary cholangitis",
+    "IgG4-related sclerosing cholangitis",
+    "Secondary sclerosing cholangitis",
+    "Dominant stricture"
+   ],
+   "plain": [
+    "Scarred bile ducts",
+    "Bile ducts are small tubes that carry digestive fluid out of the liver. In this condition the tubes become scarred and narrow in places. Over time this can also scar the liver."
+   ],
+   "stages": [
+    {
+     "label": "Small ducts only",
+     "view": {
+      "at": [
+       -11.6,
+       1173.5,
+       22.6
+      ],
+      "size": [
+       205.4,
+       167.1,
+       152.3
+      ],
+      "dir": [
+       -0.15,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.6
+     }
+    },
+    {
+     "label": "Narrowing and beading",
+     "view": {
+      "at": [
+       -16.2,
+       1155.8,
+       43.3
+      ],
+      "size": [
+       174.6,
+       140.5,
+       129.5
+      ],
+      "dir": [
+       -0.15,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 43.3
+     }
+    },
+    {
+     "label": "Severe narrowing with liver scarring",
+     "view": {
+      "at": [
+       -17.2,
+       1166,
+       45.3
+      ],
+      "size": [
+       174.6,
+       140.5,
+       129.5
+      ],
+      "dir": [
+       -0.15,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 45.3
+     }
+    },
+    {
+     "label": "Cirrhosis",
+     "view": {
+      "at": [
+       -21.1,
+       1169.5,
+       46
+      ],
+      "size": [
+       174.6,
+       140.5,
+       129.5
+      ],
+      "dir": [
+       -0.15,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 46
+     }
+    }
+   ]
+  },
+  {
+   "key": "pvt",
+   "name": "Portal vein thrombosis",
+   "group": "Portal hypertension & vessels",
+   "about": "Clot fills part, then all, of the portal vein. Bypass veins form around an old blockage.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Portal vein thrombosis, recent",
+    "Portal vein thrombosis, chronic",
+    "Portal cavernoma",
+    "Tumour thrombus",
+    "Superior mesenteric vein thrombosis",
+    "Pylephlebitis (infected clot)"
+   ],
+   "plain": [
+    "Blood clot in the liver's main vein",
+    "The portal vein brings blood from the gut to the liver. This picture shows a blood clot inside it. In later pictures the vein is fully blocked and the body makes small new veins around the clot."
+   ],
+   "stages": [
+    {
+     "label": "Partial: under half of the vein",
+     "view": {
+      "at": [
+       -11.6,
+       1174.4,
+       22.6
+      ],
+      "size": [
+       205.4,
+       165.3,
+       152.3
+      ],
+      "dir": [
+       -0.1,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 36.4
+     }
+    },
+    {
+     "label": "Partial: most of the vein",
+     "view": {
+      "at": [
+       0.8,
+       1174.4,
+       21.2
+      ],
+      "size": [
+       230.3,
+       165.3,
+       155.2
+      ],
+      "dir": [
+       -0.1,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 36.3
+     }
+    },
+    {
+     "label": "Complete blockage",
+     "view": {
+      "at": [
+       2.4,
+       1174.4,
+       17.8
+      ],
+      "size": [
+       233.5,
+       165.3,
+       161.9
+      ],
+      "dir": [
+       -0.1,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 41.1
+     }
+    },
+    {
+     "label": "Long-standing, with bypass veins (cavernoma)",
+     "view": {
+      "at": [
+       3.5,
+       1166,
+       15.6
+      ],
+      "size": [
+       235.6,
+       182.1,
+       166.4
+      ],
+      "dir": [
+       -0.1,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 41
+     }
+    }
+   ]
+  },
+  {
+   "key": "buddchiari",
+   "name": "Budd-Chiari syndrome",
+   "group": "Portal hypertension & vessels",
+   "about": "Clots fill the hepatic veins one by one. The liver swells with blood and the caudate lobe grows.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Budd-Chiari syndrome, primary",
+    "Budd-Chiari syndrome, secondary",
+    "Inferior vena cava web",
+    "Sinusoidal obstruction syndrome",
+    "Congestive hepatopathy"
+   ],
+   "plain": [
+    "Blocked veins leaving the liver",
+    "Three large veins carry blood out of the liver. This picture shows a clot blocking them. Blood builds up, so the liver swells and fluid can collect in the belly."
+   ],
+   "stages": [
+    {
+     "label": "One hepatic vein blocked",
+     "view": {
+      "at": [
+       -12.4,
+       1175.1,
+       22.9
+      ],
+      "size": [
+       209.3,
+       169.8,
+       157.8
+      ],
+      "dir": [
+       -0.15,
+       0.3,
+       1
+      ]
+     },
+     "cut": {
+      "z": 4.4
+     }
+    },
+    {
+     "label": "Two hepatic veins blocked",
+     "view": {
+      "at": [
+       -12.1,
+       1174.9,
+       22.9
+      ],
+      "size": [
+       213.9,
+       174.2,
+       161.8
+      ],
+      "dir": [
+       -0.15,
+       0.3,
+       1
+      ]
+     },
+     "cut": {
+      "z": 23.7
+     }
+    },
+    {
+     "label": "All three blocked, with ascites",
+     "view": {
+      "at": [
+       -12.1,
+       1054.4,
+       22.9
+      ],
+      "size": [
+       213.9,
+       415.3,
+       161.8
+      ],
+      "dir": [
+       -0.15,
+       0.3,
+       1
+      ]
+     },
+     "cut": {
+      "z": 38.6
+     }
+    },
+    {
+     "label": "Vena cava also blocked",
+     "view": {
+      "at": [
+       -0.4,
+       1054.3,
+       22.6
+      ],
+      "size": [
+       237.3,
+       415.1,
+       167.8
+      ],
+      "dir": [
+       -0.15,
+       0.3,
+       1
+      ]
+     },
+     "cut": {
+      "z": 43.1
+     }
+    }
+   ]
+  },
+  {
+   "key": "trauma",
+   "name": "Liver injury",
+   "group": "Infection & injury",
+   "about": "Tears of increasing depth, with clot inside and blood under the capsule.",
+   "note": "AAST grades",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Blunt liver injury",
+    "Penetrating liver injury",
+    "Subcapsular haematoma",
+    "Active bleeding",
+    "Bile leak",
+    "Injury after a procedure"
+   ],
+   "plain": [
+    "Injury to the liver",
+    "This picture shows a tear in the liver after an injury. The dark areas are blood. Many liver injuries heal without an operation, but larger tears need urgent care."
+   ],
+   "stages": [
+    {
+     "label": "Grade I: tear under 1 cm deep",
+     "view": {
+      "at": [
+       -14,
+       1174.9,
+       22.9
+      ],
+      "size": [
+       210.1,
+       166.3,
+       153.8
+      ],
+      "dir": [
+       -0.45,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 43.7
+     }
+    },
+    {
+     "label": "Grade II: tear 1-3 cm deep",
+     "view": {
+      "at": [
+       -15.5,
+       1174.9,
+       22.9
+      ],
+      "size": [
+       213.1,
+       166.2,
+       153.8
+      ],
+      "dir": [
+       -0.45,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 43.3
+     }
+    },
+    {
+     "label": "Grade III: tear over 3 cm deep",
+     "view": {
+      "at": [
+       -17,
+       1052.4,
+       22.9
+      ],
+      "size": [
+       216.2,
+       411.3,
+       153.8
+      ],
+      "dir": [
+       -0.45,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 38.4
+     }
+    },
+    {
+     "label": "Grade IV: large part of a lobe disrupted",
+     "view": {
+      "at": [
+       -12.7,
+       1052.4,
+       25.8
+      ],
+      "size": [
+       228.8,
+       411.3,
+       159.7
+      ],
+      "dir": [
+       -0.45,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 43.6
+     }
+    }
+   ]
+  },
+  {
+   "key": "iron",
+   "name": "Iron overload (haemochromatosis)",
+   "group": "Whole-liver disease",
+   "about": "The liver turns rust-brown as iron builds up, then scars.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Hereditary haemochromatosis (HFE)",
+    "Non-HFE haemochromatosis",
+    "Secondary iron overload (transfusion)",
+    "Dysmetabolic iron overload",
+    "Wilson disease (copper overload)",
+    "Alpha-1 antitrypsin deficiency"
+   ],
+   "plain": [
+    "Too much iron in the liver",
+    "This picture shows a liver that has stored too much iron, so it looks dark brown. Treatment can lower the iron. Over many years, too much iron can scar the liver."
+   ],
+   "stages": [
+    {
+     "label": "Mild iron build-up",
+     "view": {
+      "at": [
+       -12.3,
+       1175.2,
+       22.9
+      ],
+      "size": [
+       206.7,
+       166.9,
+       155
+      ],
+      "dir": [
+       -0.35,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.6
+     }
+    },
+    {
+     "label": "Moderate iron build-up",
+     "view": {
+      "at": [
+       -12.5,
+       1175.2,
+       22.9
+      ],
+      "size": [
+       208.8,
+       169.4,
+       157.4
+      ],
+      "dir": [
+       -0.35,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.6
+     }
+    },
+    {
+     "label": "Heavy iron build-up, with scarring",
+     "view": {
+      "at": [
+       -12.3,
+       1175,
+       22.9
+      ],
+      "size": [
+       212.9,
+       173.5,
+       161.3
+      ],
+      "dir": [
+       -0.35,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.6
+     }
+    },
+    {
+     "label": "Cirrhosis",
+     "view": {
+      "at": [
+       -8.7,
+       1174.4,
+       26.2
+      ],
+      "size": [
+       211.2,
+       165.3,
+       159.6
+      ],
+      "dir": [
+       -0.35,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.6
+     }
+    }
+   ]
+  },
+  {
+   "key": "transplant",
+   "name": "Liver transplant: graft types",
+   "group": "Bile ducts & transplant",
+   "about": "Which part of the liver is given, along the lines used in surgery.",
+   "note": "Colour marks the donated part",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Awaiting liver transplant",
+    "Living-donor transplant",
+    "Deceased-donor transplant",
+    "Split-liver transplant",
+    "Acute rejection",
+    "Chronic rejection",
+    "Hepatic artery thrombosis",
+    "Biliary complication after transplant"
+   ],
+   "plain": [
+    "Liver transplant",
+    "In a transplant, a sick liver is replaced with a healthy one or part of one. The coloured part shows the piece that is given. In a living donor the liver grows back over the following months."
+   ],
+   "stages": [
+    {
+     "label": "Left lateral graft: segments II-III",
+     "view": {
+      "at": [
+       -11.6,
+       1174.4,
+       23.1
+      ],
+      "size": [
+       205.4,
+       165.3,
+       153.4
+      ],
+      "dir": [
+       -0.1,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 47.9
+     }
+    },
+    {
+     "label": "Left lobe graft: segments II-IV",
+     "view": {
+      "at": [
+       -11.6,
+       1174.4,
+       23.1
+      ],
+      "size": [
+       205.4,
+       165.3,
+       153.4
+      ],
+      "dir": [
+       -0.1,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 47.9
+     }
+    },
+    {
+     "label": "Right lobe graft: segments V-VIII",
+     "view": {
+      "at": [
+       -12,
+       1174.9,
+       22.4
+      ],
+      "size": [
+       206.1,
+       166.2,
+       152.8
+      ],
+      "dir": [
+       -0.1,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 21.5
+     }
+    },
+    {
+     "label": "Whole liver graft",
+     "view": {
+      "at": [
+       -12,
+       1174.9,
+       22.9
+      ],
+      "size": [
+       206.1,
+       166.2,
+       153.8
+      ],
+      "dir": [
+       -0.1,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 22.9
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3362 @@
+{
+ "parts": {
+  "disease_chickenpox": {
+   "label": "Chickenpox",
+   "layer": "disease",
+   "conditions": [
+    "Chickenpox (varicella)",
+    "Chickenpox with skin infection",
+    "Suspected chickenpox"
+   ]
+  },
+  "disease_eczema": {
+   "label": "Atopic eczema",
+   "layer": "disease",
+   "conditions": [
+    "Atopic eczema",
+    "Infected eczema",
+    "Contact dermatitis"
+   ]
+  },
+  "disease_croup": {
+   "label": "Croup",
+   "layer": "disease",
+   "conditions": [
+    "Mild croup",
+    "Moderate croup",
+    "Severe croup",
+    "Recurrent croup"
+   ]
+  },
+  "disease_foreignbody": {
+   "label": "Swallowed the wrong way (inhaled object)",
+   "layer": "disease",
+   "conditions": [
+    "Suspected inhaled foreign body",
+    "Confirmed inhaled foreign body",
+    "Air trapping",
+    "Lung collapse"
+   ]
+  },
+  "disease_bronchiolitis": {
+   "label": "Bronchiolitis",
+   "layer": "disease",
+   "conditions": [
+    "Mild bronchiolitis",
+    "Moderate bronchiolitis",
+    "Severe bronchiolitis",
+    "RSV bronchiolitis"
+   ]
+  },
+  "disease_asthma": {
+   "label": "Asthma",
+   "layer": "disease",
+   "conditions": [
+    "Asthma, well controlled",
+    "Asthma, not well controlled",
+    "Acute asthma attack",
+    "Viral-induced wheeze",
+    "Exercise-induced asthma"
+   ]
+  },
+  "disease_pneumonia": {
+   "label": "Pneumonia",
+   "layer": "disease",
+   "conditions": [
+    "Community-acquired pneumonia",
+    "Viral pneumonia",
+    "Atypical pneumonia",
+    "Parapneumonic effusion",
+    "Empyema"
+   ]
+  },
+  "disease_heartdefect": {
+   "label": "Hole in the heart and other birth defects",
+   "layer": "disease",
+   "conditions": [
+    "Ventricular septal defect (VSD)",
+    "Atrial septal defect (ASD)",
+    "Patent ductus arteriosus (PDA)",
+    "Tetralogy of Fallot",
+    "Innocent murmur"
+   ]
+  },
+  "disease_pyloric": {
+   "label": "Pyloric stenosis",
+   "layer": "disease",
+   "conditions": [
+    "Hypertrophic pyloric stenosis",
+    "Suspected pyloric stenosis",
+    "Gastro-oesophageal reflux"
+   ]
+  },
+  "disease_intussusception": {
+   "label": "Intussusception",
+   "layer": "disease",
+   "conditions": [
+    "Ileocolic intussusception",
+    "Suspected intussusception",
+    "Recurrent intussusception"
+   ]
+  },
+  "disease_appendicitis": {
+   "label": "Appendicitis",
+   "layer": "disease",
+   "conditions": [
+    "Acute uncomplicated appendicitis",
+    "Perforated appendicitis",
+    "Appendiceal abscess",
+    "Mesenteric adenitis"
+   ]
+  },
+  "disease_constipation": {
+   "label": "Constipation",
+   "layer": "disease",
+   "conditions": [
+    "Functional constipation",
+    "Constipation with overflow soiling",
+    "Suspected Hirschsprung disease"
+   ]
+  },
+  "disease_reflux": {
+   "label": "Urine flowing back to the kidney (reflux)",
+   "layer": "disease",
+   "conditions": [
+    "Vesicoureteral reflux",
+    "Hydronephrosis",
+    "Recurrent urinary tract infection",
+    "Kidney scarring"
+   ]
+  },
+  "disease_hydrocephalus": {
+   "label": "Hydrocephalus",
+   "layer": "disease",
+   "conditions": [
+    "Congenital hydrocephalus",
+    "Post-haemorrhagic hydrocephalus",
+    "Obstructive hydrocephalus",
+    "Hydrocephalus with shunt"
+   ]
+  },
+  "disease_fracture": {
+   "label": "Broken forearm",
+   "layer": "disease",
+   "conditions": [
+    "Buckle (torus) fracture",
+    "Greenstick fracture",
+    "Radius and ulna shaft fracture",
+    "Salter-Harris growth plate fracture",
+    "Distal radius fracture"
+   ]
+  },
+  "disease_scoliosis": {
+   "label": "Scoliosis",
+   "layer": "disease",
+   "conditions": [
+    "Adolescent idiopathic scoliosis",
+    "Juvenile idiopathic scoliosis",
+    "Congenital scoliosis",
+    "Neuromuscular scoliosis"
+   ]
+  },
+  "vermiform_appendix": {
+   "label": "Vermiform appendix",
+   "layer": "gi",
+   "conditions": [
+    "Acute uncomplicated appendicitis",
+    "Perforated appendicitis",
+    "Appendiceal abscess",
+    "Mesenteric adenitis",
+    "Appendicitis",
+    "Abscess"
+   ]
+  },
+  "urinary_bladder": {
+   "label": "Urinary bladder",
+   "layer": "bladder",
+   "conditions": [
+    "Cystitis",
+    "Bladder wall inflammation"
+   ]
+  },
+  "ureter": {
+   "label": "Ureter",
+   "layer": "renal",
+   "conditions": [
+    "Vesicoureteral reflux",
+    "Hydronephrosis",
+    "Recurrent urinary tract infection",
+    "Kidney scarring",
+    "Ureteritis",
+    "Urinary tract infection"
+   ]
+  },
+  "colon": {
+   "label": "Colon",
+   "layer": "gi",
+   "conditions": [
+    "Ileocolic intussusception",
+    "Suspected intussusception",
+    "Recurrent intussusception",
+    "Functional constipation",
+    "Constipation with overflow soiling",
+    "Suspected Hirschsprung disease",
+    "Constipation",
+    "Colitis",
+    "Obstruction"
+   ]
+  },
+  "trachea": {
+   "label": "Trachea",
+   "layer": "air",
+   "conditions": [
+    "Croup",
+    "Tracheitis",
+    "Airway inflammation"
+   ]
+  },
+  "testis": {
+   "label": "Testis",
+   "layer": "pelvis",
+   "conditions": [
+    "Orchitis",
+    "Testicular abscess"
+   ],
+   "sex": "male"
+  },
+  "bronchi": {
+   "label": "Bronchi",
+   "layer": "air",
+   "conditions": [
+    "Mild bronchiolitis",
+    "Moderate bronchiolitis",
+    "Severe bronchiolitis",
+    "RSV bronchiolitis",
+    "Asthma, well controlled",
+    "Asthma, not well controlled",
+    "Acute asthma attack",
+    "Viral-induced wheeze",
+    "Exercise-induced asthma",
+    "Suspected inhaled foreign body",
+    "Confirmed inhaled foreign body",
+    "Air trapping",
+    "Lung collapse",
+    "Asthma",
+    "Bronchiolitis",
+    "Foreign body",
+    "Bronchitis",
+    "Airway inflammation",
+    "Obstruction"
+   ]
+  },
+  "superior_lobe_of_right_lung": {
+   "label": "Superior lobe of right lung",
+   "layer": "lung",
+   "conditions": [
+    "Suspected inhaled foreign body",
+    "Confirmed inhaled foreign body",
+    "Air trapping",
+    "Lung collapse",
+    "Mild bronchiolitis",
+    "Moderate bronchiolitis",
+    "Severe bronchiolitis",
+    "RSV bronchiolitis",
+    "Pneumonia",
+    "Lung abscess",
+    "Pulmonary tuberculosis",
+    "Fungal infection",
+    "Consolidation",
+    "Cavitary lesion"
+   ]
+  },
+  "superior_lobe_of_left_lung": {
+   "label": "Superior lobe of left lung",
+   "layer": "lung",
+   "conditions": [
+    "Mild bronchiolitis",
+    "Moderate bronchiolitis",
+    "Severe bronchiolitis",
+    "RSV bronchiolitis",
+    "Pneumonia",
+    "Lung abscess",
+    "Pulmonary tuberculosis",
+    "Fungal infection",
+    "Consolidation",
+    "Cavitary lesion"
+   ]
+  },
+  "stomach": {
+   "label": "Stomach",
+   "layer": "gi",
+   "conditions": [
+    "Hypertrophic pyloric stenosis",
+    "Suspected pyloric stenosis",
+    "Gastro-oesophageal reflux",
+    "Gastritis",
+    "Focal lesion"
+   ]
+  },
+  "spleen": {
+   "label": "Spleen",
+   "layer": "spleen",
+   "conditions": [
+    "Abscess",
+    "Enlargement",
+    "Focal lesion"
+   ]
+  },
+  "sinuses": {
+   "label": "Sinuses",
+   "layer": "ent",
+   "conditions": [
+    "Sinusitis",
+    "Fluid collection"
+   ]
+  },
+  "heart_valves": {
+   "label": "Heart valves",
+   "layer": "valve",
+   "conditions": [
+    "Infective endocarditis",
+    "Vegetation",
+    "Valve abscess"
+   ]
+  },
+  "right_ventricle": {
+   "label": "Right ventricle",
+   "layer": "heart",
+   "conditions": [
+    "Congenital heart defect",
+    "Myocarditis",
+    "Cardiac abscess",
+    "Focal lesion"
+   ]
+  },
+  "thymus": {
+   "label": "Thymus",
+   "layer": "spleen",
+   "conditions": [
+    "Enlargement",
+    "Focal lesion"
+   ]
+  },
+  "right_atrium": {
+   "label": "Right atrium",
+   "layer": "heart",
+   "conditions": [
+    "Congenital heart defect",
+    "Myocarditis",
+    "Cardiac abscess",
+    "Focal lesion"
+   ]
+  },
+  "renal_pelvis": {
+   "label": "Renal pelvis",
+   "layer": "renal",
+   "conditions": [
+    "Vesicoureteral reflux",
+    "Hydronephrosis",
+    "Recurrent urinary tract infection",
+    "Kidney scarring",
+    "Pyelonephritis",
+    "Renal abscess",
+    "Focal lesion"
+   ]
+  },
+  "prostate": {
+   "label": "Prostate",
+   "layer": "pelvis",
+   "conditions": [
+    "Prostatitis",
+    "Prostatic abscess"
+   ],
+   "sex": "male"
+  },
+  "pancreas": {
+   "label": "Pancreas",
+   "layer": "gi",
+   "conditions": [
+    "Infected necrosis",
+    "Infected fluid collection"
+   ]
+  },
+  "oesophagus": {
+   "label": "Oesophagus",
+   "layer": "gi",
+   "conditions": [
+    "Esophagitis",
+    "Ulceration"
+   ]
+  },
+  "pleura": {
+   "label": "Pleura",
+   "layer": "pleura",
+   "conditions": [
+    "Empyema",
+    "Pleural effusion",
+    "Pleuritis"
+   ]
+  },
+  "tonsil": {
+   "label": "Palatine tonsils",
+   "layer": "ent",
+   "conditions": [
+    "Viral tonsillitis",
+    "Streptococcal tonsillitis",
+    "Recurrent tonsillitis",
+    "Enlarged tonsils with snoring",
+    "Tonsillitis",
+    "Peritonsillar abscess"
+   ]
+  },
+  "pharynx": {
+   "label": "Throat (pharynx)",
+   "layer": "ent",
+   "conditions": [
+    "Pharyngitis",
+    "Abscess",
+    "Inflammation"
+   ]
+  },
+  "middle_lobe_of_right_lung": {
+   "label": "Middle lobe of right lung",
+   "layer": "lung",
+   "conditions": [
+    "Suspected inhaled foreign body",
+    "Confirmed inhaled foreign body",
+    "Air trapping",
+    "Lung collapse",
+    "Mild bronchiolitis",
+    "Moderate bronchiolitis",
+    "Severe bronchiolitis",
+    "RSV bronchiolitis",
+    "Community-acquired pneumonia",
+    "Viral pneumonia",
+    "Atypical pneumonia",
+    "Parapneumonic effusion",
+    "Empyema",
+    "Pneumonia",
+    "Lung abscess",
+    "Pulmonary tuberculosis",
+    "Fungal infection",
+    "Consolidation",
+    "Cavitary lesion"
+   ]
+  },
+  "liver": {
+   "label": "Liver",
+   "layer": "liver",
+   "conditions": [
+    "Hepatitis",
+    "Liver abscess",
+    "Focal lesion"
+   ]
+  },
+  "left_ventricle": {
+   "label": "Left ventricle",
+   "layer": "heart",
+   "conditions": [
+    "Congenital heart defect",
+    "Myocarditis",
+    "Cardiac abscess",
+    "Focal lesion"
+   ]
+  },
+  "left_atrium": {
+   "label": "Left atrium",
+   "layer": "heart",
+   "conditions": [
+    "Congenital heart defect",
+    "Myocarditis",
+    "Cardiac abscess",
+    "Focal lesion"
+   ]
+  },
+  "kidney": {
+   "label": "Kidney",
+   "layer": "renal",
+   "conditions": [
+    "Vesicoureteral reflux",
+    "Hydronephrosis",
+    "Recurrent urinary tract infection",
+    "Kidney scarring",
+    "Pyelonephritis",
+    "Renal abscess",
+    "Focal lesion"
+   ]
+  },
+  "jejunum": {
+   "label": "Jejunum",
+   "layer": "gi",
+   "conditions": [
+    "Constipation",
+    "Intussusception",
+    "Enteritis",
+    "Abscess",
+    "Inflammation"
+   ]
+  },
+  "inferior_lobe_of_right_lung": {
+   "label": "Inferior lobe of right lung",
+   "layer": "lung",
+   "conditions": [
+    "Suspected inhaled foreign body",
+    "Confirmed inhaled foreign body",
+    "Air trapping",
+    "Lung collapse",
+    "Mild bronchiolitis",
+    "Moderate bronchiolitis",
+    "Severe bronchiolitis",
+    "RSV bronchiolitis",
+    "Community-acquired pneumonia",
+    "Viral pneumonia",
+    "Atypical pneumonia",
+    "Parapneumonic effusion",
+    "Empyema",
+    "Pneumonia",
+    "Lung abscess",
+    "Pulmonary tuberculosis",
+    "Fungal infection",
+    "Consolidation",
+    "Cavitary lesion"
+   ]
+  },
+  "inferior_lobe_of_left_lung": {
+   "label": "Inferior lobe of left lung",
+   "layer": "lung",
+   "conditions": [
+    "Mild bronchiolitis",
+    "Moderate bronchiolitis",
+    "Severe bronchiolitis",
+    "RSV bronchiolitis",
+    "Community-acquired pneumonia",
+    "Viral pneumonia",
+    "Atypical pneumonia",
+    "Parapneumonic effusion",
+    "Empyema",
+    "Pneumonia",
+    "Lung abscess",
+    "Pulmonary tuberculosis",
+    "Fungal infection",
+    "Consolidation",
+    "Cavitary lesion"
+   ]
+  },
+  "gallbladder": {
+   "label": "Gallbladder",
+   "layer": "liver",
+   "conditions": [
+    "Cholecystitis",
+    "Empyema"
+   ]
+  },
+  "epididymis": {
+   "label": "Epididymis",
+   "layer": "pelvis",
+   "conditions": [
+    "Epididymitis",
+    "Abscess"
+   ],
+   "sex": "male"
+  },
+  "duodenum": {
+   "label": "Duodenum",
+   "layer": "gi",
+   "conditions": [
+    "Constipation",
+    "Intussusception",
+    "Enteritis",
+    "Abscess",
+    "Inflammation"
+   ]
+  },
+  "bile_duct": {
+   "label": "Bile duct",
+   "layer": "liver",
+   "conditions": [
+    "Cholangitis",
+    "Obstruction"
+   ]
+  },
+  "neck_nodes": {
+   "label": "Neck nodes",
+   "layer": "nodes",
+   "conditions": [
+    "Viral tonsillitis",
+    "Streptococcal tonsillitis",
+    "Recurrent tonsillitis",
+    "Enlarged tonsils with snoring",
+    "Lymphadenitis",
+    "Enlarged nodes",
+    "Suppurative lymphadenitis"
+   ]
+  },
+  "limb_nodes": {
+   "label": "Groin & limb nodes",
+   "layer": "nodes",
+   "conditions": [
+    "Lymphadenitis",
+    "Enlarged nodes",
+    "Suppurative lymphadenitis"
+   ]
+  },
+  "chest_nodes": {
+   "label": "Chest nodes",
+   "layer": "nodes",
+   "conditions": [
+    "Lymphadenitis",
+    "Enlarged nodes",
+    "Suppurative lymphadenitis"
+   ]
+  },
+  "abdominal_nodes": {
+   "label": "Abdominal nodes",
+   "layer": "nodes",
+   "conditions": [
+    "Lymphadenitis",
+    "Enlarged nodes",
+    "Suppurative lymphadenitis"
+   ]
+  },
+  "pelvic_nodes": {
+   "label": "Pelvic nodes",
+   "layer": "nodes",
+   "conditions": [
+    "Lymphadenitis",
+    "Enlarged nodes",
+    "Suppurative lymphadenitis"
+   ]
+  },
+  "axillary_nodes": {
+   "label": "Armpit nodes",
+   "layer": "nodes",
+   "conditions": [
+    "Lymphadenitis",
+    "Enlarged nodes",
+    "Suppurative lymphadenitis"
+   ]
+  },
+  "cerebellum": {
+   "label": "Cerebellum",
+   "layer": "brain",
+   "conditions": [
+    "Congenital hydrocephalus",
+    "Post-haemorrhagic hydrocephalus",
+    "Obstructive hydrocephalus",
+    "Hydrocephalus with shunt",
+    "Suspected bacterial meningitis",
+    "Confirmed bacterial meningitis",
+    "Viral meningitis",
+    "Hydrocephalus",
+    "Trauma",
+    "Encephalitis",
+    "Brain abscess",
+    "Focal lesion"
+   ]
+  },
+  "white_matter": {
+   "label": "White matter",
+   "layer": "brain",
+   "conditions": [
+    "Congenital hydrocephalus",
+    "Post-haemorrhagic hydrocephalus",
+    "Obstructive hydrocephalus",
+    "Hydrocephalus with shunt",
+    "Suspected bacterial meningitis",
+    "Confirmed bacterial meningitis",
+    "Viral meningitis",
+    "Hydrocephalus",
+    "Trauma",
+    "Encephalitis",
+    "Brain abscess",
+    "Focal lesion"
+   ]
+  },
+  "spinal_cord": {
+   "label": "Spinal cord",
+   "layer": "brain",
+   "conditions": [
+    "Congenital hydrocephalus",
+    "Post-haemorrhagic hydrocephalus",
+    "Obstructive hydrocephalus",
+    "Hydrocephalus with shunt",
+    "Suspected bacterial meningitis",
+    "Confirmed bacterial meningitis",
+    "Viral meningitis",
+    "Myelitis",
+    "Focal lesion"
+   ]
+  },
+  "cerebral_cortex": {
+   "label": "Cerebral cortex",
+   "layer": "brain",
+   "conditions": [
+    "Congenital hydrocephalus",
+    "Post-haemorrhagic hydrocephalus",
+    "Obstructive hydrocephalus",
+    "Hydrocephalus with shunt",
+    "Suspected bacterial meningitis",
+    "Confirmed bacterial meningitis",
+    "Viral meningitis",
+    "Hydrocephalus",
+    "Trauma",
+    "Encephalitis",
+    "Brain abscess",
+    "Focal lesion"
+   ]
+  },
+  "deep_brain": {
+   "label": "Brainstem & deep brain",
+   "layer": "brain",
+   "conditions": [
+    "Congenital hydrocephalus",
+    "Post-haemorrhagic hydrocephalus",
+    "Obstructive hydrocephalus",
+    "Hydrocephalus with shunt",
+    "Suspected bacterial meningitis",
+    "Confirmed bacterial meningitis",
+    "Viral meningitis",
+    "Hydrocephalus",
+    "Trauma",
+    "Encephalitis",
+    "Brain abscess",
+    "Focal lesion"
+   ]
+  },
+  "brain_arteries": {
+   "label": "Brain arteries",
+   "layer": "brain",
+   "conditions": [
+    "Congenital hydrocephalus",
+    "Post-haemorrhagic hydrocephalus",
+    "Obstructive hydrocephalus",
+    "Hydrocephalus with shunt",
+    "Suspected bacterial meningitis",
+    "Confirmed bacterial meningitis",
+    "Viral meningitis",
+    "Vascular finding",
+    "Inflammation"
+   ]
+  },
+  "skull": {
+   "label": "Skull & jaw",
+   "layer": "frame",
+   "conditions": [
+    "Congenital hydrocephalus",
+    "Post-haemorrhagic hydrocephalus",
+    "Obstructive hydrocephalus",
+    "Hydrocephalus with shunt",
+    "Fracture",
+    "Deformity",
+    "Osteomyelitis",
+    "Bone abscess",
+    "Focal lesion"
+   ]
+  },
+  "spine": {
+   "label": "Spine",
+   "layer": "frame",
+   "conditions": [
+    "Adolescent idiopathic scoliosis",
+    "Juvenile idiopathic scoliosis",
+    "Congenital scoliosis",
+    "Neuromuscular scoliosis",
+    "Fracture",
+    "Deformity",
+    "Osteomyelitis",
+    "Bone abscess",
+    "Focal lesion"
+   ]
+  },
+  "rib_cage": {
+   "label": "Rib cage",
+   "layer": "frame",
+   "conditions": [
+    "Adolescent idiopathic scoliosis",
+    "Juvenile idiopathic scoliosis",
+    "Congenital scoliosis",
+    "Neuromuscular scoliosis",
+    "Fracture",
+    "Deformity",
+    "Osteomyelitis",
+    "Bone abscess",
+    "Focal lesion"
+   ]
+  },
+  "arm_bones": {
+   "label": "Arm & hand bones",
+   "layer": "frame",
+   "conditions": [
+    "Buckle (torus) fracture",
+    "Greenstick fracture",
+    "Radius and ulna shaft fracture",
+    "Salter-Harris growth plate fracture",
+    "Distal radius fracture",
+    "Fracture",
+    "Deformity",
+    "Osteomyelitis",
+    "Bone abscess",
+    "Focal lesion"
+   ]
+  },
+  "leg_bones": {
+   "label": "Leg & foot bones",
+   "layer": "frame",
+   "conditions": [
+    "Vitamin D deficiency rickets",
+    "Physiological bow legs",
+    "Blount disease",
+    "Hypophosphataemic rickets",
+    "Developmental dysplasia of the hip",
+    "Hip subluxation",
+    "Hip dislocation",
+    "Hip click, stable",
+    "Fracture",
+    "Deformity",
+    "Osteomyelitis",
+    "Bone abscess",
+    "Focal lesion"
+   ]
+  },
+  "pelvis_bones": {
+   "label": "Pelvis",
+   "layer": "frame",
+   "conditions": [
+    "Fracture",
+    "Deformity",
+    "Osteomyelitis",
+    "Bone abscess",
+    "Focal lesion"
+   ]
+  },
+  "joint_capsules": {
+   "label": "Joint capsules",
+   "layer": "joint",
+   "conditions": [
+    "Septic arthritis",
+    "Joint effusion",
+    "Synovitis"
+   ]
+  },
+  "discs": {
+   "label": "Intervertebral discs",
+   "layer": "joint",
+   "conditions": [
+    "Adolescent idiopathic scoliosis",
+    "Juvenile idiopathic scoliosis",
+    "Congenital scoliosis",
+    "Neuromuscular scoliosis",
+    "Discitis",
+    "Spondylodiscitis"
+   ]
+  },
+  "skin_head": {
+   "label": "Skin: head & neck",
+   "layer": "skin",
+   "conditions": [
+    "Chickenpox (varicella)",
+    "Chickenpox with skin infection",
+    "Suspected chickenpox",
+    "Physiological jaundice",
+    "Breast-milk jaundice",
+    "Haemolytic jaundice",
+    "Jaundice needing phototherapy",
+    "Atopic eczema",
+    "Infected eczema",
+    "Contact dermatitis",
+    "Chickenpox",
+    "Urticaria",
+    "Birthmark",
+    "Cellulitis",
+    "Abscess",
+    "Infected wound",
+    "Impetigo",
+    "Herpes zoster",
+    "Fungal infection",
+    "Rash"
+   ]
+  },
+  "skin_trunk": {
+   "label": "Skin: trunk",
+   "layer": "skin",
+   "conditions": [
+    "Physiological jaundice",
+    "Breast-milk jaundice",
+    "Haemolytic jaundice",
+    "Jaundice needing phototherapy",
+    "Chickenpox (varicella)",
+    "Chickenpox with skin infection",
+    "Suspected chickenpox",
+    "Atopic eczema",
+    "Infected eczema",
+    "Contact dermatitis",
+    "Chickenpox",
+    "Urticaria",
+    "Birthmark",
+    "Cellulitis",
+    "Abscess",
+    "Infected wound",
+    "Impetigo",
+    "Herpes zoster",
+    "Fungal infection",
+    "Rash"
+   ]
+  },
+  "skin_arm": {
+   "label": "Skin: arm & hand",
+   "layer": "skin",
+   "conditions": [
+    "Physiological jaundice",
+    "Breast-milk jaundice",
+    "Haemolytic jaundice",
+    "Jaundice needing phototherapy",
+    "Atopic eczema",
+    "Infected eczema",
+    "Contact dermatitis",
+    "Chickenpox (varicella)",
+    "Chickenpox with skin infection",
+    "Suspected chickenpox",
+    "Chickenpox",
+    "Urticaria",
+    "Birthmark",
+    "Cellulitis",
+    "Abscess",
+    "Infected wound",
+    "Impetigo",
+    "Herpes zoster",
+    "Fungal infection",
+    "Rash"
+   ]
+  },
+  "skin_leg": {
+   "label": "Skin: leg & foot",
+   "layer": "skin",
+   "conditions": [
+    "Physiological jaundice",
+    "Breast-milk jaundice",
+    "Haemolytic jaundice",
+    "Jaundice needing phototherapy",
+    "Chickenpox (varicella)",
+    "Chickenpox with skin infection",
+    "Suspected chickenpox",
+    "Chickenpox",
+    "Atopic eczema",
+    "Urticaria",
+    "Birthmark",
+    "Cellulitis",
+    "Abscess",
+    "Infected wound",
+    "Impetigo",
+    "Herpes zoster",
+    "Fungal infection",
+    "Rash"
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "key": "chickenpox",
+   "name": "Chickenpox",
+   "group": "Skin",
+   "about": "Varicella-zoster virus. Itchy spots turn into small blisters, then crusts. New spots keep coming for a few days, so all three are seen together.",
+   "url": "https://medlineplus.gov/chickenpox.html",
+   "usual": "1 to 12 years",
+   "word": "Step",
+   "start": 3,
+   "conditions": [
+    "Chickenpox (varicella)",
+    "Chickenpox with skin infection",
+    "Suspected chickenpox"
+   ],
+   "plain": [
+    "Chickenpox",
+    "A common virus has caused an itchy rash. Spots turn into small blisters and then dry into crusts. A child can pass it on until every spot has crusted over."
+   ],
+   "stages": [
+    {
+     "label": "First red spots",
+     "view": {
+      "at": [
+       0,
+       1365,
+       84.5
+      ],
+      "size": [
+       640,
+       537.6,
+       640
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 67.6
+     }
+    },
+    {
+     "label": "Fluid-filled blisters",
+     "view": {
+      "at": [
+       0,
+       1365,
+       84.5
+      ],
+      "size": [
+       640,
+       537.6,
+       640
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 59.3
+     }
+    },
+    {
+     "label": "Spots, blisters and crusts together",
+     "view": {
+      "at": [
+       0,
+       1365,
+       84.5
+      ],
+      "size": [
+       640,
+       537.6,
+       640
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 59.3
+     }
+    },
+    {
+     "label": "All crusted over",
+     "view": {
+      "at": [
+       0,
+       1365,
+       84.5
+      ],
+      "size": [
+       640,
+       537.6,
+       640
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 58.9
+     }
+    }
+   ]
+  },
+  {
+   "key": "eczema",
+   "name": "Atopic eczema",
+   "group": "Skin",
+   "about": "Dry, sensitive skin. In babies it often starts on the cheeks. In older children it moves to the elbow and knee creases. Redness can be harder to see on darker skin.",
+   "url": "https://medlineplus.gov/eczema.html",
+   "usual": "often starts before 1 year",
+   "word": "Step",
+   "start": 1,
+   "conditions": [
+    "Atopic eczema",
+    "Infected eczema",
+    "Contact dermatitis"
+   ],
+   "plain": [
+    "Eczema",
+    "The skin is dry, itchy and easily irritated, so it turns red and sore. It is not catching. Moisturiser every day helps to keep it calm."
+   ],
+   "stages": [
+    {
+     "label": "Dry red cheeks",
+     "view": {
+      "at": [
+       0,
+       1555,
+       115.8
+      ],
+      "size": [
+       235,
+       197.4,
+       235
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 115.8
+     }
+    },
+    {
+     "label": "Cheeks, forehead and chest",
+     "view": {
+      "at": [
+       0,
+       1445,
+       41.4
+      ],
+      "size": [
+       480,
+       403.2,
+       480
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 41.4
+     }
+    },
+    {
+     "label": "Elbow creases",
+     "view": {
+      "at": [
+       228,
+       1130,
+       -5.1
+      ],
+      "size": [
+       215,
+       180.6,
+       215
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -5.1
+     }
+    },
+    {
+     "label": "Scratched and infected",
+     "view": {
+      "at": [
+       228,
+       1130,
+       -5.1
+      ],
+      "size": [
+       215,
+       180.6,
+       215
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -4.5
+     }
+    }
+   ]
+  },
+  {
+   "key": "jaundice",
+   "name": "Newborn jaundice",
+   "group": "Newborn",
+   "about": "High bilirubin. Yellow colour usually shows on the face first and moves down the body as bilirubin rises. Colour alone cannot tell the level, so it has to be measured.",
+   "url": "https://medlineplus.gov/jaundice.html",
+   "usual": "the first weeks of life",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Physiological jaundice",
+    "Breast-milk jaundice",
+    "Haemolytic jaundice",
+    "Jaundice needing phototherapy"
+   ],
+   "plain": [
+    "Jaundice in a newborn",
+    "Your baby’s skin looks yellow because a substance called bilirubin has built up in the blood. It is common. A test shows if treatment with special light is needed."
+   ],
+   "stages": [
+    {
+     "label": "Face",
+     "view": {
+      "at": [
+       0,
+       857,
+       0
+      ],
+      "size": [
+       700,
+       1730,
+       700
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "Face and chest",
+     "view": {
+      "at": [
+       0,
+       857,
+       0
+      ],
+      "size": [
+       700,
+       1730,
+       700
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "Down to the thighs",
+     "view": {
+      "at": [
+       0,
+       857,
+       0
+      ],
+      "size": [
+       700,
+       1730,
+       700
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "Hands and feet too",
+     "view": {
+      "at": [
+       0,
+       857,
+       0
+      ],
+      "size": [
+       700,
+       1730,
+       700
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    }
+   ]
+  },
+  {
+   "key": "tonsillitis",
+   "name": "Tonsillitis",
+   "group": "Throat and airways",
+   "about": "Viruses or group A Streptococcus. The tonsils swell at the back of the throat. The throat wall is see-through here so both tonsils show.",
+   "url": "https://medlineplus.gov/tonsillitis.html",
+   "usual": "3 to 15 years",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Viral tonsillitis",
+    "Streptococcal tonsillitis",
+    "Recurrent tonsillitis",
+    "Enlarged tonsils with snoring"
+   ],
+   "plain": [
+    "Tonsillitis",
+    "The tonsils are two small pads at the back of the throat. An infection makes them red, swollen and sore, sometimes with white spots."
+   ],
+   "stages": [
+    {
+     "label": "Red, swollen tonsils",
+     "view": {
+      "at": [
+       0,
+       1539,
+       40
+      ],
+      "size": [
+       112,
+       94.1,
+       112
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 40
+     }
+    },
+    {
+     "label": "White spots of pus",
+     "view": {
+      "at": [
+       0,
+       1539,
+       40
+      ],
+      "size": [
+       112,
+       94.1,
+       112
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 40
+     }
+    },
+    {
+     "label": "Very large, almost touching",
+     "view": {
+      "at": [
+       0,
+       1539,
+       40
+      ],
+      "size": [
+       112,
+       94.1,
+       112
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 40
+     }
+    },
+    {
+     "label": "With swollen neck nodes",
+     "view": {
+      "at": [
+       0,
+       1510,
+       35
+      ],
+      "size": [
+       170,
+       142.8,
+       170
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 35
+     }
+    }
+   ]
+  },
+  {
+   "key": "croup",
+   "name": "Croup",
+   "group": "Throat and airways",
+   "about": "Usually a parainfluenza virus. The windpipe is cut open from the front. Swelling just below the voice box narrows it, which causes the barking cough.",
+   "url": "https://medlineplus.gov/croup.html",
+   "usual": "6 months to 3 years",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Mild croup",
+    "Moderate croup",
+    "Severe croup",
+    "Recurrent croup"
+   ],
+   "plain": [
+    "Croup",
+    "A virus has made the windpipe swell just below the voice box. The gap for air is smaller, so your child has a barking cough and noisy breathing. Medicine can bring the swelling down."
+   ],
+   "stages": [
+    {
+     "label": "Mild swelling",
+     "view": {
+      "at": [
+       0,
+       1437,
+       8
+      ],
+      "size": [
+       64,
+       86,
+       64
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 8.5
+     },
+     "opens": true
+    },
+    {
+     "label": "Narrower airway",
+     "view": {
+      "at": [
+       0,
+       1437,
+       8
+      ],
+      "size": [
+       64,
+       86,
+       64
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 8.5
+     },
+     "opens": true
+    },
+    {
+     "label": "Severe narrowing",
+     "view": {
+      "at": [
+       0,
+       1437,
+       8
+      ],
+      "size": [
+       64,
+       86,
+       64
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 8.5
+     },
+     "opens": true
+    },
+    {
+     "label": "Settling after treatment",
+     "view": {
+      "at": [
+       0,
+       1437,
+       8
+      ],
+      "size": [
+       64,
+       86,
+       64
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 8.5
+     },
+     "opens": true
+    }
+   ]
+  },
+  {
+   "key": "foreignbody",
+   "name": "Swallowed the wrong way (inhaled object)",
+   "group": "Throat and airways",
+   "about": "Often a nut, seed or small toy part. Small objects often lodge in the right main airway. Air can then get trapped in the lung, or the lung can collapse.",
+   "url": "https://medlineplus.gov/ency/article/000036.htm",
+   "usual": "1 to 3 years",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Suspected inhaled foreign body",
+    "Confirmed inhaled foreign body",
+    "Air trapping",
+    "Lung collapse"
+   ],
+   "plain": [
+    "Something in the airway",
+    "A small object has gone down the wrong way and is stuck in an airway. A specialist can take it out with a thin camera while your child is asleep."
+   ],
+   "stages": [
+    {
+     "label": "Stuck in the windpipe",
+     "view": {
+      "at": [
+       0,
+       1325,
+       10
+      ],
+      "size": [
+       300,
+       252,
+       300
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 1
+     }
+    },
+    {
+     "label": "Lodged in the right main airway",
+     "view": {
+      "at": [
+       0,
+       1325,
+       10
+      ],
+      "size": [
+       300,
+       252,
+       300
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -13
+     }
+    },
+    {
+     "label": "Air trapped: right lung over-full",
+     "view": {
+      "at": [
+       0,
+       1325,
+       10
+      ],
+      "size": [
+       300,
+       252,
+       300
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -13
+     }
+    },
+    {
+     "label": "Right lung collapsed",
+     "view": {
+      "at": [
+       0,
+       1325,
+       10
+      ],
+      "size": [
+       300,
+       252,
+       300
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -13
+     }
+    }
+   ]
+  },
+  {
+   "key": "bronchiolitis",
+   "name": "Bronchiolitis",
+   "group": "Throat and airways",
+   "about": "Most often RSV. The smallest airways swell and fill with mucus. One of them is shown much enlarged on the right of the picture.",
+   "url": "https://medlineplus.gov/ency/article/000975.htm",
+   "usual": "under 2 years",
+   "word": "Step",
+   "start": 3,
+   "conditions": [
+    "Mild bronchiolitis",
+    "Moderate bronchiolitis",
+    "Severe bronchiolitis",
+    "RSV bronchiolitis"
+   ],
+   "plain": [
+    "Bronchiolitis",
+    "A virus has made the tiniest airways in the lungs swell and fill with mucus. Babies then breathe fast and find it hard to feed. Most get better at home, and some need help with oxygen or feeding."
+   ],
+   "stages": [
+    {
+     "label": "Open small airway",
+     "view": {
+      "at": [
+       63,
+       1295,
+       20
+      ],
+      "size": [
+       400,
+       336,
+       400
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 63.7
+     }
+    },
+    {
+     "label": "Lining starts to swell",
+     "view": {
+      "at": [
+       63,
+       1295,
+       20
+      ],
+      "size": [
+       400,
+       336,
+       400
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 63.7
+     }
+    },
+    {
+     "label": "Swollen and filling with mucus",
+     "view": {
+      "at": [
+       63,
+       1295,
+       20
+      ],
+      "size": [
+       400,
+       336,
+       400
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 63.7
+     }
+    },
+    {
+     "label": "Blocked by mucus",
+     "view": {
+      "at": [
+       63,
+       1295,
+       20
+      ],
+      "size": [
+       400,
+       336,
+       400
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 63.7
+     }
+    }
+   ]
+  },
+  {
+   "key": "asthma",
+   "name": "Asthma",
+   "group": "Throat and airways",
+   "about": "Sensitive airways. During an attack the muscle around the airway squeezes, the lining swells and mucus builds up. One small airway is shown much enlarged.",
+   "url": "https://medlineplus.gov/asthmainchildren.html",
+   "usual": "often starts before 6 years",
+   "word": "Step",
+   "start": 3,
+   "conditions": [
+    "Asthma, well controlled",
+    "Asthma, not well controlled",
+    "Acute asthma attack",
+    "Viral-induced wheeze",
+    "Exercise-induced asthma"
+   ],
+   "plain": [
+    "Asthma",
+    "The airways are extra sensitive. During an attack the muscles around them squeeze and the lining swells, so less air gets through. A reliever inhaler opens them again, and a preventer keeps them calm."
+   ],
+   "stages": [
+    {
+     "label": "Between attacks",
+     "view": {
+      "at": [
+       63,
+       1295,
+       20
+      ],
+      "size": [
+       400,
+       336,
+       400
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 63.7
+     }
+    },
+    {
+     "label": "Trigger: muscle squeezes",
+     "view": {
+      "at": [
+       63,
+       1295,
+       20
+      ],
+      "size": [
+       400,
+       336,
+       400
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 63.7
+     }
+    },
+    {
+     "label": "Attack: lining swells, mucus builds up",
+     "view": {
+      "at": [
+       63,
+       1295,
+       20
+      ],
+      "size": [
+       400,
+       336,
+       400
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 63.7
+     }
+    },
+    {
+     "label": "After reliever medicine",
+     "view": {
+      "at": [
+       63,
+       1295,
+       20
+      ],
+      "size": [
+       400,
+       336,
+       400
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 63.7
+     }
+    }
+   ]
+  },
+  {
+   "key": "pneumonia",
+   "name": "Pneumonia",
+   "group": "Throat and airways",
+   "about": "Viruses or Streptococcus pneumoniae. The infected part of the lung fills with fluid and becomes solid, so less air gets in.",
+   "url": "https://medlineplus.gov/pneumonia.html",
+   "usual": "any age, most often under 5",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Community-acquired pneumonia",
+    "Viral pneumonia",
+    "Atypical pneumonia",
+    "Parapneumonic effusion",
+    "Empyema"
+   ],
+   "plain": [
+    "Pneumonia",
+    "Part of the lung is infected. The tiny air spaces fill with fluid, so it is harder to breathe. The grey areas in the picture show where the lung is not filling with air."
+   ],
+   "stages": [
+    {
+     "label": "Patch in the right lower lobe",
+     "view": {
+      "at": [
+       0,
+       1300,
+       20
+      ],
+      "size": [
+       330,
+       277.2,
+       330
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 20
+     }
+    },
+    {
+     "label": "Whole right lower lobe solid",
+     "view": {
+      "at": [
+       0,
+       1300,
+       20
+      ],
+      "size": [
+       330,
+       277.2,
+       330
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 20
+     }
+    },
+    {
+     "label": "Both lungs affected",
+     "view": {
+      "at": [
+       0,
+       1300,
+       20
+      ],
+      "size": [
+       330,
+       277.2,
+       330
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 20
+     }
+    },
+    {
+     "label": "With pus around the lung (empyema)",
+     "view": {
+      "at": [
+       0,
+       1300,
+       20
+      ],
+      "size": [
+       330,
+       277.2,
+       330
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 9.6
+     }
+    }
+   ]
+  },
+  {
+   "key": "heartdefect",
+   "name": "Hole in the heart and other birth defects",
+   "group": "Heart",
+   "about": "The heart formed differently before birth. The heart is cut open from the front. Arrows show blood going the wrong way through the gap.",
+   "url": "https://medlineplus.gov/congenitalheartdefects.html",
+   "usual": "present from birth",
+   "word": "Picture",
+   "start": 2,
+   "conditions": [
+    "Ventricular septal defect (VSD)",
+    "Atrial septal defect (ASD)",
+    "Patent ductus arteriosus (PDA)",
+    "Tetralogy of Fallot",
+    "Innocent murmur"
+   ],
+   "plain": [
+    "A hole in the heart",
+    "There is a small gap in the wall between two parts of the heart, so some blood goes the wrong way. Many small holes close by themselves. Larger ones can be repaired."
+   ],
+   "stages": [
+    {
+     "label": "Small hole between the lower chambers (small VSD)",
+     "view": {
+      "at": [
+       24,
+       1287,
+       20
+      ],
+      "size": [
+       135,
+       113.4,
+       135
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 34
+     },
+     "opens": true
+    },
+    {
+     "label": "Large hole between the lower chambers (large VSD)",
+     "view": {
+      "at": [
+       24,
+       1287,
+       20
+      ],
+      "size": [
+       135,
+       113.4,
+       135
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 34
+     },
+     "opens": true
+    },
+    {
+     "label": "Hole between the upper chambers (ASD)",
+     "view": {
+      "at": [
+       24,
+       1287,
+       20
+      ],
+      "size": [
+       135,
+       113.4,
+       135
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     },
+     "opens": true
+    },
+    {
+     "label": "Hole closed with a patch",
+     "view": {
+      "at": [
+       24,
+       1287,
+       20
+      ],
+      "size": [
+       135,
+       113.4,
+       135
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 34
+     },
+     "opens": true
+    }
+   ]
+  },
+  {
+   "key": "pyloric",
+   "name": "Pyloric stenosis",
+   "group": "Tummy",
+   "about": "Thickened muscle at the stomach outlet. The muscle ring at the stomach outlet grows too thick, so milk cannot get through. The stomach is see-through here.",
+   "url": "https://medlineplus.gov/ency/article/000970.htm",
+   "usual": "2 to 8 weeks",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Hypertrophic pyloric stenosis",
+    "Suspected pyloric stenosis",
+    "Gastro-oesophageal reflux"
+   ],
+   "plain": [
+    "Blocked stomach outlet",
+    "The muscle at the way out of the stomach has grown too thick, so milk comes back up. A small operation opens the muscle, and most babies feed normally soon after."
+   ],
+   "stages": [
+    {
+     "label": "Muscle a little thick",
+     "view": {
+      "at": [
+       20,
+       1150,
+       50
+      ],
+      "size": [
+       180,
+       151.2,
+       180
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 49.9
+     }
+    },
+    {
+     "label": "Thick muscle, narrow channel",
+     "view": {
+      "at": [
+       20,
+       1150,
+       50
+      ],
+      "size": [
+       180,
+       151.2,
+       180
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 48.4
+     }
+    },
+    {
+     "label": "Blocked: stomach full of milk",
+     "view": {
+      "at": [
+       20,
+       1150,
+       50
+      ],
+      "size": [
+       180,
+       151.2,
+       180
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 38.2
+     }
+    },
+    {
+     "label": "After surgery: channel open",
+     "view": {
+      "at": [
+       20,
+       1150,
+       50
+      ],
+      "size": [
+       180,
+       151.2,
+       180
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 51.1
+     }
+    }
+   ]
+  },
+  {
+   "key": "intussusception",
+   "name": "Intussusception",
+   "group": "Tummy",
+   "about": "Bowel slides into itself. One part of the bowel slides into the next, like a telescope. The large bowel is see-through here.",
+   "url": "https://medlineplus.gov/ency/article/000958.htm",
+   "usual": "3 months to 3 years",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Ileocolic intussusception",
+    "Suspected intussusception",
+    "Recurrent intussusception"
+   ],
+   "plain": [
+    "Folded bowel",
+    "One piece of bowel has slid inside the next one, like a telescope. It causes waves of strong tummy pain. It can often be pushed back with air or fluid, without an operation, if it is treated early."
+   ],
+   "stages": [
+    {
+     "label": "Small bowel enters the large bowel",
+     "view": {
+      "at": [
+       0,
+       1020,
+       20
+      ],
+      "size": [
+       300,
+       252,
+       300
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 20
+     }
+    },
+    {
+     "label": "Sliding further up",
+     "view": {
+      "at": [
+       0,
+       1020,
+       20
+      ],
+      "size": [
+       300,
+       252,
+       300
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 17.4
+     }
+    },
+    {
+     "label": "Swollen and stuck",
+     "view": {
+      "at": [
+       0,
+       1020,
+       20
+      ],
+      "size": [
+       300,
+       252,
+       300
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 36
+     }
+    },
+    {
+     "label": "Blood supply cut off",
+     "view": {
+      "at": [
+       0,
+       1020,
+       20
+      ],
+      "size": [
+       300,
+       252,
+       300
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 37.7
+     }
+    }
+   ]
+  },
+  {
+   "key": "appendicitis",
+   "name": "Appendicitis",
+   "group": "Tummy",
+   "about": "A blockage, then infection. The appendix is blocked, swells and can burst.",
+   "url": "https://medlineplus.gov/appendicitis.html",
+   "usual": "most often 10 to 18 years",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Acute uncomplicated appendicitis",
+    "Perforated appendicitis",
+    "Appendiceal abscess",
+    "Mesenteric adenitis"
+   ],
+   "plain": [
+    "Appendicitis",
+    "The appendix is a small tube joined to the large bowel. It has become blocked, swollen and infected. It usually needs an operation, because it can burst."
+   ],
+   "stages": [
+    {
+     "label": "Swollen appendix",
+     "view": {
+      "at": [
+       -58,
+       963,
+       20
+      ],
+      "size": [
+       170,
+       142.8,
+       170
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 20
+     }
+    },
+    {
+     "label": "Red and covered in pus",
+     "view": {
+      "at": [
+       -58,
+       963,
+       20
+      ],
+      "size": [
+       170,
+       142.8,
+       170
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 12.9
+     }
+    },
+    {
+     "label": "Burst appendix",
+     "view": {
+      "at": [
+       -58,
+       963,
+       20
+      ],
+      "size": [
+       170,
+       142.8,
+       170
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 17.2
+     }
+    },
+    {
+     "label": "Abscess around the appendix",
+     "view": {
+      "at": [
+       -58,
+       963,
+       20
+      ],
+      "size": [
+       170,
+       142.8,
+       170
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 9.6
+     }
+    }
+   ]
+  },
+  {
+   "key": "constipation",
+   "name": "Constipation",
+   "group": "Tummy",
+   "about": "Stool held back and drying out. Stool stays in the bowel too long, dries out and gets hard to pass. The bowel is see-through here.",
+   "url": "https://medlineplus.gov/constipation.html",
+   "usual": "most often 2 to 5 years",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Functional constipation",
+    "Constipation with overflow soiling",
+    "Suspected Hirschsprung disease"
+   ],
+   "plain": [
+    "Constipation",
+    "Stool has stayed in the bowel too long and become hard. It can hurt to pass, so children hold on, and that makes it worse. Medicine to soften it, water and toilet time all help."
+   ],
+   "stages": [
+    {
+     "label": "Hard stool near the way out",
+     "view": {
+      "at": [
+       0,
+       970,
+       10
+      ],
+      "size": [
+       385,
+       323.4,
+       385
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -49.8
+     }
+    },
+    {
+     "label": "Backed up to the left side",
+     "view": {
+      "at": [
+       0,
+       970,
+       10
+      ],
+      "size": [
+       385,
+       323.4,
+       385
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -21.6
+     }
+    },
+    {
+     "label": "Large bowel full and stretched",
+     "view": {
+      "at": [
+       0,
+       970,
+       10
+      ],
+      "size": [
+       385,
+       323.4,
+       385
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 3.5
+     }
+    },
+    {
+     "label": "After treatment: soft and moving",
+     "view": {
+      "at": [
+       0,
+       970,
+       10
+      ],
+      "size": [
+       385,
+       323.4,
+       385
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 5
+     }
+    }
+   ]
+  },
+  {
+   "key": "reflux",
+   "name": "Urine flowing back to the kidney (reflux)",
+   "group": "Kidneys",
+   "about": "The valve where the ureter meets the bladder leaks. Urine goes back up the left side. The kidney is see-through to show it stretching. The right side is healthy. These four pictures simplify the five medical grades.",
+   "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/hydronephrosis-newborns/vesicoureteral-reflux",
+   "usual": "babies and young children",
+   "word": "Grade",
+   "start": 3,
+   "conditions": [
+    "Vesicoureteral reflux",
+    "Hydronephrosis",
+    "Recurrent urinary tract infection",
+    "Kidney scarring"
+   ],
+   "plain": [
+    "Urine going the wrong way",
+    "Urine should only flow down from the kidneys to the bladder. Here some flows back up. That can lead to infections and stretch the kidney. Many children grow out of it."
+   ],
+   "stages": [
+    {
+     "label": "Back into the ureter only",
+     "view": {
+      "at": [
+       8,
+       985,
+       0
+      ],
+      "size": [
+       370,
+       310.8,
+       370
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "Up to the kidney",
+     "view": {
+      "at": [
+       8,
+       985,
+       0
+      ],
+      "size": [
+       370,
+       310.8,
+       370
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -13.8
+     }
+    },
+    {
+     "label": "Ureter and kidney stretched",
+     "view": {
+      "at": [
+       8,
+       985,
+       0
+      ],
+      "size": [
+       370,
+       310.8,
+       370
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -13.8
+     }
+    },
+    {
+     "label": "Severe: twisted ureter, thinned kidney",
+     "view": {
+      "at": [
+       8,
+       985,
+       0
+      ],
+      "size": [
+       370,
+       310.8,
+       370
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -13.7
+     }
+    }
+   ]
+  },
+  {
+   "key": "hydrocephalus",
+   "name": "Hydrocephalus",
+   "group": "Brain",
+   "about": "Too much fluid in the brain. The top of the head is cut away, like a scan seen from above. The blue spaces hold the fluid that surrounds and cushions the brain.",
+   "url": "https://medlineplus.gov/hydrocephalus.html",
+   "usual": "often found in babies",
+   "word": "Step",
+   "start": 3,
+   "conditions": [
+    "Congenital hydrocephalus",
+    "Post-haemorrhagic hydrocephalus",
+    "Obstructive hydrocephalus",
+    "Hydrocephalus with shunt"
+   ],
+   "plain": [
+    "Fluid on the brain",
+    "The brain makes a fluid that normally drains away. Here it has built up and the spaces inside the brain are too large. A thin tube called a shunt can drain the extra fluid."
+   ],
+   "stages": [
+    {
+     "label": "Normal fluid spaces",
+     "view": {
+      "at": [
+       0,
+       1655,
+       -5
+      ],
+      "size": [
+       230,
+       193.2,
+       230
+      ],
+      "dir": [
+       0,
+       1,
+       0.001
+      ]
+     },
+     "cut": {
+      "y": 1655
+     },
+     "opens": true
+    },
+    {
+     "label": "Spaces getting larger",
+     "view": {
+      "at": [
+       0,
+       1655,
+       -5
+      ],
+      "size": [
+       230,
+       193.2,
+       230
+      ],
+      "dir": [
+       0,
+       1,
+       0.001
+      ]
+     },
+     "cut": {
+      "y": 1655
+     },
+     "opens": true
+    },
+    {
+     "label": "Large spaces, bigger head",
+     "view": {
+      "at": [
+       0,
+       1655,
+       -5
+      ],
+      "size": [
+       230,
+       193.2,
+       230
+      ],
+      "dir": [
+       0,
+       1,
+       0.001
+      ]
+     },
+     "cut": {
+      "y": 1655
+     },
+     "opens": true
+    },
+    {
+     "label": "After a shunt is placed",
+     "view": {
+      "at": [
+       0,
+       1655,
+       -5
+      ],
+      "size": [
+       230,
+       193.2,
+       230
+      ],
+      "dir": [
+       0,
+       1,
+       0.001
+      ]
+     },
+     "cut": {
+      "y": 1655
+     },
+     "opens": true
+    }
+   ]
+  },
+  {
+   "key": "meningitis",
+   "name": "Bacterial meningitis",
+   "group": "Brain",
+   "about": "Often Streptococcus pneumoniae or Neisseria meningitidis. The covering of the brain is infected and pus collects in the grooves on its surface.",
+   "url": "https://medlineplus.gov/meningitis.html",
+   "usual": "any age, highest risk under 1",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Suspected bacterial meningitis",
+    "Confirmed bacterial meningitis",
+    "Viral meningitis"
+   ],
+   "plain": [
+    "Meningitis",
+    "The thin covering around the brain is infected. This is an emergency. It needs treatment in hospital straight away."
+   ],
+   "stages": [
+    {
+     "label": "Red, irritated surface",
+     "view": {
+      "at": [
+       0,
+       1640,
+       0
+      ],
+      "size": [
+       178,
+       149.5,
+       178
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "Pus in the grooves",
+     "view": {
+      "at": [
+       0,
+       1640,
+       0
+      ],
+      "size": [
+       178,
+       149.5,
+       178
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "Pus over much of the brain",
+     "view": {
+      "at": [
+       0,
+       1640,
+       0
+      ],
+      "size": [
+       178,
+       149.5,
+       178
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "Brain and spinal cord covered",
+     "view": {
+      "at": [
+       0,
+       1545,
+       0
+      ],
+      "size": [
+       380,
+       319.2,
+       380
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    }
+   ]
+  },
+  {
+   "key": "fracture",
+   "name": "Broken forearm",
+   "group": "Bones",
+   "about": "Usually a fall on an outstretched hand. Children’s bones are softer, so they can buckle or bend as well as snap. The left forearm is shown from the front.",
+   "url": "https://medlineplus.gov/fractures.html",
+   "usual": "most often 5 to 14 years",
+   "word": "Type",
+   "start": 2,
+   "conditions": [
+    "Buckle (torus) fracture",
+    "Greenstick fracture",
+    "Radius and ulna shaft fracture",
+    "Salter-Harris growth plate fracture",
+    "Distal radius fracture"
+   ],
+   "plain": [
+    "Broken arm",
+    "One or both bones in the forearm are broken. Children’s bones are bendy and heal well. A cast or splint holds the arm still while the bone grows back together."
+   ],
+   "stages": [
+    {
+     "label": "Buckle fracture",
+     "view": {
+      "at": [
+       262,
+       890,
+       8
+      ],
+      "size": [
+       130,
+       109.2,
+       130
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 5.4
+     }
+    },
+    {
+     "label": "Greenstick: bent, not snapped",
+     "view": {
+      "at": [
+       252,
+       917,
+       5
+      ],
+      "size": [
+       300,
+       252,
+       300
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -14.2
+     }
+    },
+    {
+     "label": "Both bones broken",
+     "view": {
+      "at": [
+       252,
+       917,
+       5
+      ],
+      "size": [
+       300,
+       252,
+       300
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -13.2
+     }
+    },
+    {
+     "label": "Growth plate slipped at the wrist",
+     "view": {
+      "at": [
+       262,
+       890,
+       8
+      ],
+      "size": [
+       130,
+       109.2,
+       130
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 10.2
+     }
+    }
+   ]
+  },
+  {
+   "key": "hipdysplasia",
+   "name": "Hip dysplasia",
+   "group": "Newborn",
+   "about": "Shallow hip socket. The left hip is affected. The right hip is healthy for comparison.",
+   "url": "https://medlineplus.gov/ency/article/000971.htm",
+   "usual": "found at birth or in the first months",
+   "word": "Step",
+   "start": 3,
+   "conditions": [
+    "Developmental dysplasia of the hip",
+    "Hip subluxation",
+    "Hip dislocation",
+    "Hip click, stable"
+   ],
+   "plain": [
+    "Loose hip",
+    "The top of the thigh bone does not sit firmly in the hip socket. When it is found early, a soft harness can hold the hip in the right place while the socket grows deeper."
+   ],
+   "stages": [
+    {
+     "label": "Shallow, loose socket",
+     "view": {
+      "at": [
+       0,
+       850,
+       0
+      ],
+      "size": [
+       330,
+       277.2,
+       330
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "Partly out of the socket",
+     "view": {
+      "at": [
+       0,
+       850,
+       0
+      ],
+      "size": [
+       330,
+       277.2,
+       330
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "Fully out of the socket",
+     "view": {
+      "at": [
+       0,
+       850,
+       0
+      ],
+      "size": [
+       330,
+       277.2,
+       330
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "Held in place by a harness",
+     "view": {
+      "at": [
+       0,
+       850,
+       0
+      ],
+      "size": [
+       330,
+       277.2,
+       330
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    }
+   ]
+  },
+  {
+   "key": "bowlegs",
+   "name": "Rickets and bow legs",
+   "group": "Bones",
+   "about": "Most often low vitamin D. Soft bones bend under the child’s weight, and the ends near the knees and ankles widen. Mild bow legs under two are often normal.",
+   "url": "https://medlineplus.gov/rickets.html",
+   "usual": "6 months to 3 years",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Vitamin D deficiency rickets",
+    "Physiological bow legs",
+    "Blount disease",
+    "Hypophosphataemic rickets"
+   ],
+   "plain": [
+    "Soft bones",
+    "The bones are softer than they should be, so the legs bend as your child walks. It is usually because of too little vitamin D or calcium. With treatment the bones harden and often straighten."
+   ],
+   "stages": [
+    {
+     "label": "Slight bowing",
+     "view": {
+      "at": [
+       0,
+       465,
+       0
+      ],
+      "size": [
+       1060,
+       890.4,
+       1060
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "Clear bowing, wide knees",
+     "view": {
+      "at": [
+       0,
+       465,
+       0
+      ],
+      "size": [
+       1060,
+       890.4,
+       1060
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "Severe bowing",
+     "view": {
+      "at": [
+       0,
+       465,
+       0
+      ],
+      "size": [
+       1060,
+       890.4,
+       1060
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "After treatment: straightening",
+     "view": {
+      "at": [
+       0,
+       465,
+       0
+      ],
+      "size": [
+       1060,
+       890.4,
+       1060
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    }
+   ]
+  },
+  {
+   "key": "scoliosis",
+   "name": "Scoliosis",
+   "group": "Bones",
+   "about": "In most children the cause is not known. Seen from behind. The spine curves to the side and also twists, which can push the ribs out on one side.",
+   "url": "https://medlineplus.gov/scoliosis.html",
+   "usual": "10 to 16 years",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Adolescent idiopathic scoliosis",
+    "Juvenile idiopathic scoliosis",
+    "Congenital scoliosis",
+    "Neuromuscular scoliosis"
+   ],
+   "plain": [
+    "Curved spine",
+    "The spine curves to one side and twists a little. Many curves are mild and only need checking as your child grows. A brace can stop a curve getting worse, and larger curves may need surgery."
+   ],
+   "stages": [
+    {
+     "label": "Mild curve, about 15°",
+     "view": {
+      "at": [
+       0,
+       1160,
+       -40
+      ],
+      "size": [
+       590,
+       495.6,
+       590
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     "cut": {
+      "z": -40
+     }
+    },
+    {
+     "label": "Moderate curve, about 30°",
+     "view": {
+      "at": [
+       0,
+       1160,
+       -40
+      ],
+      "size": [
+       590,
+       495.6,
+       590
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     "cut": {
+      "z": -40
+     }
+    },
+    {
+     "label": "Severe curve, about 50°",
+     "view": {
+      "at": [
+       0,
+       1160,
+       -40
+      ],
+      "size": [
+       590,
+       495.6,
+       590
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     "cut": {
+      "z": -40
+     }
+    },
+    {
+     "label": "After surgery with rods",
+     "view": {
+      "at": [
+       0,
+       1160,
+       -40
+      ],
+      "size": [
+       590,
+       495.6,
+       590
+      ],
+      "dir": [
+       0,
+       0,
+       -1
+      ]
+     },
+     "cut": {
+      "z": -91
+     }
+    }
+   ]
+  }
+ ]
+}

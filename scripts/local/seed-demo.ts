@@ -119,7 +119,7 @@ async function main() {
     return { doctorId: doctor.id, patientRows: rows, encounterId: called.encounterId };
   });
 
-  // Three patients already have 3D model points, so the list shows both states.
+  // Four patients already have 3D model points, so the list shows both states.
   if (created) {
     const marks = [
       {
@@ -206,6 +206,111 @@ async function main() {
         },
       },
       {
+        idx: 0,
+        modelKey: "oncology" as const,
+        condition: "Adenocarcinoma",
+        severity: "High" as const,
+        // On the stage 2 tumour of the right lung.
+        position: { x: -0.07115, y: 1.3535, z: 0.01554 },
+        meshName: "lung_2_Spiculated_primary_tumour_R",
+        anatomy: {
+          structure: "Spiculated primary tumour",
+          side: "Right" as const,
+          region: "Lung: primary carcinoma · Stage 2",
+          regionKey: "lung/2",
+          tissue: "Disease",
+          tissueKey: "disease",
+          partKey: "disease_lung",
+          onCutSurface: false,
+          coordinatesMm: { x: -71.2, y: 1353.5, z: 15.5 },
+          normal: { x: -0.643, y: 0.2263, z: 0.7317 },
+        },
+      },
+      {
+        idx: 1,
+        modelKey: "infectious-diseases" as const,
+        condition: "Community-acquired pneumonia",
+        severity: "Moderate" as const,
+        // On the inflamed lower lobe of the right lung.
+        position: { x: -0.04992, y: 1.19639, z: -0.05409 },
+        meshName: "pneumonia_2_Inferior_lobe_of_right_lung_R",
+        anatomy: {
+          structure: "Inferior lobe of right lung",
+          side: "Right" as const,
+          region: "Pneumonia · Step 2",
+          regionKey: "pneumonia/2",
+          tissue: "Lungs",
+          tissueKey: "lung",
+          partKey: "inferior_lobe_of_right_lung",
+          onCutSurface: false,
+          coordinatesMm: { x: -49.9, y: 1196.4, z: -54.1 },
+          normal: { x: -0.5132, y: -0.2033, z: 0.8338 },
+        },
+      },
+      {
+        idx: 3,
+        modelKey: "hepatology" as const,
+        condition: "Gallstones without symptoms",
+        severity: "Moderate" as const,
+        // On the stones in the gallbladder.
+        position: { x: -0.04594, y: 1.12485, z: 0.07465 },
+        meshName: "gallstones_1_Gallstones",
+        anatomy: {
+          structure: "Gallstones",
+          side: "Midline" as const,
+          region: "Gallstones and blocked bile duct · Stage 1",
+          regionKey: "gallstones/1",
+          tissue: "Disease",
+          tissueKey: "disease",
+          partKey: "disease_gallstones",
+          onCutSurface: false,
+          coordinatesMm: { x: -45.9, y: 1124.9, z: 74.6 },
+          normal: { x: 0.4945, y: -0.2294, z: 0.8384 },
+        },
+      },
+      {
+        idx: 6,
+        modelKey: "pediatrics" as const,
+        condition: "Greenstick fracture",
+        severity: "Moderate" as const,
+        // On the bent left radius; the millimetres are those of a 12-year-old body.
+        position: { x: 0.25024, y: 0.99524, z: -0.01296 },
+        meshName: "fracture_2_Radius_L",
+        anatomy: {
+          structure: "Radius",
+          side: "Left" as const,
+          region: "Broken forearm · Type 2",
+          regionKey: "fracture/2",
+          tissue: "Bones",
+          tissueKey: "frame",
+          partKey: "arm_bones",
+          onCutSurface: false,
+          coordinatesMm: { x: 225.2, y: 834.9, z: -11.7 },
+          normal: { x: -0.1581, y: 0.0828, z: 0.9839 },
+        },
+      },
+      {
+        idx: 0,
+        modelKey: "podiatry" as const,
+        condition: "Infected diabetic foot ulcer, deep",
+        severity: "High" as const,
+        // On the edge of the wound under the left big-toe joint.
+        position: { x: 0.06885, y: 0.00327, z: 0.07204 },
+        meshName: "ulcer_3_Skin_L",
+        anatomy: {
+          structure: "Skin",
+          side: "Left" as const,
+          region: "Diabetic foot ulcer: under the big-toe joint · Stage 3",
+          regionKey: "ulcer/3",
+          tissue: "Skin",
+          tissueKey: "skin",
+          partKey: "skin",
+          onCutSurface: false,
+          coordinatesMm: { x: 68.9, y: 3.3, z: 72 },
+          normal: { x: 0.1, y: -0.99, z: 0.1 },
+        },
+      },
+      {
         idx: 1,
         modelKey: "ear" as const,
         condition: "Central perforation",
@@ -260,7 +365,7 @@ async function main() {
         return { doc: next, result: null };
       });
     }
-    console.log("✓ 3D model points for 3 demo patients");
+    console.log("✓ 3D model points for 4 demo patients");
   }
 
   const waiting = await withClinic({ clinicId }, (tx) =>

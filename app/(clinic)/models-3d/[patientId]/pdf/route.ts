@@ -14,6 +14,7 @@ import { renderModelFindingsPdf } from "@/lib/pdf/model-findings-pdf";
 import { pdfResponse, pharmacyPdfContext } from "@/features/pharmacy/pdf-context";
 import { staffName } from "@/features/clinical/encounters.service";
 import { ORGAN_CATALOG, isShownOrganKey } from "@/features/models3d/organ-catalog";
+import { sceneText } from "@/features/models3d/condition-models";
 import { ORGAN_PROFILES } from "@/features/models3d/organ-profiles";
 import { patientSnapshot } from "@/features/models3d/models3d.service";
 import { readPoints } from "@/features/models3d/point-store.service";
@@ -23,6 +24,8 @@ const MAX_IMAGE_BYTES = 6 * 1024 * 1024;
 const bodySchema = z.object({
   organ: z.string().max(40).optional(),
   image: z.string().max(Math.ceil(MAX_IMAGE_BYTES * 1.4)).optional(),
+  /** The condition picture on screen (Oncology, Hepatology, Infectious diseases, Pediatrics, Podiatry). */
+  scene: z.object({ key: z.string().max(40), stage: z.number().int().min(1).max(20) }).optional(),
   pointIds: z.array(z.string().regex(/^P[1-9][0-9]*$/)).max(500).optional(),
 });
 
@@ -88,6 +91,7 @@ async function build(ctx: ClinicContext, patientId: string, input: z.infer<typeo
       credit: ORGAN_PROFILES[organ].credit,
       sideLabels: ORGAN_PROFILES[organ].sideLabels,
       image: decodeImage(input.image),
+      picture: input.scene ? sceneText(ORGAN_PROFILES[organ].scenes, input.scene.key, input.scene.stage) : null,
       dental: data.dental,
     },
     data.context.letterhead,

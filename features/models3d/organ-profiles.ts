@@ -10,6 +10,7 @@
 // Pure data and functions: shared by server and client code.
 import { REGIONS, REGION_KEYS, SYSTEM_TISSUES, TISSUES, TISSUE_KEYS, conditionsFor, parseMeshName, type RegionKey, type TissueKey } from "./msk-anatomy";
 import { DENTITIONS, DENTITION_LABEL, DENTITION_TEETH, dentalConditions, dentalPartKey, dentitionForAge, dentitionParts, isUpperTooth, parseDentalKey, toothName, toothOfPart, toothSide } from "./dental-anatomy";
+import { hepatology, infectiousDiseases, oncology, pediatrics, podiatry, type ConditionScene } from "./condition-models";
 import type { OrganKey } from "./organ-catalog";
 
 export type Side = "L" | "R" | "M";
@@ -74,6 +75,10 @@ export type PartInfo = {
   hollow?: boolean;
   /** Tissue grain (tissue-shader.ts), measured from origin in the mesh's own coordinates. */
   tissue?: { kind: "cortex" | "pyramid" | "sclera" | "iris" | "fat"; origin?: [number, number, number]; axis?: [number, number, number] };
+  /** Condition models: part of a disease, never of the healthy body. */
+  lesion?: boolean;
+  /** Condition models: opacity (percent) per scene ("hcc") or stage ("hcc/3", which wins); not listed is not shown. */
+  scenes?: Record<string, number>;
 };
 
 export type OrganProfile = {
@@ -126,13 +131,19 @@ export type OrganProfile = {
    * share no parts, so findings show only on their own variant and opening one
    * switches to it.
    */
-  variants?: { title: string; chosenFrom?: string; options: { key: string; label: string; hideParts: string[] }[]; forSex: (sex: string, age?: number | null) => string; exclusive?: boolean };
+  variants?: { title: string; chosenFrom?: string; options: { key: string; label: string; hideParts: string[]; /** The mirror image of the other side: cameras and cuts are mirrored with it (right foot). */ mirror?: boolean }[]; /** Tooltip of the switch, when it is not set from the patient. */ hint?: string; forSex: (sex: string, age?: number | null) => string; exclusive?: boolean };
+  /** Direction the chart opens from, patient-oriented (default: from the front). */
+  homeDir?: [number, number, number];
   /** Layers shown only for the parts the chart asks for (implants). */
   onRequestLayers?: string[];
   /** How a part marked absent is drawn: layers faded, and layers left out (a missing tooth). */
   absent?: { fade: string[]; hide: string[] };
   /** Clicking a part outside the Mark tool selects it (teeth). */
   selectParts?: boolean;
+  /** Conditions with their stages, shown from the Conditions tab (Oncology, Hepatology, Infectious diseases, Pediatrics, Podiatry). */
+  scenes?: ConditionScene[];
+  /** The body takes the shape of the patient's age (child-shape.ts); stored points keep the model's own coordinates. */
+  childShape?: boolean;
 };
 
 /** The recorded side as the organ writes it, or "" for midline. */
@@ -870,6 +881,11 @@ export const ORGAN_PROFILES: Record<OrganKey, OrganProfile> = {
   kidney,
   ear,
   dentistry,
+  oncology,
+  hepatology,
+  "infectious-diseases": infectiousDiseases,
+  pediatrics,
+  podiatry,
 };
 
 /** Condition list for a stored or new point, by the organ's rules. */

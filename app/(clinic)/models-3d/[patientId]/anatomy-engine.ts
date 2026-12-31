@@ -15,6 +15,8 @@ import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { acceleratedRaycast, computeBoundsTree, disposeBoundsTree } from "three-mesh-bvh";
 import type { CustomView, OrganProfile, PartInfo, Side, ViewKey } from "@/features/models3d/organ-profiles";
+import { RIGHT, type SceneStage } from "@/features/models3d/condition-models";
+import { childShape, type ChildShape } from "@/features/models3d/child-shape";
 import { TISSUE_GLSL, TISSUE_KIND } from "./tissue-shader";
 
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
@@ -39,6 +41,8 @@ export type EngineState = {
   customView: string | null;
   /** Body variant (kidney: male / female), or null when the model has none. */
   variant: string | null;
+  /** The condition shown, its stage (1-based) and whether it is cut open; null shows the healthy body. */
+  scene: { key: string; stage: number; cut: boolean } | null;
   opacity: number;
   sections: Record<Axis, SectionState>;
   showPlanes: boolean;
@@ -101,6 +105,11 @@ type Part = {
   ghost: boolean;
   /** A tube or sac: a cut opens it instead of showing filled tissue. */
   hollow: boolean;
+  /** Belongs to a disease (condition models). */
+  lesion: boolean;
+  scenes: Record<string, number> | null;
+  /** Current opacity, 0 to 1 (condition models only). */
+  drawn: number;
 };
 
 const AXES: Axis[] = ["x", "y", "z"];
@@ -156,6 +165,8 @@ export class AnatomyEngine {
   private down: { x: number; y: number; b: number } | null = null;
   private moveQueued = false;
   private lastMove: PointerEvent | null = null;
+  /** The child's body (pediatrics); null where the model is used as it is. */
+  private shape: ChildShape | null = null;
 
   readonly state: EngineState;
 
@@ -166,8 +177,10 @@ export class AnatomyEngine {
     private tip: HTMLDivElement,
     private labels: HTMLDivElement,
     private cb: EngineCallbacks,
+    patient?: { sex: string; age: number | null },
   ) {
     this.MM = profile.mmPerUnit;
+    if (profile.childShape) this.shape = childShape(patient?.sex ?? "", patient?.age);
     this.layerLabel = Object.fromEntries(profile.layers.map((l) => [l.key, l.label]));
     this.regionLabel = Object.fromEntries(profile.regions.map((r) => [r.key, r.label]));
     if (profile.orientation !== "detect") this.AX = { ...profile.orientation };
@@ -180,6 +193,7 @@ export class AnatomyEngine {
       hiddenParts: this.defaultHidden(),
       customView: null,
       variant: profile.variants ? profile.variants.options[0].key : null,
+      scene: null,
       opacity: profile.opacity?.initial ?? 100,
       sections: {
         x: { on: false, v: 0, flip: false, min: -100, max: 100 },
@@ -243,10 +257,55 @@ export class AnatomyEngine {
     return v ? v.hideParts : [];
   }
 
+  /** The variant shown is the mirror image of the one the profile describes (right foot). */
+  private get mirrored() {
+    return !!this.profile.variants?.options.find((o) => o.key === this.state.variant)?.mirror;
+  }
+
+  /** Camera and cut of a stage, for the side on screen. */
+  private stageView(st: SceneStage) {
+    if (!this.mirrored) return { ...st.view, cut: st.cut };
+    const [x, y, z] = st.view.at;
+    const [a, b, c] = st.view.dir;
+    return { at: [-x, y, z], size: st.view.size, dir: [-a, b, c], cut: st.cut.x === undefined ? st.cut : { ...st.cut, x: -st.cut.x } };
+  }
+
+  /** Size and middle of the body; of the side shown, where the model holds a mirrored pair. */
+  private measure() {
+    const pair = this.profile.variants?.options.some((o) => o.mirror);
+    this.bounds = new THREE.Box3();
+    for (const p of this.parts) if (!p.lesion && !(pair && this.offVariant.has(p.partKey))) this.bounds.expandByObject(p.mesh);
+    this.bounds.getCenter(this.center);
+  }
+
   setVariant(key: string) {
     if (!this.profile.variants?.options.some((o) => o.key === key)) return;
+    const wasMirrored = this.mirrored;
+    const turned = this.state.variant !== key;
     this.state.variant = key;
+    if (turned && this.parts.length && this.mirrored !== wasMirrored) return this.showOtherSide();
+    const scene = this.profile.scenes?.find((s) => s.key === this.state.scene?.key);
+    if (scene?.sex && scene.sex !== key) return this.clearScene();
     if (this.profile.variants.exclusive) this.offVariant = new Set(this.variantHidden());
+    this.applyVisibility();
+  }
+
+  /** Changes to the other foot: the same picture, hidden parts, cuts and view, mirrored. */
+  private showOtherSide() {
+    this.offVariant = new Set(this.variantHidden());
+    this.state.hiddenParts = Object.fromEntries(Object.entries(this.state.hiddenParts).map(([k, v]) => [k.startsWith(RIGHT) ? k.slice(RIGHT.length) : RIGHT + k, v]));
+    this.measure();
+    const cuts = AXES.map((a) => ({ a, ...this.state.sections[a] }));
+    this.initSectionRanges();
+    for (const { a, on, v, flip } of cuts) Object.assign(this.state.sections[a], a === "x" ? { on, v: -v, flip: !flip } : { on, v, flip });
+    this.placeHome(false);
+    const pos = this.tween?.p1 ?? this.camera.position;
+    const target = this.tween?.t1 ?? this.controls.target;
+    this.camera.position.set(-pos.x, pos.y, pos.z);
+    this.controls.target.set(-target.x, target.y, target.z);
+    this.tween = null;
+    this.controls.update();
+    this.updateClip();
     this.applyVisibility();
   }
 
@@ -347,6 +406,7 @@ export class AnatomyEngine {
       if ((o as THREE.Mesh).isMesh) meshes.push(o as THREE.Mesh);
     });
     const pending: Part[] = [];
+    if (this.shape) reshapeBody(meshes, this.shape);
     gltfScene.updateMatrixWorld(true);
     const seen = new Set<string>();
     for (const o of meshes) {
@@ -387,6 +447,9 @@ export class AnatomyEngine {
         hl,
         ghost,
         hollow: !!info.hollow,
+        lesion: !!info.lesion,
+        scenes: info.scenes ?? null,
+        drawn: 1,
       };
       o.userData.part = part;
       pending.push(part);
@@ -396,9 +459,8 @@ export class AnatomyEngine {
     for (const p of pending) this.byName.set(p.name, p);
     this.root.add(gltfScene);
     this.root.updateMatrixWorld(true);
-    this.bounds = new THREE.Box3();
-    for (const p of pending) this.bounds.expandByObject(p.mesh);
-    this.bounds.getCenter(this.center);
+    if (this.profile.variants?.exclusive) this.offVariant = new Set(this.variantHidden());
+    this.measure();
     const size = this.bounds.getSize(new THREE.Vector3());
     const H = Math.max(size.x, size.y, size.z);
     this.H = H;
@@ -430,19 +492,20 @@ export class AnatomyEngine {
 
     this.buildSectionHelpers();
     this.initSectionRanges();
-    if (this.profile.variants?.exclusive) this.offVariant = new Set(this.variantHidden());
     if (this.profile.opacity?.initial !== undefined) this.setOpacity(this.profile.opacity.initial);
     if (this.profile.defaultPreset) this.setPreset(this.profile.defaultPreset);
     else this.applyMarks();
     this.placeHome();
 
-    const total = pending.length;
+    // The stages of a disease get their index when they are first shown.
+    const indexed = pending.filter((p) => !p.lesion);
+    const total = indexed.length;
     let i = 0;
     while (i < total && !this.disposed) {
       const t0 = performance.now();
       while (i < total && performance.now() - t0 < 30) {
         // The two eyes share their geometry.
-        if (!pending[i].mesh.geometry.boundsTree) pending[i].mesh.geometry.computeBoundsTree();
+        if (!indexed[i].mesh.geometry.boundsTree) indexed[i].mesh.geometry.computeBoundsTree();
         i++;
       }
       this.cb.onProgress(`Building picking index… ${Math.round((100 * i) / total)}%`, 0.7 + (0.3 * i) / total);
@@ -632,6 +695,7 @@ export class AnatomyEngine {
   isolatePart(key: string) {
     const mine = this.parts.filter((p) => p.partKey === key);
     if (!mine.length) return;
+    this.state.scene = null;
     this.state.customView = null;
     this.state.hiddenParts = {};
     for (const p of this.parts) if (p.partKey !== key) this.state.hiddenParts[p.partKey] = true;
@@ -654,6 +718,7 @@ export class AnatomyEngine {
   customView(key: string) {
     const v = this.profile.customViews?.find((x) => x.key === key);
     if (!v || !this.parts.length) return;
+    this.state.scene = null;
     this.state.hiddenParts = this.defaultHidden();
     for (const k of v.showParts ?? []) delete this.state.hiddenParts[k];
     for (const k of v.hideParts ?? []) this.state.hiddenParts[k] = true;
@@ -686,6 +751,113 @@ export class AnatomyEngine {
     this.frameView(v);
   }
 
+  /* ------------------------------------------------------------ conditions */
+
+  /** Shows one stage of a condition: its parts and opacities, the cut it needs, and the camera. */
+  showScene(key: string, stage: number, move = true) {
+    const s = this.profile.scenes?.find((x) => x.key === key);
+    const st = s?.stages[stage - 1];
+    if (!s || !st || !this.parts.length) return;
+    const before = this.state.scene;
+    const same = before?.key === key ? s.stages[before.stage - 1] : null;
+    if (s.sex && this.profile.variants && this.state.variant !== s.sex) this.state.variant = s.sex;
+    // Between stages the doctor's own choice (cut open or not, hidden parts) stays.
+    const cut = same && !!same.opens === !!st.opens ? before!.cut : !!st.opens;
+    this.state.scene = { key, stage, cut };
+    this.state.customView = null;
+    if (!same) {
+      this.state.hiddenParts = {};
+      this.state.side = { L: true, R: true };
+      for (const l of this.profile.layers) this.state.layer[l.key] = true;
+      if (this.state.opacity !== 100) this.state.opacity = 100;
+    }
+    this.applySceneCut();
+    this.applyVisibility();
+    const sameView = same && JSON.stringify(same.view) === JSON.stringify(st.view);
+    const v = this.stageView(st);
+    if (move && !sameView) this.frameBox(this.sceneBox(v.at, v.size), new THREE.Vector3(...(v.dir as [number, number, number])).normalize(), 0.9);
+  }
+
+  /** Back to the healthy body. */
+  clearScene() {
+    if (!this.state.scene) return;
+    this.state.scene = null;
+    this.state.hiddenParts = this.defaultHidden();
+    for (const l of this.profile.layers) this.state.layer[l.key] = l.def;
+    for (const a of AXES) this.state.sections[a].on = false;
+    this.updateClip();
+    this.applyVisibility();
+    this.tweenTo(this.home.pos.clone(), this.home.tgt.clone());
+  }
+
+  setSceneCut(on: boolean) {
+    if (!this.state.scene) return;
+    this.state.scene.cut = on;
+    this.applySceneCut();
+  }
+
+  private applySceneCut() {
+    const now = this.state.scene;
+    const st = this.profile.scenes?.find((x) => x.key === now?.key)?.stages[now!.stage - 1];
+    if (!now || !st) return;
+    this.viewPlane = null;
+    const view = this.stageView(st);
+    for (const a of AXES) {
+      const sec = this.state.sections[a];
+      const at = view.cut[a];
+      sec.on = now.cut && at !== undefined;
+      if (at === undefined || !sec.on) continue;
+      const [x, y, z] = view.at;
+      const p = this.toCanon(this.toWorld({ x: (a === "x" ? at : x) / 1000, y: (a === "y" ? at : y) / 1000, z: (a === "z" ? at : z) / 1000 }));
+      sec.v = THREE.MathUtils.clamp(Math.round(p[a] * 10) / 10, sec.min, sec.max);
+      // The half facing the camera is taken away.
+      sec.flip = view.dir["xyz".indexOf(a)] >= -0.2;
+    }
+    if (now.cut) this.state.showPlanes = false;
+    this.updateClip();
+  }
+
+  /** A box given in model millimetres, on the body as it is drawn. */
+  private sceneBox(at: number[], size: number[]) {
+    const box = new THREE.Box3();
+    for (let i = 0; i < 8; i++) {
+      const c = at.map((v, k) => (v + ((i >> k) & 1 ? 0.5 : -0.5) * size[k]) / 1000);
+      box.expandByPoint(this.toWorld({ x: c[0], y: c[1], z: c[2] }));
+    }
+    return box;
+  }
+
+  /** Opacity of a part in the picture shown now, 0 to 1. */
+  private sceneOpacity(p: Part) {
+    const now = this.state.scene;
+    if (!now) return p.lesion ? 0 : 1;
+    return (p.scenes?.[`${now.key}/${now.stage}`] ?? p.scenes?.[now.key] ?? 0) / 100;
+  }
+
+  /** Draws every part with the opacity of the current picture (condition models). */
+  private applySceneOpacity() {
+    for (const p of this.parts) {
+      const one = mats(p.mesh)[0];
+      // A material that is see-through by design (pleura) keeps its own opacity on the healthy body.
+      const own = (one.userData.ownOpacity ??= one.opacity) as number;
+      p.drawn = this.state.scene ? this.sceneOpacity(p) : p.lesion ? 0 : own;
+      if (p.layer === this.profile.opacity?.layer) p.drawn *= this.state.opacity / 100;
+      if (!p.drawn) continue;
+      for (const m of mats(p.mesh)) {
+        const clear = p.drawn < 0.995;
+        if (m.transparent !== clear) {
+          m.transparent = clear;
+          // One layer of glass: the far wall and the cut-surface colour stay out of it.
+          m.side = clear ? THREE.FrontSide : THREE.DoubleSide;
+          m.needsUpdate = true;
+        }
+        m.opacity = p.drawn;
+        m.depthWrite = p.drawn > 0.6;
+      }
+      p.mesh.renderOrder = p.drawn < 0.995 ? (p.lesion ? 1 : 2) : 0;
+    }
+  }
+
   private frameView(v: CustomView) {
     const targets = this.parts.filter((p) => (!v.target.length || v.target.includes(p.partKey)) && (!v.side || p.side === v.side) && !this.offVariant.has(p.partKey));
     const box = new THREE.Box3();
@@ -696,7 +868,7 @@ export class AnatomyEngine {
       const half = box.getSize(new THREE.Vector3()).multiplyScalar(0.5);
       box.set(c.clone().sub(half), c.clone().add(half));
     }
-    const dir = new THREE.Vector3(v.dir[0] * this.AX.left, v.dir[1], v.dir[2] * this.AX.ant).normalize();
+    const dir = new THREE.Vector3(v.dir[0] * this.AX.left * (this.mirrored ? -1 : 1), v.dir[1], v.dir[2] * this.AX.ant).normalize();
     this.frameBox(box, dir, v.zoom ?? 1);
   }
 
@@ -710,6 +882,7 @@ export class AnatomyEngine {
 
   setOpacity(pct: number) {
     this.state.opacity = pct;
+    if (this.profile.scenes) return this.applyVisibility();
     const o = pct / 100;
     const layer = this.profile.opacity?.layer;
     for (const p of this.parts) {
@@ -741,10 +914,12 @@ export class AnatomyEngine {
     const { layer, region, side } = this.state;
     const useRegions = this.profile.regions.length > 0;
     const variantOff = this.variantHidden();
+    if (this.profile.scenes) this.applySceneOpacity();
     for (const p of this.parts) {
       const sideOK = !this.profile.sides || (p.side === "M" ? side.L || side.R : side[p.side]);
       const v = layer[p.layer] !== false && (!useRegions || region[p.region] !== false) && sideOK && !this.state.hiddenParts[p.partKey] && !variantOff.includes(p.partKey);
-      p.mesh.visible = v && this.markedVisible(p);
+      p.mesh.visible = v && this.markedVisible(p) && (!this.profile.scenes || p.drawn > 0);
+      if (p.mesh.visible && p.lesion && !p.mesh.geometry.boundsTree) p.mesh.geometry.computeBoundsTree();
       if (p.mesh.visible) this.pickables.push(p.mesh);
     }
     if (this.hover && !this.hover.mesh.visible) this.clearHover();
@@ -761,6 +936,7 @@ export class AnatomyEngine {
     this.state.side = { L: true, R: true };
     this.state.hiddenParts = this.defaultHidden();
     this.state.customView = null;
+    this.state.scene = null;
     for (const r of this.profile.regions) this.state.region[r.key] = true;
     this.setOpacity(this.profile.opacity?.initial ?? 100);
     this.resetSections();
@@ -869,13 +1045,16 @@ export class AnatomyEngine {
 
   /* ------------------------------------------------------------ camera */
 
-  private placeHome() {
+  private placeHome(move = true) {
     const size = this.bounds.getSize(new THREE.Vector3());
     const tall = Math.max(size.y, size.x / Math.max(0.3, this.camera.aspect));
     const d = (tall * 0.62) / Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)) * Math.max(1, 1.15 / Math.min(1, this.camera.aspect)) + size.z * 0.5;
     const c = this.center;
     this.home.tgt.copy(c);
     this.home.pos.set(c.x, c.y + size.y * 0.04, c.z + this.AX.ant * d);
+    const from = this.profile.homeDir;
+    if (from) this.home.pos.set(from[0] * this.AX.left * (this.mirrored ? -1 : 1), from[1], from[2] * this.AX.ant).setLength(d).add(c);
+    if (!move) return;
     this.camera.position.copy(this.home.pos);
     this.controls.target.copy(this.home.tgt);
     this.controls.update();
@@ -895,8 +1074,10 @@ export class AnatomyEngine {
       this.tweenTo(new THREE.Vector3(this.center.x, y, this.center.z + this.AX.ant * this.H * 0.3), ht);
       return;
     }
-    const t = this.center.clone();
-    const d = Math.max(this.home.pos.distanceTo(this.home.tgt), this.camera.position.distanceTo(this.controls.target) * 0.5) || this.H * 2;
+    // With a condition open, turn around what is on screen.
+    const scene = !!this.state.scene;
+    const t = scene ? this.controls.target.clone() : this.center.clone();
+    const d = scene ? this.camera.position.distanceTo(this.controls.target) : Math.max(this.home.pos.distanceTo(this.home.tgt), this.camera.position.distanceTo(this.controls.target) * 0.5) || this.H * 2;
     const p = t.clone();
     if (v === "front") p.z += this.AX.ant * d;
     if (v === "back") p.z -= this.AX.ant * d;
@@ -914,13 +1095,15 @@ export class AnatomyEngine {
    * opens any cross-section that hides it, looks along the surface normal it
    * was marked from, and hides other tissue layers that would cover it.
    */
-  focusPoint(position: Vec3, normal: Vec3 | null, meshName: string | null) {
-    const point = new THREE.Vector3(position.x, position.y, position.z);
+  focusPoint(position: Vec3, normal: Vec3 | null, meshName: string | null, sceneRef?: string | null) {
+    const point = this.toWorld(position);
     const part = meshName ? this.byName.get(meshName) : undefined;
     const notes: string[] = [];
+    if (this.profile.scenes) this.openSceneOf(part, sceneRef ?? null);
     if (part && this.offVariant.has(part.partKey)) {
       const label = this.showVariantOf(part.partKey);
-      if (label) notes.push(`switched to ${label.toLowerCase()} ${this.profile.variants!.title.toLowerCase()}`);
+      const title = this.profile.variants!.title.toLowerCase();
+      if (label) notes.push(`switched to ${label.toLowerCase().replace(` ${title}`, "")} ${title}`);
     }
     if (part) {
       let changed = false;
@@ -960,7 +1143,8 @@ export class AnatomyEngine {
 
     const curDir = this.camera.position.clone().sub(this.controls.target).normalize();
     const dir = normal ? new THREE.Vector3(normal.x, normal.y, normal.z).normalize().multiplyScalar(0.8).add(curDir.clone().multiplyScalar(0.2)).normalize() : curDir;
-    const dist = this.H * 0.28;
+    const open = this.profile.scenes?.find((s) => s.key === this.state.scene?.key)?.stages[this.state.scene!.stage - 1];
+    const dist = open ? Math.min(this.H * 0.28, Math.max(this.H * 0.06, this.sceneBox(this.stageView(open).at, open.view.size).getSize(new THREE.Vector3()).length() * 0.9)) : this.H * 0.28;
     const camPos = point.clone().addScaledVector(dir, dist);
 
     // Anything of another tissue between the camera and the point?
@@ -975,7 +1159,7 @@ export class AnatomyEngine {
       for (const h of hits) {
         if (h.distance >= target - this.H * 0.001) break;
         const other = h.object.userData.part as Part | undefined;
-        if (other && other !== part && other.layer !== part.layer && other.layer !== seeThrough && !this.isClipped(h.point)) hide.add(other.layer);
+        if (other && other !== part && other.layer !== part.layer && other.layer !== seeThrough && other.drawn >= 0.5 && !this.isClipped(h.point)) hide.add(other.layer);
       }
       if (hide.size) {
         for (const k of hide) this.state.layer[k] = false;
@@ -989,6 +1173,30 @@ export class AnatomyEngine {
   }
 
   /* ------------------------------------------------------------ picking */
+
+  /** Stored model position → position in the scene (the child's body). */
+  private toWorld(p: Vec3) {
+    const q = this.shape ? this.shape.toBody(p) : p;
+    return new THREE.Vector3(q.x, q.y, q.z);
+  }
+
+  private toStored(p: THREE.Vector3): Vec3 {
+    return this.shape ? this.shape.toModel(p) : { x: p.x, y: p.y, z: p.z };
+  }
+
+  /** Shows the picture a finding was marked on, or the healthy body. */
+  private openSceneOf(part: Part | undefined, ref: string | null) {
+    const now = this.state.scene;
+    const keys = Object.keys(part?.scenes ?? {}).filter((k) => part!.scenes![k] > 0);
+    const wanted = ref && this.profile.scenes!.some((s) => ref.startsWith(`${s.key}/`)) ? ref : null;
+    if (!part?.lesion) {
+      if (wanted) this.showScene(wanted.split("/")[0], Number(wanted.split("/")[1]), false);
+      else if (now) this.clearScene();
+      return;
+    }
+    const target = wanted ?? (now && keys.includes(`${now.key}/${now.stage}`) ? null : keys[0]);
+    if (target) this.showScene(target.split("/")[0], Number(target.split("/")[1]), false);
+  }
 
   private toCanon(p: THREE.Vector3): Vec3 {
     return { x: this.AX.left * p.x * this.MM, y: p.y * this.MM, z: this.AX.ant * p.z * this.MM };
@@ -1030,6 +1238,11 @@ export class AnatomyEngine {
       // At 0% the layer cannot be seen, so it cannot be hovered or marked either.
       if (this.state.opacity === 0 || inner.some((h) => !this.isClipped(h.point))) hits = inner;
     }
+    // Condition models: a see-through organ does not get in the way of what lies inside it.
+    if (this.profile.scenes) {
+      const solid = hits.filter((h) => (h.object.userData.part as Part).drawn >= 0.5);
+      if (solid.some((h) => !this.isClipped(h.point))) hits = solid;
+    }
     const ray = this.raycaster.ray;
     const skipped = new Set<THREE.Object3D>();
     for (const h of hits) {
@@ -1063,18 +1276,21 @@ export class AnatomyEngine {
           cut = true;
         }
       } else if (back) normal.negate();
+      const shown = this.state.scene;
+      const scene = shown ? this.profile.scenes?.find((s) => s.key === shown.key) : undefined;
       return {
         meshName: part.name,
         label: part.label,
         structure: part.base,
         side: part.side === "L" ? "Left" : part.side === "R" ? "Right" : "Midline",
-        region: this.regionLabel[part.region] ?? "",
-        regionKey: part.region,
+        region: scene && part.lesion ? `${scene.name} · ${scene.word} ${shown!.stage}`.slice(0, 60) : (this.regionLabel[part.region] ?? ""),
+        // Remembers the picture, so opening the finding shows it again.
+        regionKey: scene ? `${scene.key}/${shown!.stage}` : part.region,
         tissue: this.layerLabel[part.layer] ?? part.layer,
         tissueKey: part.layer,
         partKey: part.partKey,
         onCutSurface: cut,
-        position: { x: point.x, y: point.y, z: point.z },
+        position: this.toStored(point),
         normal: { x: normal.x, y: normal.y, z: normal.z },
         mm: this.toCanon(point),
       };
@@ -1189,7 +1405,7 @@ export class AnatomyEngine {
     if (this.state.tool === "select") return;
     const hit = this.pick(e);
     if (!hit) return;
-    const p = new THREE.Vector3(hit.position.x, hit.position.y, hit.position.z);
+    const p = this.toWorld(hit.position);
     const off = this.camera.position.clone().sub(this.controls.target);
     if (off.length() < this.H * 0.06) off.setLength(this.H * 0.06 / 0.55);
     this.tweenTo(p.clone().add(off.multiplyScalar(0.55)), p);
@@ -1220,7 +1436,7 @@ export class AnatomyEngine {
         ring.userData.ring = true;
         g.add(ring);
       }
-      const pos = new THREE.Vector3(m.position.x, m.position.y, m.position.z);
+      const pos = this.toWorld(m.position);
       g.position.copy(pos);
       this.markerRoot.add(g);
       const label = document.createElement("div");
@@ -1360,6 +1576,44 @@ function mats(mesh: THREE.Mesh): THREE.MeshPhysicalMaterial[] {
 
 export function formatMm(c: Vec3) {
   return `x ${c.x.toFixed(1)} · y ${c.y.toFixed(1)} · z ${c.z.toFixed(1)} mm`;
+}
+
+/** Gives every mesh the body of the child; the normals are carried along with the surface. */
+function reshapeBody(meshes: THREE.Mesh[], shape: ChildShape) {
+  const step = 0.0004;
+  const a = new THREE.Vector3();
+  const n = new THREE.Vector3();
+  const t = new THREE.Vector3();
+  const b = new THREE.Vector3();
+  const u = new THREE.Vector3();
+  const v = new THREE.Vector3();
+  const seen = new Set<THREE.BufferGeometry>();
+  for (const { geometry } of meshes) {
+    if (seen.has(geometry)) continue;
+    seen.add(geometry);
+    const pos = geometry.attributes.position;
+    const nor = geometry.attributes.normal;
+    for (let i = 0; i < pos.count; i++) {
+      a.fromBufferAttribute(pos, i);
+      const p = shape.toBody(a);
+      if (nor) {
+        n.fromBufferAttribute(nor, i).normalize();
+        t.set(Math.abs(n.x) < 0.8 ? 1 : 0, Math.abs(n.x) < 0.8 ? 0 : 1, 0).cross(n).normalize();
+        b.crossVectors(n, t);
+        const q = shape.toBody(u.copy(a).addScaledVector(t, step));
+        const r = shape.toBody(v.copy(a).addScaledVector(b, step));
+        u.set(q.x - p.x, q.y - p.y, q.z - p.z);
+        v.set(r.x - p.x, r.y - p.y, r.z - p.z);
+        u.cross(v).normalize();
+        if (u.lengthSq() > 0.5) nor.setXYZ(i, u.x, u.y, u.z);
+      }
+      pos.setXYZ(i, p.x, p.y, p.z);
+    }
+    pos.needsUpdate = true;
+    if (nor) nor.needsUpdate = true;
+    geometry.computeBoundingBox();
+    geometry.computeBoundingSphere();
+  }
 }
 
 function escapeHtml(s: string) {

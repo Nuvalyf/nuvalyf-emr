@@ -1,0 +1,18 @@
+Podiatry - reference foot and ankle with conditions for the 3D chart.
+
+Healthy anatomy: Z-Anatomy (https://github.com/Z-Anatomy/Models-of-human-anatomy),
+from BodyParts3D, CC BY-SA 4.0. Skin and nails are drawn.
+
+The file holds one healthy foot, its mirror image, and 30 conditions with 4 stages
+each (the diabetic foot ulcer in four places). Every stage is illustrative: a typical
+picture, not made from a patient's scan and not yet reviewed by a clinician.
+
+Units: metres. Origin: body midline at sole level (same frame as the
+musculoskeletal model). Axes: +X patient left, +Y superior, +Z anterior.
+Every mesh has two nodes, _L and _R; the right one is the left one mirrored.
+glTF extras per node: structure, side (L / R), layer, part, cap (colour of the cut
+face), lesion (belongs to a disease), and in: the pictures it is shown in with its
+opacity in percent ("bunion" for every stage of a condition, "bunion/3" for one
+stage, which wins).
+Draco-compressed. Built together with features/models3d/condition-models/podiatry.json
+by scripts/models3d/build-podiatry-model.mjs; replace both together.

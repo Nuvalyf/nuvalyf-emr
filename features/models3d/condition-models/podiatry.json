@@ -1,0 +1,6539 @@
+{
+ "parts": {
+  "heel_bone_calcaneus": {
+   "label": "Heel bone (calcaneus)",
+   "layer": "bone",
+   "conditions": [
+    "Plantar fasciitis",
+    "Plantar fasciitis with heel spur",
+    "Plantar fascia partial tear",
+    "Heel pain",
+    "Haglund's deformity",
+    "Haglund's deformity with early bursitis",
+    "Retrocalcaneal bursitis",
+    "Insertional Achilles tendinopathy",
+    "Pre-ulcerative callus",
+    "Diabetic foot ulcer, superficial",
+    "Infected diabetic foot ulcer, deep",
+    "Diabetic foot osteomyelitis",
+    "Diabetic foot ulcer, deep",
+    "Infected diabetic foot ulcer",
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "cuboid_bone": {
+   "label": "Cuboid bone",
+   "layer": "bone",
+   "conditions": [
+    "Charcot neuroarthropathy, acute",
+    "Charcot neuroarthropathy, bones breaking up",
+    "Charcot neuroarthropathy with arch collapse",
+    "Rocker-bottom deformity",
+    "Charcot neuroarthropathy, chronic",
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "distal_phalanx_of_little_toe": {
+   "label": "Distal phalanx of little toe",
+   "layer": "bone",
+   "conditions": [
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "distal_phalanx_of_big_toe": {
+   "label": "Distal phalanx of big toe",
+   "layer": "bone",
+   "conditions": [
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "distal_phalanx_of_fourth_toe": {
+   "label": "Distal phalanx of fourth toe",
+   "layer": "bone",
+   "conditions": [
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "distal_phalanx_of_second_toe": {
+   "label": "Distal phalanx of second toe",
+   "layer": "bone",
+   "conditions": [
+    "Mallet toe",
+    "Hammer toe",
+    "Claw toe",
+    "Hammer toe with corn",
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "distal_phalanx_of_third_toe": {
+   "label": "Distal phalanx of third toe",
+   "layer": "bone",
+   "conditions": [
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "fibula": {
+   "label": "Fibula",
+   "layer": "bone",
+   "conditions": [
+    "Lateral malleolus fracture (Weber A)",
+    "Lateral malleolus fracture (Weber B)",
+    "Fibula fracture above the ankle joint (Weber C)",
+    "Bimalleolar fracture",
+    "Lateral malleolus fracture (Weber C)",
+    "Trimalleolar fracture",
+    "Ankle osteoarthritis, early",
+    "Ankle osteoarthritis, mild",
+    "Ankle osteoarthritis, moderate",
+    "Ankle osteoarthritis, severe",
+    "Ankle osteoarthritis",
+    "Post-traumatic ankle arthritis",
+    "Rheumatoid arthritis of ankle",
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "fifth_metatarsal_bone": {
+   "label": "Fifth metatarsal bone",
+   "layer": "bone",
+   "conditions": [
+    "Bunionette (tailor's bunion), mild",
+    "Bunionette (tailor's bunion), moderate",
+    "Bunionette (tailor's bunion), severe",
+    "Bunionette (tailor's bunion)",
+    "Fifth metatarsal bursitis",
+    "Pre-ulcerative callus",
+    "Diabetic foot ulcer, superficial",
+    "Infected diabetic foot ulcer, deep",
+    "Diabetic foot osteomyelitis",
+    "Diabetic foot ulcer, deep",
+    "Infected diabetic foot ulcer",
+    "Charcot neuroarthropathy, acute",
+    "Charcot neuroarthropathy, bones breaking up",
+    "Charcot neuroarthropathy with arch collapse",
+    "Rocker-bottom deformity",
+    "Charcot neuroarthropathy, chronic",
+    "Avulsion fracture, fifth metatarsal base (zone 1)",
+    "Jones fracture (zone 2)",
+    "Proximal shaft stress fracture (zone 3)",
+    "Spiral fracture, fifth metatarsal shaft",
+    "Lisfranc sprain",
+    "Lisfranc injury with small gap",
+    "Lisfranc injury with displacement",
+    "Lisfranc fracture-dislocation",
+    "Tarsometatarsal joint injury",
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "first_metatarsal_bone": {
+   "label": "First metatarsal bone",
+   "layer": "bone",
+   "conditions": [
+    "Hallux valgus, mild",
+    "Hallux valgus, moderate",
+    "Hallux valgus with second toe crossover",
+    "Hallux valgus",
+    "Hallux valgus with bursitis",
+    "Juvenile hallux valgus",
+    "Hallux limitus",
+    "Hallux rigidus, mild",
+    "Hallux rigidus, moderate",
+    "Hallux rigidus, severe",
+    "Hallux rigidus",
+    "First MTP joint osteoarthritis",
+    "Pre-ulcerative callus",
+    "Diabetic foot ulcer, superficial",
+    "Infected diabetic foot ulcer, deep",
+    "Diabetic foot osteomyelitis",
+    "Diabetic foot ulcer, deep",
+    "Infected diabetic foot ulcer",
+    "Charcot neuroarthropathy, acute",
+    "Charcot neuroarthropathy, bones breaking up",
+    "Charcot neuroarthropathy with arch collapse",
+    "Rocker-bottom deformity",
+    "Charcot neuroarthropathy, chronic",
+    "Lisfranc sprain",
+    "Lisfranc injury with small gap",
+    "Lisfranc injury with displacement",
+    "Lisfranc fracture-dislocation",
+    "Tarsometatarsal joint injury",
+    "Acute gout, first MTP joint",
+    "Intercritical gout",
+    "Recurrent gout with bone erosion",
+    "Chronic tophaceous gout",
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "fourth_metatarsal_bone": {
+   "label": "Fourth metatarsal bone",
+   "layer": "bone",
+   "conditions": [
+    "Charcot neuroarthropathy, acute",
+    "Charcot neuroarthropathy, bones breaking up",
+    "Charcot neuroarthropathy with arch collapse",
+    "Rocker-bottom deformity",
+    "Charcot neuroarthropathy, chronic",
+    "Lisfranc sprain",
+    "Lisfranc injury with small gap",
+    "Lisfranc injury with displacement",
+    "Lisfranc fracture-dislocation",
+    "Tarsometatarsal joint injury",
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "intermediate_cuneiform_bone": {
+   "label": "Intermediate cuneiform bone",
+   "layer": "bone",
+   "conditions": [
+    "Charcot neuroarthropathy, acute",
+    "Charcot neuroarthropathy, bones breaking up",
+    "Charcot neuroarthropathy with arch collapse",
+    "Rocker-bottom deformity",
+    "Charcot neuroarthropathy, chronic",
+    "Lisfranc sprain",
+    "Lisfranc injury with small gap",
+    "Lisfranc injury with displacement",
+    "Lisfranc fracture-dislocation",
+    "Tarsometatarsal joint injury",
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "lateral_cuneiform_bone": {
+   "label": "Lateral cuneiform bone",
+   "layer": "bone",
+   "conditions": [
+    "Charcot neuroarthropathy, acute",
+    "Charcot neuroarthropathy, bones breaking up",
+    "Charcot neuroarthropathy with arch collapse",
+    "Rocker-bottom deformity",
+    "Charcot neuroarthropathy, chronic",
+    "Lisfranc sprain",
+    "Lisfranc injury with small gap",
+    "Lisfranc injury with displacement",
+    "Lisfranc fracture-dislocation",
+    "Tarsometatarsal joint injury",
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "lateral_sesamoid_bone": {
+   "label": "Lateral sesamoid bone",
+   "layer": "bone",
+   "conditions": [
+    "Hallux valgus, mild",
+    "Hallux valgus, moderate",
+    "Hallux valgus with second toe crossover",
+    "Hallux valgus",
+    "Hallux valgus with bursitis",
+    "Juvenile hallux valgus",
+    "Pre-ulcerative callus",
+    "Diabetic foot ulcer, superficial",
+    "Infected diabetic foot ulcer, deep",
+    "Diabetic foot osteomyelitis",
+    "Diabetic foot ulcer, deep",
+    "Infected diabetic foot ulcer",
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "medial_cuneiform_bone": {
+   "label": "Medial cuneiform bone",
+   "layer": "bone",
+   "conditions": [
+    "Charcot neuroarthropathy, acute",
+    "Charcot neuroarthropathy, bones breaking up",
+    "Charcot neuroarthropathy with arch collapse",
+    "Rocker-bottom deformity",
+    "Charcot neuroarthropathy, chronic",
+    "Lisfranc sprain",
+    "Lisfranc injury with small gap",
+    "Lisfranc injury with displacement",
+    "Lisfranc fracture-dislocation",
+    "Tarsometatarsal joint injury",
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "medial_sesamoid_bone": {
+   "label": "Medial sesamoid bone",
+   "layer": "bone",
+   "conditions": [
+    "Hallux valgus, mild",
+    "Hallux valgus, moderate",
+    "Hallux valgus with second toe crossover",
+    "Hallux valgus",
+    "Hallux valgus with bursitis",
+    "Juvenile hallux valgus",
+    "Pre-ulcerative callus",
+    "Diabetic foot ulcer, superficial",
+    "Infected diabetic foot ulcer, deep",
+    "Diabetic foot osteomyelitis",
+    "Diabetic foot ulcer, deep",
+    "Infected diabetic foot ulcer",
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "middle_phalanx_of_little_toe": {
+   "label": "Middle phalanx of little toe",
+   "layer": "bone",
+   "conditions": [
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "middle_phalanx_of_fourth_toe": {
+   "label": "Middle phalanx of fourth toe",
+   "layer": "bone",
+   "conditions": [
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "middle_phalanx_of_second_toe": {
+   "label": "Middle phalanx of second toe",
+   "layer": "bone",
+   "conditions": [
+    "Mallet toe",
+    "Hammer toe",
+    "Claw toe",
+    "Hammer toe with corn",
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "middle_phalanx_of_third_toe": {
+   "label": "Middle phalanx of third toe",
+   "layer": "bone",
+   "conditions": [
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "navicular_bone": {
+   "label": "Navicular bone",
+   "layer": "bone",
+   "conditions": [
+    "Charcot neuroarthropathy, acute",
+    "Charcot neuroarthropathy, bones breaking up",
+    "Charcot neuroarthropathy with arch collapse",
+    "Rocker-bottom deformity",
+    "Charcot neuroarthropathy, chronic",
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "proximal_phalanx_of_little_toe": {
+   "label": "Proximal phalanx of little toe",
+   "layer": "bone",
+   "conditions": [
+    "Bunionette (tailor's bunion), mild",
+    "Bunionette (tailor's bunion), moderate",
+    "Bunionette (tailor's bunion), severe",
+    "Bunionette (tailor's bunion)",
+    "Fifth metatarsal bursitis",
+    "Callus (tyloma)",
+    "Hard corn (heloma durum)",
+    "Soft corn (heloma molle)",
+    "Fissured heel",
+    "Tinea pedis, interdigital",
+    "Tinea pedis, moccasin type",
+    "Tinea pedis, vesicular",
+    "Tinea pedis with bacterial infection",
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "proximal_phalanx_of_big_toe": {
+   "label": "Proximal phalanx of big toe",
+   "layer": "bone",
+   "conditions": [
+    "Hallux valgus, mild",
+    "Hallux valgus, moderate",
+    "Hallux valgus with second toe crossover",
+    "Hallux valgus",
+    "Hallux valgus with bursitis",
+    "Juvenile hallux valgus",
+    "Hallux limitus",
+    "Hallux rigidus, mild",
+    "Hallux rigidus, moderate",
+    "Hallux rigidus, severe",
+    "Hallux rigidus",
+    "First MTP joint osteoarthritis",
+    "Acute gout, first MTP joint",
+    "Intercritical gout",
+    "Recurrent gout with bone erosion",
+    "Chronic tophaceous gout",
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "proximal_phalanx_of_fourth_toe": {
+   "label": "Proximal phalanx of fourth toe",
+   "layer": "bone",
+   "conditions": [
+    "Bunionette (tailor's bunion), mild",
+    "Bunionette (tailor's bunion), moderate",
+    "Bunionette (tailor's bunion), severe",
+    "Bunionette (tailor's bunion)",
+    "Fifth metatarsal bursitis",
+    "Callus (tyloma)",
+    "Hard corn (heloma durum)",
+    "Soft corn (heloma molle)",
+    "Fissured heel",
+    "Tinea pedis, interdigital",
+    "Tinea pedis, moccasin type",
+    "Tinea pedis, vesicular",
+    "Tinea pedis with bacterial infection",
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "proximal_phalanx_of_second_toe": {
+   "label": "Proximal phalanx of second toe",
+   "layer": "bone",
+   "conditions": [
+    "Hallux valgus, mild",
+    "Hallux valgus, moderate",
+    "Hallux valgus with second toe crossover",
+    "Hallux valgus",
+    "Hallux valgus with bursitis",
+    "Juvenile hallux valgus",
+    "Mallet toe",
+    "Hammer toe",
+    "Claw toe",
+    "Hammer toe with corn",
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "proximal_phalanx_of_third_toe": {
+   "label": "Proximal phalanx of third toe",
+   "layer": "bone",
+   "conditions": [
+    "Hallux valgus, mild",
+    "Hallux valgus, moderate",
+    "Hallux valgus with second toe crossover",
+    "Hallux valgus",
+    "Hallux valgus with bursitis",
+    "Juvenile hallux valgus",
+    "Tinea pedis, interdigital",
+    "Tinea pedis, moccasin type",
+    "Tinea pedis, vesicular",
+    "Tinea pedis with bacterial infection",
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "second_metatarsal_bone": {
+   "label": "Second metatarsal bone",
+   "layer": "bone",
+   "conditions": [
+    "Pre-ulcerative callus",
+    "Diabetic foot ulcer, superficial",
+    "Infected diabetic foot ulcer, deep",
+    "Diabetic foot osteomyelitis",
+    "Diabetic foot ulcer, deep",
+    "Infected diabetic foot ulcer",
+    "Charcot neuroarthropathy, acute",
+    "Charcot neuroarthropathy, bones breaking up",
+    "Charcot neuroarthropathy with arch collapse",
+    "Rocker-bottom deformity",
+    "Charcot neuroarthropathy, chronic",
+    "Metatarsal stress reaction",
+    "Second metatarsal stress fracture",
+    "Second metatarsal fracture, complete",
+    "Second metatarsal stress fracture, healing",
+    "Healing stress fracture",
+    "Lisfranc sprain",
+    "Lisfranc injury with small gap",
+    "Lisfranc injury with displacement",
+    "Lisfranc fracture-dislocation",
+    "Tarsometatarsal joint injury",
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "talus": {
+   "label": "Talus",
+   "layer": "bone",
+   "conditions": [
+    "Achilles tendon rupture, partial",
+    "Achilles tendon rupture, complete",
+    "Achilles tendon rupture, complete, with gap",
+    "Achilles tendon repair, follow-up",
+    "Tibialis posterior tendinopathy",
+    "Tibialis posterior tendon dysfunction",
+    "Adult acquired flat foot, rigid",
+    "Adult acquired flat foot with ankle tilt",
+    "Adult acquired flat foot",
+    "Lateral ankle sprain, grade 1",
+    "Lateral ankle sprain, grade 2",
+    "Lateral ankle sprain, grade 3",
+    "Lateral ankle sprain, healing",
+    "Chronic ankle instability",
+    "Lateral malleolus fracture (Weber A)",
+    "Lateral malleolus fracture (Weber B)",
+    "Fibula fracture above the ankle joint (Weber C)",
+    "Bimalleolar fracture",
+    "Lateral malleolus fracture (Weber C)",
+    "Trimalleolar fracture",
+    "Ankle osteoarthritis, early",
+    "Ankle osteoarthritis, mild",
+    "Ankle osteoarthritis, moderate",
+    "Ankle osteoarthritis, severe",
+    "Ankle osteoarthritis",
+    "Post-traumatic ankle arthritis",
+    "Rheumatoid arthritis of ankle",
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "third_metatarsal_bone": {
+   "label": "Third metatarsal bone",
+   "layer": "bone",
+   "conditions": [
+    "Charcot neuroarthropathy, acute",
+    "Charcot neuroarthropathy, bones breaking up",
+    "Charcot neuroarthropathy with arch collapse",
+    "Rocker-bottom deformity",
+    "Charcot neuroarthropathy, chronic",
+    "Lisfranc sprain",
+    "Lisfranc injury with small gap",
+    "Lisfranc injury with displacement",
+    "Lisfranc fracture-dislocation",
+    "Tarsometatarsal joint injury",
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "tibia": {
+   "label": "Tibia",
+   "layer": "bone",
+   "conditions": [
+    "Tibialis posterior tendinopathy",
+    "Tibialis posterior tendon dysfunction",
+    "Adult acquired flat foot, rigid",
+    "Adult acquired flat foot with ankle tilt",
+    "Adult acquired flat foot",
+    "Lateral malleolus fracture (Weber A)",
+    "Lateral malleolus fracture (Weber B)",
+    "Fibula fracture above the ankle joint (Weber C)",
+    "Bimalleolar fracture",
+    "Lateral malleolus fracture (Weber C)",
+    "Trimalleolar fracture",
+    "Ankle osteoarthritis, early",
+    "Ankle osteoarthritis, mild",
+    "Ankle osteoarthritis, moderate",
+    "Ankle osteoarthritis, severe",
+    "Ankle osteoarthritis",
+    "Post-traumatic ankle arthritis",
+    "Rheumatoid arthritis of ankle",
+    "Fracture",
+    "Stress fracture",
+    "Osteoarthritis",
+    "Bone spur (osteophyte)",
+    "Osteomyelitis",
+    "Bone cyst or tumour"
+   ]
+  },
+  "subcutaneous_calcaneal_bursa": {
+   "label": "Subcutaneous calcaneal bursa",
+   "layer": "bursa",
+   "conditions": [
+    "Bursitis"
+   ]
+  },
+  "subtendinous_bursa_of_tibialis_anterior": {
+   "label": "Subtendinous bursa of tibialis anterior",
+   "layer": "bursa",
+   "conditions": [
+    "Bursitis"
+   ]
+  },
+  "subtendinous_calcaneal_bursa": {
+   "label": "Subtendinous calcaneal bursa",
+   "layer": "bursa",
+   "conditions": [
+    "Bursitis"
+   ]
+  },
+  "articular_capsule_of_interphalangeal_joint_of_great_toe": {
+   "label": "Articular capsule of interphalangeal joint of great toe",
+   "layer": "capsule",
+   "conditions": [
+    "Synovitis / effusion",
+    "Osteoarthritis",
+    "Rheumatoid arthritis",
+    "Gout",
+    "Septic arthritis"
+   ]
+  },
+  "articular_capsules_of_distal_interphalangeal_joints_of_foot": {
+   "label": "Articular capsules of distal interphalangeal joints of foot",
+   "layer": "capsule",
+   "conditions": [
+    "Synovitis / effusion",
+    "Osteoarthritis",
+    "Rheumatoid arthritis",
+    "Gout",
+    "Septic arthritis"
+   ]
+  },
+  "articular_capsules_of_metatarsophalangeal_joints": {
+   "label": "Articular capsules of metatarsophalangeal joints",
+   "layer": "capsule",
+   "conditions": [
+    "Acute gout, first MTP joint",
+    "Intercritical gout",
+    "Recurrent gout with bone erosion",
+    "Chronic tophaceous gout",
+    "Synovitis / effusion",
+    "Osteoarthritis",
+    "Rheumatoid arthritis",
+    "Gout",
+    "Septic arthritis"
+   ]
+  },
+  "articular_capsules_of_proximal_interphalangeal_joints_of_foot": {
+   "label": "Articular capsules of proximal interphalangeal joints of foot",
+   "layer": "capsule",
+   "conditions": [
+    "Synovitis / effusion",
+    "Osteoarthritis",
+    "Rheumatoid arthritis",
+    "Gout",
+    "Septic arthritis"
+   ]
+  },
+  "anterior_talocalcaneal_ligament": {
+   "label": "Anterior talocalcaneal ligament",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "anterior_talofibular_ligament": {
+   "label": "Anterior talofibular ligament",
+   "layer": "joint",
+   "conditions": [
+    "Lateral ankle sprain, grade 1",
+    "Lateral ankle sprain, grade 2",
+    "Lateral ankle sprain, grade 3",
+    "Lateral ankle sprain, healing",
+    "Chronic ankle instability",
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "anterior_tibiofibular_ligament": {
+   "label": "Anterior tibiofibular ligament",
+   "layer": "joint",
+   "conditions": [
+    "Lateral malleolus fracture (Weber A)",
+    "Lateral malleolus fracture (Weber B)",
+    "Fibula fracture above the ankle joint (Weber C)",
+    "Bimalleolar fracture",
+    "Lateral malleolus fracture (Weber C)",
+    "Trimalleolar fracture",
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "calcaneocuboid_ligament": {
+   "label": "Calcaneocuboid ligament",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "calcaneofibular_ligament": {
+   "label": "Calcaneofibular ligament",
+   "layer": "joint",
+   "conditions": [
+    "Lateral ankle sprain, grade 1",
+    "Lateral ankle sprain, grade 2",
+    "Lateral ankle sprain, grade 3",
+    "Lateral ankle sprain, healing",
+    "Chronic ankle instability",
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "calcaneonavicular_ligament": {
+   "label": "Calcaneonavicular ligament",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "collateral_interphalangeal_ligaments_of_foot": {
+   "label": "Collateral interphalangeal ligaments of foot",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "collateral_metatarsophalangeal_ligaments": {
+   "label": "Collateral metatarsophalangeal ligaments",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "cuneocuboid_interosseous_ligament": {
+   "label": "Cuneocuboid interosseous ligament",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "cuneometatarsal_interosseous_ligaments": {
+   "label": "Cuneometatarsal interosseous ligaments",
+   "layer": "joint",
+   "conditions": [
+    "Lisfranc sprain",
+    "Lisfranc injury with small gap",
+    "Lisfranc injury with displacement",
+    "Lisfranc fracture-dislocation",
+    "Tarsometatarsal joint injury",
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "deep_transverse_metatarsal_ligament": {
+   "label": "Deep transverse metatarsal ligament",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "dorsal_calcaneocuboid_ligament": {
+   "label": "Dorsal calcaneocuboid ligament",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "dorsal_cuboideonavicular_ligament": {
+   "label": "Dorsal cuboideonavicular ligament",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "dorsal_cuneocuboid_ligament": {
+   "label": "Dorsal cuneocuboid ligament",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "dorsal_cuneonavicular_ligaments": {
+   "label": "Dorsal cuneonavicular ligaments",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "dorsal_intercuneiform_ligaments": {
+   "label": "Dorsal intercuneiform ligaments",
+   "layer": "joint",
+   "conditions": [
+    "Charcot neuroarthropathy, acute",
+    "Charcot neuroarthropathy, bones breaking up",
+    "Charcot neuroarthropathy with arch collapse",
+    "Rocker-bottom deformity",
+    "Charcot neuroarthropathy, chronic",
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "dorsal_metatarsal_ligaments": {
+   "label": "Dorsal metatarsal ligaments",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "dorsal_tarsometatarsal_ligaments": {
+   "label": "Dorsal tarsometatarsal ligaments",
+   "layer": "joint",
+   "conditions": [
+    "Lisfranc sprain",
+    "Lisfranc injury with small gap",
+    "Lisfranc injury with displacement",
+    "Lisfranc fracture-dislocation",
+    "Tarsometatarsal joint injury",
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "intercuneiform_interosseous_ligaments": {
+   "label": "Intercuneiform interosseous ligaments",
+   "layer": "joint",
+   "conditions": [
+    "Charcot neuroarthropathy, acute",
+    "Charcot neuroarthropathy, bones breaking up",
+    "Charcot neuroarthropathy with arch collapse",
+    "Rocker-bottom deformity",
+    "Charcot neuroarthropathy, chronic",
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "interosseous_membrane_of_leg": {
+   "label": "Interosseous membrane of leg",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "intersesamoid_ligament": {
+   "label": "Intersesamoid ligament",
+   "layer": "joint",
+   "conditions": [
+    "Pre-ulcerative callus",
+    "Diabetic foot ulcer, superficial",
+    "Infected diabetic foot ulcer, deep",
+    "Diabetic foot osteomyelitis",
+    "Diabetic foot ulcer, deep",
+    "Infected diabetic foot ulcer",
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "lateral_talocalcaneal_ligament": {
+   "label": "Lateral talocalcaneal ligament",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "long_plantar_ligament": {
+   "label": "Long plantar ligament",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "medial_talocalcaneal_ligament": {
+   "label": "Medial talocalcaneal ligament",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "metatarsal_interosseous_ligaments": {
+   "label": "Metatarsal interosseous ligaments",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "plantar_calcaneocuboid_ligament": {
+   "label": "Plantar calcaneocuboid ligament",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "plantar_calcaneonavicular_ligament": {
+   "label": "Plantar calcaneonavicular ligament",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "plantar_cuboideonavicular_ligament": {
+   "label": "Plantar cuboideonavicular ligament",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "plantar_cuneocuboid_ligament": {
+   "label": "Plantar cuneocuboid ligament",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "plantar_cuneonavicular_ligaments": {
+   "label": "Plantar cuneonavicular ligaments",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "plantar_intercuneiform_ligaments": {
+   "label": "Plantar intercuneiform ligaments",
+   "layer": "joint",
+   "conditions": [
+    "Charcot neuroarthropathy, acute",
+    "Charcot neuroarthropathy, bones breaking up",
+    "Charcot neuroarthropathy with arch collapse",
+    "Rocker-bottom deformity",
+    "Charcot neuroarthropathy, chronic",
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "plantar_interphalangeal_ligaments": {
+   "label": "Plantar interphalangeal ligaments",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "plantar_metatarsal_ligaments": {
+   "label": "Plantar metatarsal ligaments",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "plantar_metatarsophalangeal_ligaments": {
+   "label": "Plantar metatarsophalangeal ligaments",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "plantar_tarsometatarsal_ligaments": {
+   "label": "Plantar tarsometatarsal ligaments",
+   "layer": "joint",
+   "conditions": [
+    "Lisfranc sprain",
+    "Lisfranc injury with small gap",
+    "Lisfranc injury with displacement",
+    "Lisfranc fracture-dislocation",
+    "Tarsometatarsal joint injury",
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "posterior_talocalcaneal_ligament": {
+   "label": "Posterior talocalcaneal ligament",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "posterior_talofibular_ligament": {
+   "label": "Posterior talofibular ligament",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "posterior_tibiofibular_ligament": {
+   "label": "Posterior tibiofibular ligament",
+   "layer": "joint",
+   "conditions": [
+    "Lateral malleolus fracture (Weber A)",
+    "Lateral malleolus fracture (Weber B)",
+    "Fibula fracture above the ankle joint (Weber C)",
+    "Bimalleolar fracture",
+    "Lateral malleolus fracture (Weber C)",
+    "Trimalleolar fracture",
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "posterior_tibiotalar_ligament": {
+   "label": "Posterior tibiotalar ligament",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "talocalcaneal_interosseous_ligament": {
+   "label": "Talocalcaneal interosseous ligament",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "talonavicular_ligament": {
+   "label": "Talonavicular ligament",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "tibiocalcaneal_ligament": {
+   "label": "Tibiocalcaneal ligament",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "tibionavicular_ligament": {
+   "label": "Tibionavicular ligament",
+   "layer": "joint",
+   "conditions": [
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "transverse_tibiofibular_ligament": {
+   "label": "Transverse tibiofibular ligament",
+   "layer": "joint",
+   "conditions": [
+    "Lateral malleolus fracture (Weber A)",
+    "Lateral malleolus fracture (Weber B)",
+    "Fibula fracture above the ankle joint (Weber C)",
+    "Bimalleolar fracture",
+    "Lateral malleolus fracture (Weber C)",
+    "Trimalleolar fracture",
+    "Ligament sprain",
+    "Ligament tear",
+    "Ligament laxity"
+   ]
+  },
+  "opponens_digiti_minimi_muscle_of_foot": {
+   "label": "(Opponens digiti minimi muscle of foot)",
+   "layer": "muscle",
+   "conditions": [
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "abductor_digiti_minimi_of_foot": {
+   "label": "Abductor digiti minimi of foot",
+   "layer": "muscle",
+   "conditions": [
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "abductor_hallucis": {
+   "label": "Abductor hallucis",
+   "layer": "muscle",
+   "conditions": [
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "dorsal_interossei_muscles_of_foot": {
+   "label": "Dorsal interossei muscles of foot",
+   "layer": "muscle",
+   "conditions": [
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "extensor_digitorum_brevis": {
+   "label": "Extensor digitorum brevis",
+   "layer": "muscle",
+   "conditions": [
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "extensor_digitorum_longus": {
+   "label": "Extensor digitorum longus",
+   "layer": "muscle",
+   "conditions": [
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "extensor_hallucis_brevis": {
+   "label": "Extensor hallucis brevis",
+   "layer": "muscle",
+   "conditions": [
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "extensor_hallucis_longus": {
+   "label": "Extensor hallucis longus",
+   "layer": "muscle",
+   "conditions": [
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "fibularis_brevis_muscle": {
+   "label": "Fibularis brevis muscle",
+   "layer": "muscle",
+   "conditions": [
+    "Lateral malleolus fracture (Weber A)",
+    "Lateral malleolus fracture (Weber B)",
+    "Fibula fracture above the ankle joint (Weber C)",
+    "Bimalleolar fracture",
+    "Lateral malleolus fracture (Weber C)",
+    "Trimalleolar fracture",
+    "Ankle osteoarthritis, early",
+    "Ankle osteoarthritis, mild",
+    "Ankle osteoarthritis, moderate",
+    "Ankle osteoarthritis, severe",
+    "Ankle osteoarthritis",
+    "Post-traumatic ankle arthritis",
+    "Rheumatoid arthritis of ankle",
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "fibularis_longus_muscle": {
+   "label": "Fibularis longus muscle",
+   "layer": "muscle",
+   "conditions": [
+    "Lateral malleolus fracture (Weber A)",
+    "Lateral malleolus fracture (Weber B)",
+    "Fibula fracture above the ankle joint (Weber C)",
+    "Bimalleolar fracture",
+    "Lateral malleolus fracture (Weber C)",
+    "Trimalleolar fracture",
+    "Ankle osteoarthritis, early",
+    "Ankle osteoarthritis, mild",
+    "Ankle osteoarthritis, moderate",
+    "Ankle osteoarthritis, severe",
+    "Ankle osteoarthritis",
+    "Post-traumatic ankle arthritis",
+    "Rheumatoid arthritis of ankle",
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "fibularis_tertius_muscle": {
+   "label": "Fibularis tertius muscle",
+   "layer": "muscle",
+   "conditions": [
+    "Lateral malleolus fracture (Weber A)",
+    "Lateral malleolus fracture (Weber B)",
+    "Fibula fracture above the ankle joint (Weber C)",
+    "Bimalleolar fracture",
+    "Lateral malleolus fracture (Weber C)",
+    "Trimalleolar fracture",
+    "Ankle osteoarthritis, early",
+    "Ankle osteoarthritis, mild",
+    "Ankle osteoarthritis, moderate",
+    "Ankle osteoarthritis, severe",
+    "Ankle osteoarthritis",
+    "Post-traumatic ankle arthritis",
+    "Rheumatoid arthritis of ankle",
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "flexor_digiti_minimi_of_foot": {
+   "label": "Flexor digiti minimi of foot",
+   "layer": "muscle",
+   "conditions": [
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "flexor_digitorum_brevis": {
+   "label": "Flexor digitorum brevis",
+   "layer": "muscle",
+   "conditions": [
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "flexor_digitorum_longus": {
+   "label": "Flexor digitorum longus",
+   "layer": "muscle",
+   "conditions": [
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "flexor_hallucis_longus": {
+   "label": "Flexor hallucis longus",
+   "layer": "muscle",
+   "conditions": [
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "lateral_head_of_flexor_hallucis_brevis": {
+   "label": "Lateral head of flexor hallucis brevis",
+   "layer": "muscle",
+   "conditions": [
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "lumbrical_muscles_of_foot": {
+   "label": "Lumbrical muscles of foot",
+   "layer": "muscle",
+   "conditions": [
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "medial_head_of_flexor_hallucis_brevis": {
+   "label": "Medial head of flexor hallucis brevis",
+   "layer": "muscle",
+   "conditions": [
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "oblique_head_of_adductor_hallucis": {
+   "label": "Oblique head of adductor hallucis",
+   "layer": "muscle",
+   "conditions": [
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "plantar_interossei_muscles": {
+   "label": "Plantar interossei muscles",
+   "layer": "muscle",
+   "conditions": [
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "plantaris_muscle": {
+   "label": "Plantaris muscle",
+   "layer": "muscle",
+   "conditions": [
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "quadratus_plantae_muscle": {
+   "label": "Quadratus plantae muscle",
+   "layer": "muscle",
+   "conditions": [
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "soleus_muscle": {
+   "label": "Soleus muscle",
+   "layer": "muscle",
+   "conditions": [
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "tibialis_anterior_muscle": {
+   "label": "Tibialis anterior muscle",
+   "layer": "muscle",
+   "conditions": [
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "tibialis_posterior_muscle": {
+   "label": "Tibialis posterior muscle",
+   "layer": "muscle",
+   "conditions": [
+    "Pes planus, mild",
+    "Pes planus",
+    "Pes planus, severe",
+    "Pes planus, flexible",
+    "Pes planus, rigid",
+    "Adult acquired flat foot",
+    "Tibialis posterior tendon dysfunction",
+    "Tibialis posterior tendinopathy",
+    "Adult acquired flat foot, rigid",
+    "Adult acquired flat foot with ankle tilt",
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "transverse_head_of_adductor_hallucis": {
+   "label": "Transverse head of adductor hallucis",
+   "layer": "muscle",
+   "conditions": [
+    "Muscle strain",
+    "Muscle atrophy",
+    "Compartment syndrome"
+   ]
+  },
+  "toenail_1": {
+   "label": "Toenail 1",
+   "layer": "nail",
+   "conditions": [
+    "Peripheral arterial disease",
+    "Peripheral arterial disease, reduced blood flow",
+    "Arterial ulcer of toe",
+    "Dry gangrene of toe",
+    "Critical limb-threatening ischaemia",
+    "Arterial ulcer",
+    "Ingrown toenail (onychocryptosis)",
+    "Infected ingrown toenail",
+    "Ingrown toenail with granulation tissue",
+    "Partial nail avulsion, follow-up",
+    "Paronychia",
+    "Onychomycosis, distal",
+    "Onychomycosis, total dystrophic",
+    "Onychomycosis, several nails",
+    "Nail psoriasis (to exclude)",
+    "Traumatic nail change",
+    "Onychomycosis",
+    "Nail injury / subungual haematoma",
+    "Pigmented nail band to review"
+   ]
+  },
+  "toenail_2": {
+   "label": "Toenail 2",
+   "layer": "nail",
+   "conditions": [
+    "Onychomycosis, distal",
+    "Onychomycosis, total dystrophic",
+    "Onychomycosis, several nails",
+    "Nail psoriasis (to exclude)",
+    "Traumatic nail change",
+    "Onychomycosis",
+    "Ingrown toenail (onychocryptosis)",
+    "Nail injury / subungual haematoma",
+    "Pigmented nail band to review"
+   ]
+  },
+  "toenail_3": {
+   "label": "Toenail 3",
+   "layer": "nail",
+   "conditions": [
+    "Onychomycosis, distal",
+    "Onychomycosis, total dystrophic",
+    "Onychomycosis, several nails",
+    "Nail psoriasis (to exclude)",
+    "Traumatic nail change",
+    "Onychomycosis",
+    "Ingrown toenail (onychocryptosis)",
+    "Nail injury / subungual haematoma",
+    "Pigmented nail band to review"
+   ]
+  },
+  "toenail_4": {
+   "label": "Toenail 4",
+   "layer": "nail",
+   "conditions": [
+    "Onychomycosis, distal",
+    "Onychomycosis, total dystrophic",
+    "Onychomycosis, several nails",
+    "Nail psoriasis (to exclude)",
+    "Traumatic nail change",
+    "Onychomycosis",
+    "Ingrown toenail (onychocryptosis)",
+    "Nail injury / subungual haematoma",
+    "Pigmented nail band to review"
+   ]
+  },
+  "toenail_5": {
+   "label": "Toenail 5",
+   "layer": "nail",
+   "conditions": [
+    "Onychomycosis, distal",
+    "Onychomycosis, total dystrophic",
+    "Onychomycosis, several nails",
+    "Nail psoriasis (to exclude)",
+    "Traumatic nail change",
+    "Onychomycosis",
+    "Ingrown toenail (onychocryptosis)",
+    "Nail injury / subungual haematoma",
+    "Pigmented nail band to review"
+   ]
+  },
+  "common_plantar_digital_branches_of_lateral_plantar_nerve": {
+   "label": "Common plantar digital branches of lateral plantar nerve",
+   "layer": "nerve",
+   "conditions": [
+    "Tarsal tunnel syndrome, mild",
+    "Tarsal tunnel syndrome",
+    "Tarsal tunnel syndrome from a ganglion",
+    "Tarsal tunnel syndrome, long-standing",
+    "Tibial nerve entrapment",
+    "Ganglion in the tarsal tunnel",
+    "Nerve entrapment",
+    "Neuropathy",
+    "Neuroma",
+    "Nerve injury"
+   ]
+  },
+  "common_plantar_digital_branches_of_medial_plantar_nerve": {
+   "label": "Common plantar digital branches of medial plantar nerve",
+   "layer": "nerve",
+   "conditions": [
+    "Tarsal tunnel syndrome, mild",
+    "Tarsal tunnel syndrome",
+    "Tarsal tunnel syndrome from a ganglion",
+    "Tarsal tunnel syndrome, long-standing",
+    "Tibial nerve entrapment",
+    "Ganglion in the tarsal tunnel",
+    "Nerve entrapment",
+    "Neuropathy",
+    "Neuroma",
+    "Nerve injury"
+   ]
+  },
+  "deep_fibular_nerve": {
+   "label": "Deep fibular nerve",
+   "layer": "nerve",
+   "conditions": [
+    "Nerve entrapment",
+    "Neuropathy",
+    "Neuroma",
+    "Nerve injury"
+   ]
+  },
+  "dorsal_digital_branches_of_deep_fibular_nerve": {
+   "label": "Dorsal digital branches of deep fibular nerve",
+   "layer": "nerve",
+   "conditions": [
+    "Nerve entrapment",
+    "Neuropathy",
+    "Neuroma",
+    "Nerve injury"
+   ]
+  },
+  "dorsal_digital_branches_of_superficial_fibular_nerve": {
+   "label": "Dorsal digital branches of superficial fibular nerve",
+   "layer": "nerve",
+   "conditions": [
+    "Nerve entrapment",
+    "Neuropathy",
+    "Neuroma",
+    "Nerve injury"
+   ]
+  },
+  "intermediate_dorsal_cutaneous_nerve_of_foot": {
+   "label": "Intermediate dorsal cutaneous nerve of foot",
+   "layer": "nerve",
+   "conditions": [
+    "Nerve entrapment",
+    "Neuropathy",
+    "Neuroma",
+    "Nerve injury"
+   ]
+  },
+  "lateral_plantar_nerve": {
+   "label": "Lateral plantar nerve",
+   "layer": "nerve",
+   "conditions": [
+    "Tarsal tunnel syndrome, mild",
+    "Tarsal tunnel syndrome",
+    "Tarsal tunnel syndrome from a ganglion",
+    "Tarsal tunnel syndrome, long-standing",
+    "Tibial nerve entrapment",
+    "Ganglion in the tarsal tunnel",
+    "Nerve entrapment",
+    "Neuropathy",
+    "Neuroma",
+    "Nerve injury"
+   ]
+  },
+  "medial_dorsal_cutaneous_nerve_of_foot": {
+   "label": "Medial dorsal cutaneous nerve of foot",
+   "layer": "nerve",
+   "conditions": [
+    "Nerve entrapment",
+    "Neuropathy",
+    "Neuroma",
+    "Nerve injury"
+   ]
+  },
+  "medial_plantar_nerve": {
+   "label": "Medial plantar nerve",
+   "layer": "nerve",
+   "conditions": [
+    "Tarsal tunnel syndrome, mild",
+    "Tarsal tunnel syndrome",
+    "Tarsal tunnel syndrome from a ganglion",
+    "Tarsal tunnel syndrome, long-standing",
+    "Tibial nerve entrapment",
+    "Ganglion in the tarsal tunnel",
+    "Nerve entrapment",
+    "Neuropathy",
+    "Neuroma",
+    "Nerve injury"
+   ]
+  },
+  "muscular_branches_of_deep_fibular_nerve": {
+   "label": "Muscular branches of deep fibular nerve",
+   "layer": "nerve",
+   "conditions": [
+    "Nerve entrapment",
+    "Neuropathy",
+    "Neuroma",
+    "Nerve injury"
+   ]
+  },
+  "proper_plantar_digital_branches_of_lateral_plantar_nerve": {
+   "label": "Proper plantar digital branches of lateral plantar nerve",
+   "layer": "nerve",
+   "conditions": [
+    "Tarsal tunnel syndrome, mild",
+    "Tarsal tunnel syndrome",
+    "Tarsal tunnel syndrome from a ganglion",
+    "Tarsal tunnel syndrome, long-standing",
+    "Tibial nerve entrapment",
+    "Ganglion in the tarsal tunnel",
+    "Nerve entrapment",
+    "Neuropathy",
+    "Neuroma",
+    "Nerve injury"
+   ]
+  },
+  "proper_plantar_digital_branches_of_medial_plantar_nerve": {
+   "label": "Proper plantar digital branches of medial plantar nerve",
+   "layer": "nerve",
+   "conditions": [
+    "Tarsal tunnel syndrome, mild",
+    "Tarsal tunnel syndrome",
+    "Tarsal tunnel syndrome from a ganglion",
+    "Tarsal tunnel syndrome, long-standing",
+    "Tibial nerve entrapment",
+    "Ganglion in the tarsal tunnel",
+    "Nerve entrapment",
+    "Neuropathy",
+    "Neuroma",
+    "Nerve injury"
+   ]
+  },
+  "superficial_fibular_nerve": {
+   "label": "Superficial fibular nerve",
+   "layer": "nerve",
+   "conditions": [
+    "Nerve entrapment",
+    "Neuropathy",
+    "Neuroma",
+    "Nerve injury"
+   ]
+  },
+  "sural_nerve": {
+   "label": "Sural nerve",
+   "layer": "nerve",
+   "conditions": [
+    "Nerve entrapment",
+    "Neuropathy",
+    "Neuroma",
+    "Nerve injury"
+   ]
+  },
+  "tibial_nerve": {
+   "label": "Tibial nerve",
+   "layer": "nerve",
+   "conditions": [
+    "Tarsal tunnel syndrome, mild",
+    "Tarsal tunnel syndrome",
+    "Tarsal tunnel syndrome from a ganglion",
+    "Tarsal tunnel syndrome, long-standing",
+    "Tibial nerve entrapment",
+    "Ganglion in the tarsal tunnel",
+    "Nerve entrapment",
+    "Neuropathy",
+    "Neuroma",
+    "Nerve injury"
+   ]
+  },
+  "skin": {
+   "label": "Skin",
+   "layer": "skin",
+   "conditions": [
+    "Pre-ulcerative callus",
+    "Diabetic foot ulcer, superficial",
+    "Infected diabetic foot ulcer, deep",
+    "Diabetic foot osteomyelitis",
+    "Diabetic foot ulcer, deep",
+    "Infected diabetic foot ulcer",
+    "Web space infection",
+    "Cellulitis of foot",
+    "Foot abscess",
+    "Severe foot infection, possible necrotising infection",
+    "Necrotising soft tissue infection",
+    "Ingrown toenail (onychocryptosis)",
+    "Infected ingrown toenail",
+    "Ingrown toenail with granulation tissue",
+    "Partial nail avulsion, follow-up",
+    "Paronychia",
+    "Onychomycosis, distal",
+    "Onychomycosis, total dystrophic",
+    "Onychomycosis, several nails",
+    "Nail psoriasis (to exclude)",
+    "Traumatic nail change",
+    "Callus (tyloma)",
+    "Hard corn (heloma durum)",
+    "Soft corn (heloma molle)",
+    "Fissured heel",
+    "Plantar wart",
+    "Plantar warts, multiple",
+    "Mosaic plantar warts",
+    "Plantar wart, clearing after treatment",
+    "Corn (to exclude)",
+    "Tinea pedis, interdigital",
+    "Tinea pedis, moccasin type",
+    "Tinea pedis, vesicular",
+    "Tinea pedis with bacterial infection",
+    "Wound / ulcer",
+    "Callus",
+    "Cellulitis",
+    "Swelling / oedema",
+    "Skin lesion to review",
+    "Burn",
+    "Scar"
+   ]
+  },
+  "achilles_tendon": {
+   "label": "Achilles tendon",
+   "layer": "tendon",
+   "conditions": [
+    "Achilles tendinopathy, early",
+    "Achilles tendinopathy, mid-portion",
+    "Achilles tendinopathy, mid-portion, degenerative",
+    "Achilles tendon partial tear",
+    "Achilles tendinopathy, insertional",
+    "Achilles paratendinitis",
+    "Achilles tendon rupture, partial",
+    "Achilles tendon rupture, complete",
+    "Achilles tendon rupture, complete, with gap",
+    "Achilles tendon repair, follow-up",
+    "Haglund's deformity",
+    "Haglund's deformity with early bursitis",
+    "Retrocalcaneal bursitis",
+    "Insertional Achilles tendinopathy",
+    "Tendinopathy",
+    "Tenosynovitis",
+    "Partial tendon tear",
+    "Complete tendon tear"
+   ]
+  },
+  "common_tendon_sheath_of_fibularis_muscles": {
+   "label": "Common tendon sheath of fibularis muscles",
+   "layer": "tendon",
+   "conditions": [
+    "Tendinopathy",
+    "Tenosynovitis",
+    "Partial tendon tear",
+    "Complete tendon tear"
+   ]
+  },
+  "flexor_retinaculum_of_ankle": {
+   "label": "Flexor retinaculum of ankle",
+   "layer": "tendon",
+   "conditions": [
+    "Tendinopathy",
+    "Tenosynovitis",
+    "Partial tendon tear",
+    "Complete tendon tear"
+   ]
+  },
+  "inferior_extensor_retinaculum_of_ankle": {
+   "label": "Inferior extensor retinaculum of ankle",
+   "layer": "tendon",
+   "conditions": [
+    "Tendinopathy",
+    "Tenosynovitis",
+    "Partial tendon tear",
+    "Complete tendon tear"
+   ]
+  },
+  "inferior_fibular_retinaculum": {
+   "label": "Inferior fibular retinaculum",
+   "layer": "tendon",
+   "conditions": [
+    "Tendinopathy",
+    "Tenosynovitis",
+    "Partial tendon tear",
+    "Complete tendon tear"
+   ]
+  },
+  "plantar_fascia": {
+   "label": "Plantar fascia",
+   "layer": "tendon",
+   "conditions": [
+    "Plantar fasciitis",
+    "Plantar fasciitis with heel spur",
+    "Plantar fascia partial tear",
+    "Heel pain",
+    "Tendinopathy",
+    "Tenosynovitis",
+    "Partial tendon tear",
+    "Complete tendon tear"
+   ]
+  },
+  "plantar_tendon_sheath_of_fibularis_longus_muscle": {
+   "label": "Plantar tendon sheath of fibularis longus muscle",
+   "layer": "tendon",
+   "conditions": [
+    "Tendinopathy",
+    "Tenosynovitis",
+    "Partial tendon tear",
+    "Complete tendon tear"
+   ]
+  },
+  "superior_extensor_retinaculum_of_ankle": {
+   "label": "Superior extensor retinaculum of ankle",
+   "layer": "tendon",
+   "conditions": [
+    "Tendinopathy",
+    "Tenosynovitis",
+    "Partial tendon tear",
+    "Complete tendon tear"
+   ]
+  },
+  "superior_fibular_retinaculum": {
+   "label": "Superior fibular retinaculum",
+   "layer": "tendon",
+   "conditions": [
+    "Tendinopathy",
+    "Tenosynovitis",
+    "Partial tendon tear",
+    "Complete tendon tear"
+   ]
+  },
+  "tendon_of_extensor_digitorum_longus": {
+   "label": "Tendon of extensor digitorum longus",
+   "layer": "tendon",
+   "conditions": [
+    "Tendinopathy",
+    "Tenosynovitis",
+    "Partial tendon tear",
+    "Complete tendon tear"
+   ]
+  },
+  "tendon_sheath_of_extensor_digitorum_longus": {
+   "label": "Tendon sheath of extensor digitorum longus",
+   "layer": "tendon",
+   "conditions": [
+    "Tendinopathy",
+    "Tenosynovitis",
+    "Partial tendon tear",
+    "Complete tendon tear"
+   ]
+  },
+  "tendon_sheath_of_extensor_hallucis_longus": {
+   "label": "Tendon sheath of extensor hallucis longus",
+   "layer": "tendon",
+   "conditions": [
+    "Tendinopathy",
+    "Tenosynovitis",
+    "Partial tendon tear",
+    "Complete tendon tear"
+   ]
+  },
+  "tendon_sheath_of_flexor_digitorum_longus": {
+   "label": "Tendon sheath of flexor digitorum longus",
+   "layer": "tendon",
+   "conditions": [
+    "Tendinopathy",
+    "Tenosynovitis",
+    "Partial tendon tear",
+    "Complete tendon tear"
+   ]
+  },
+  "tendon_sheath_of_flexor_hallucis_longus": {
+   "label": "Tendon sheath of flexor hallucis longus",
+   "layer": "tendon",
+   "conditions": [
+    "Tendinopathy",
+    "Tenosynovitis",
+    "Partial tendon tear",
+    "Complete tendon tear"
+   ]
+  },
+  "tendon_sheath_of_tibialis_anterior": {
+   "label": "Tendon sheath of tibialis anterior",
+   "layer": "tendon",
+   "conditions": [
+    "Tendinopathy",
+    "Tenosynovitis",
+    "Partial tendon tear",
+    "Complete tendon tear"
+   ]
+  },
+  "tendon_sheath_of_tibialis_posterior_muscle": {
+   "label": "Tendon sheath of tibialis posterior muscle",
+   "layer": "tendon",
+   "conditions": [
+    "Tendinopathy",
+    "Tenosynovitis",
+    "Partial tendon tear",
+    "Complete tendon tear"
+   ]
+  },
+  "anterior_tibial_artery": {
+   "label": "Anterior tibial artery",
+   "layer": "vessel",
+   "conditions": [
+    "Peripheral arterial disease",
+    "Absent or weak pulse",
+    "Arterial occlusion"
+   ]
+  },
+  "anterior_tibial_veins": {
+   "label": "Anterior tibial veins",
+   "layer": "vessel",
+   "conditions": [
+    "Varicose vein",
+    "Deep vein thrombosis",
+    "Superficial thrombophlebitis",
+    "Venous insufficiency"
+   ]
+  },
+  "arcuate_artery": {
+   "label": "Arcuate artery",
+   "layer": "vessel",
+   "conditions": [
+    "Peripheral arterial disease",
+    "Absent or weak pulse",
+    "Arterial occlusion"
+   ]
+  },
+  "calcaneal_branches_of_fibular_artery": {
+   "label": "Calcaneal branches of fibular artery",
+   "layer": "vessel",
+   "conditions": [
+    "Peripheral arterial disease",
+    "Absent or weak pulse",
+    "Arterial occlusion"
+   ]
+  },
+  "calcaneal_branches_of_posterior_tibial_artery": {
+   "label": "Calcaneal branches of posterior tibial artery",
+   "layer": "vessel",
+   "conditions": [
+    "Peripheral arterial disease",
+    "Absent or weak pulse",
+    "Arterial occlusion"
+   ]
+  },
+  "common_plantar_digital_arteries": {
+   "label": "Common plantar digital arteries",
+   "layer": "vessel",
+   "conditions": [
+    "Peripheral arterial disease",
+    "Absent or weak pulse",
+    "Arterial occlusion"
+   ]
+  },
+  "deep_plantar_artery": {
+   "label": "Deep plantar artery",
+   "layer": "vessel",
+   "conditions": [
+    "Peripheral arterial disease",
+    "Absent or weak pulse",
+    "Arterial occlusion"
+   ]
+  },
+  "dorsal_digital_arteries_of_foot": {
+   "label": "Dorsal digital arteries of foot",
+   "layer": "vessel",
+   "conditions": [
+    "Peripheral arterial disease",
+    "Absent or weak pulse",
+    "Arterial occlusion"
+   ]
+  },
+  "dorsal_digital_veins_of_foot": {
+   "label": "Dorsal digital veins of foot",
+   "layer": "vessel",
+   "conditions": [
+    "Varicose vein",
+    "Deep vein thrombosis",
+    "Superficial thrombophlebitis",
+    "Venous insufficiency"
+   ]
+  },
+  "dorsal_metatarsal_arteries": {
+   "label": "Dorsal metatarsal arteries",
+   "layer": "vessel",
+   "conditions": [
+    "Peripheral arterial disease",
+    "Absent or weak pulse",
+    "Arterial occlusion"
+   ]
+  },
+  "dorsal_metatarsal_veins": {
+   "label": "Dorsal metatarsal veins",
+   "layer": "vessel",
+   "conditions": [
+    "Varicose vein",
+    "Deep vein thrombosis",
+    "Superficial thrombophlebitis",
+    "Venous insufficiency"
+   ]
+  },
+  "dorsal_venous_arch_of_foot": {
+   "label": "Dorsal venous arch of foot",
+   "layer": "vessel",
+   "conditions": [
+    "Varicose vein",
+    "Deep vein thrombosis",
+    "Superficial thrombophlebitis",
+    "Venous insufficiency"
+   ]
+  },
+  "dorsalis_pedis_artery": {
+   "label": "Dorsalis pedis artery",
+   "layer": "vessel",
+   "conditions": [
+    "Peripheral arterial disease",
+    "Absent or weak pulse",
+    "Arterial occlusion"
+   ]
+  },
+  "fibular_artery": {
+   "label": "Fibular artery",
+   "layer": "vessel",
+   "conditions": [
+    "Lateral malleolus fracture (Weber A)",
+    "Lateral malleolus fracture (Weber B)",
+    "Fibula fracture above the ankle joint (Weber C)",
+    "Bimalleolar fracture",
+    "Lateral malleolus fracture (Weber C)",
+    "Trimalleolar fracture",
+    "Ankle osteoarthritis, early",
+    "Ankle osteoarthritis, mild",
+    "Ankle osteoarthritis, moderate",
+    "Ankle osteoarthritis, severe",
+    "Ankle osteoarthritis",
+    "Post-traumatic ankle arthritis",
+    "Rheumatoid arthritis of ankle",
+    "Peripheral arterial disease",
+    "Absent or weak pulse",
+    "Arterial occlusion"
+   ]
+  },
+  "fibular_veins": {
+   "label": "Fibular veins",
+   "layer": "vessel",
+   "conditions": [
+    "Lateral malleolus fracture (Weber A)",
+    "Lateral malleolus fracture (Weber B)",
+    "Fibula fracture above the ankle joint (Weber C)",
+    "Bimalleolar fracture",
+    "Lateral malleolus fracture (Weber C)",
+    "Trimalleolar fracture",
+    "Ankle osteoarthritis, early",
+    "Ankle osteoarthritis, mild",
+    "Ankle osteoarthritis, moderate",
+    "Ankle osteoarthritis, severe",
+    "Ankle osteoarthritis",
+    "Post-traumatic ankle arthritis",
+    "Rheumatoid arthritis of ankle",
+    "Varicose vein",
+    "Deep vein thrombosis",
+    "Superficial thrombophlebitis",
+    "Venous insufficiency"
+   ]
+  },
+  "great_saphenous_vein": {
+   "label": "Great saphenous vein",
+   "layer": "vessel",
+   "conditions": [
+    "Varicose vein",
+    "Deep vein thrombosis",
+    "Superficial thrombophlebitis",
+    "Venous insufficiency"
+   ]
+  },
+  "intercapitular_veins_of_foot": {
+   "label": "Intercapitular veins of foot",
+   "layer": "vessel",
+   "conditions": [
+    "Varicose vein",
+    "Deep vein thrombosis",
+    "Superficial thrombophlebitis",
+    "Venous insufficiency"
+   ]
+  },
+  "lateral_plantar_artery": {
+   "label": "Lateral plantar artery",
+   "layer": "vessel",
+   "conditions": [
+    "Peripheral arterial disease",
+    "Absent or weak pulse",
+    "Arterial occlusion"
+   ]
+  },
+  "lateral_plantar_veins": {
+   "label": "Lateral plantar veins",
+   "layer": "vessel",
+   "conditions": [
+    "Varicose vein",
+    "Deep vein thrombosis",
+    "Superficial thrombophlebitis",
+    "Venous insufficiency"
+   ]
+  },
+  "lateral_tarsal_artery": {
+   "label": "Lateral tarsal artery",
+   "layer": "vessel",
+   "conditions": [
+    "Peripheral arterial disease",
+    "Absent or weak pulse",
+    "Arterial occlusion"
+   ]
+  },
+  "medial_plantar_artery": {
+   "label": "Medial plantar artery",
+   "layer": "vessel",
+   "conditions": [
+    "Peripheral arterial disease",
+    "Absent or weak pulse",
+    "Arterial occlusion"
+   ]
+  },
+  "medial_plantar_veins": {
+   "label": "Medial plantar veins",
+   "layer": "vessel",
+   "conditions": [
+    "Varicose vein",
+    "Deep vein thrombosis",
+    "Superficial thrombophlebitis",
+    "Venous insufficiency"
+   ]
+  },
+  "perforating_branches_of_plantar_metatarsal_arteries": {
+   "label": "Perforating branches of plantar metatarsal arteries",
+   "layer": "vessel",
+   "conditions": [
+    "Peripheral arterial disease",
+    "Absent or weak pulse",
+    "Arterial occlusion"
+   ]
+  },
+  "plantar_arch": {
+   "label": "Plantar arch",
+   "layer": "vessel",
+   "conditions": [
+    "Peripheral arterial disease",
+    "Absent or weak pulse",
+    "Arterial occlusion"
+   ]
+  },
+  "plantar_digital_veins": {
+   "label": "Plantar digital veins",
+   "layer": "vessel",
+   "conditions": [
+    "Varicose vein",
+    "Deep vein thrombosis",
+    "Superficial thrombophlebitis",
+    "Venous insufficiency"
+   ]
+  },
+  "plantar_metatarsal_arteries": {
+   "label": "Plantar metatarsal arteries",
+   "layer": "vessel",
+   "conditions": [
+    "Peripheral arterial disease",
+    "Absent or weak pulse",
+    "Arterial occlusion"
+   ]
+  },
+  "plantar_metatarsal_veins": {
+   "label": "Plantar metatarsal veins",
+   "layer": "vessel",
+   "conditions": [
+    "Varicose vein",
+    "Deep vein thrombosis",
+    "Superficial thrombophlebitis",
+    "Venous insufficiency"
+   ]
+  },
+  "plantar_venous_arch": {
+   "label": "Plantar venous arch",
+   "layer": "vessel",
+   "conditions": [
+    "Varicose vein",
+    "Deep vein thrombosis",
+    "Superficial thrombophlebitis",
+    "Venous insufficiency"
+   ]
+  },
+  "posterior_tibial_artery": {
+   "label": "Posterior tibial artery",
+   "layer": "vessel",
+   "conditions": [
+    "Peripheral arterial disease",
+    "Absent or weak pulse",
+    "Arterial occlusion"
+   ]
+  },
+  "posterior_tibial_veins": {
+   "label": "Posterior tibial veins",
+   "layer": "vessel",
+   "conditions": [
+    "Varicose vein",
+    "Deep vein thrombosis",
+    "Superficial thrombophlebitis",
+    "Venous insufficiency"
+   ]
+  },
+  "proper_plantar_digital_arteries": {
+   "label": "Proper plantar digital arteries",
+   "layer": "vessel",
+   "conditions": [
+    "Peripheral arterial disease",
+    "Absent or weak pulse",
+    "Arterial occlusion"
+   ]
+  },
+  "small_saphenous_vein": {
+   "label": "Small saphenous vein",
+   "layer": "vessel",
+   "conditions": [
+    "Varicose vein",
+    "Deep vein thrombosis",
+    "Superficial thrombophlebitis",
+    "Venous insufficiency"
+   ]
+  },
+  "superficial_branch_of_medial_plantar_artery": {
+   "label": "Superficial branch of medial plantar artery",
+   "layer": "vessel",
+   "conditions": [
+    "Peripheral arterial disease",
+    "Absent or weak pulse",
+    "Arterial occlusion"
+   ]
+  },
+  "disease_fasciitis": {
+   "label": "Plantar fasciitis and heel spur",
+   "layer": "disease",
+   "conditions": [
+    "Plantar fasciitis",
+    "Plantar fasciitis with heel spur",
+    "Plantar fascia partial tear",
+    "Heel pain"
+   ]
+  },
+  "disease_rupture": {
+   "label": "Achilles tendon rupture",
+   "layer": "disease",
+   "conditions": [
+    "Achilles tendon rupture, partial",
+    "Achilles tendon rupture, complete",
+    "Achilles tendon rupture, complete, with gap",
+    "Achilles tendon repair, follow-up"
+   ]
+  },
+  "disease_morton": {
+   "label": "Morton's neuroma",
+   "layer": "disease",
+   "conditions": [
+    "Interdigital nerve irritation, third web space",
+    "Morton's neuroma, third web space, small",
+    "Morton's neuroma, third web space",
+    "Morton's neuroma, third web space, large",
+    "Morton's neuroma, second web space",
+    "Metatarsalgia"
+   ]
+  },
+  "disease_tarsaltunnel": {
+   "label": "Tarsal tunnel syndrome",
+   "layer": "disease",
+   "conditions": [
+    "Tarsal tunnel syndrome, mild",
+    "Tarsal tunnel syndrome",
+    "Tarsal tunnel syndrome from a ganglion",
+    "Tarsal tunnel syndrome, long-standing",
+    "Tibial nerve entrapment",
+    "Ganglion in the tarsal tunnel"
+   ]
+  },
+  "disease_charcot": {
+   "label": "Charcot foot",
+   "layer": "disease",
+   "conditions": [
+    "Charcot neuroarthropathy, acute",
+    "Charcot neuroarthropathy, bones breaking up",
+    "Charcot neuroarthropathy with arch collapse",
+    "Rocker-bottom deformity",
+    "Charcot neuroarthropathy, chronic"
+   ]
+  },
+  "disease_infection": {
+   "label": "Foot infection and abscess",
+   "layer": "disease",
+   "conditions": [
+    "Web space infection",
+    "Cellulitis of foot",
+    "Foot abscess",
+    "Severe foot infection, possible necrotising infection",
+    "Necrotising soft tissue infection"
+   ]
+  },
+  "disease_stressfx": {
+   "label": "Metatarsal stress fracture",
+   "layer": "disease",
+   "conditions": [
+    "Metatarsal stress reaction",
+    "Second metatarsal stress fracture",
+    "Second metatarsal fracture, complete",
+    "Second metatarsal stress fracture, healing",
+    "Healing stress fracture"
+   ]
+  },
+  "disease_lisfranc": {
+   "label": "Lisfranc injury (midfoot)",
+   "layer": "disease",
+   "conditions": [
+    "Lisfranc sprain",
+    "Lisfranc injury with small gap",
+    "Lisfranc injury with displacement",
+    "Lisfranc fracture-dislocation",
+    "Tarsometatarsal joint injury"
+   ]
+  },
+  "disease_gout": {
+   "label": "Gout of the big toe",
+   "layer": "disease",
+   "conditions": [
+    "Acute gout, first MTP joint",
+    "Intercritical gout",
+    "Recurrent gout with bone erosion",
+    "Chronic tophaceous gout"
+   ]
+  },
+  "disease_ingrown": {
+   "label": "Ingrown toenail",
+   "layer": "disease",
+   "conditions": [
+    "Ingrown toenail (onychocryptosis)",
+    "Infected ingrown toenail",
+    "Ingrown toenail with granulation tissue",
+    "Partial nail avulsion, follow-up",
+    "Paronychia"
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "key": "bunion",
+   "name": "Bunion (hallux valgus)",
+   "group": "Toes and shape of the foot",
+   "about": "The first metatarsal drifts inwards and the big toe turns towards the other toes. The bump is the exposed metatarsal head, not new bone alone.",
+   "word": "Grade",
+   "start": 3,
+   "conditions": [
+    "Hallux valgus, mild",
+    "Hallux valgus, moderate",
+    "Hallux valgus with second toe crossover",
+    "Hallux valgus",
+    "Hallux valgus with bursitis",
+    "Juvenile hallux valgus"
+   ],
+   "plain": [
+    "Bunion (hallux valgus)",
+    "The bone behind your big toe has moved towards your other foot, and the toe leans towards the others. The bump you see is the joint sticking out. Shoes rub on it and make it sore."
+   ],
+   "help": [
+    "Wide, soft shoes with room for the toes",
+    "Padding or a toe spacer",
+    "Surgery is considered when pain does not settle"
+   ],
+   "stages": [
+    {
+     "label": "Normal toe",
+     "view": {
+      "at": [
+       90,
+       30,
+       80
+      ],
+      "size": [
+       114.7,
+       114.7,
+       114.7
+      ],
+      "dir": [
+       0.05,
+       1,
+       0.3
+      ]
+     },
+     "cut": {
+      "x": 90
+     },
+     "plain": "This is a normal foot, shown so you can compare.",
+     "normal": true
+    },
+    {
+     "label": "Mild",
+     "view": {
+      "at": [
+       90,
+       30,
+       80
+      ],
+      "size": [
+       114.7,
+       114.7,
+       114.7
+      ],
+      "dir": [
+       0.05,
+       1,
+       0.3
+      ]
+     },
+     "cut": {
+      "x": 55
+     },
+     "dx": "Hallux valgus, mild"
+    },
+    {
+     "label": "Moderate",
+     "view": {
+      "at": [
+       90,
+       30,
+       80
+      ],
+      "size": [
+       114.7,
+       114.7,
+       114.7
+      ],
+      "dir": [
+       0.05,
+       1,
+       0.3
+      ]
+     },
+     "cut": {
+      "x": 55
+     },
+     "dx": "Hallux valgus, moderate"
+    },
+    {
+     "label": "Severe, second toe pushed up",
+     "view": {
+      "at": [
+       90,
+       30,
+       80
+      ],
+      "size": [
+       114.7,
+       114.7,
+       114.7
+      ],
+      "dir": [
+       0.05,
+       1,
+       0.3
+      ]
+     },
+     "cut": {
+      "x": 55
+     },
+     "dx": "Hallux valgus with second toe crossover"
+    }
+   ]
+  },
+  {
+   "key": "bunionette",
+   "name": "Tailor's bunion (little toe)",
+   "group": "Toes and shape of the foot",
+   "about": "A prominence on the outer side of the fifth metatarsal head, with the little toe turning inwards.",
+   "word": "Grade",
+   "start": 3,
+   "conditions": [
+    "Bunionette (tailor's bunion), mild",
+    "Bunionette (tailor's bunion), moderate",
+    "Bunionette (tailor's bunion), severe",
+    "Bunionette (tailor's bunion)",
+    "Fifth metatarsal bursitis"
+   ],
+   "plain": [
+    "Tailor's bunion (little toe)",
+    "The bone behind your little toe sticks out to the side. Tight shoes press on it, and the skin there gets red and sore."
+   ],
+   "help": [
+    "Wider shoes",
+    "Soft padding over the bump",
+    "Treating hard skin"
+   ],
+   "stages": [
+    {
+     "label": "Normal toe",
+     "view": {
+      "at": [
+       116,
+       25,
+       62
+      ],
+      "size": [
+       96.2,
+       96.2,
+       96.2
+      ],
+      "dir": [
+       0.05,
+       1,
+       0.3
+      ]
+     },
+     "cut": {
+      "x": 116
+     },
+     "plain": "This is a normal foot, shown so you can compare.",
+     "normal": true
+    },
+    {
+     "label": "Mild",
+     "view": {
+      "at": [
+       116,
+       25,
+       62
+      ],
+      "size": [
+       96.2,
+       96.2,
+       96.2
+      ],
+      "dir": [
+       0.05,
+       1,
+       0.3
+      ]
+     },
+     "cut": {
+      "x": 143
+     },
+     "dx": "Bunionette (tailor's bunion), mild"
+    },
+    {
+     "label": "Moderate",
+     "view": {
+      "at": [
+       116,
+       25,
+       62
+      ],
+      "size": [
+       96.2,
+       96.2,
+       96.2
+      ],
+      "dir": [
+       0.05,
+       1,
+       0.3
+      ]
+     },
+     "cut": {
+      "x": 143
+     },
+     "dx": "Bunionette (tailor's bunion), moderate"
+    },
+    {
+     "label": "Severe",
+     "view": {
+      "at": [
+       116,
+       25,
+       62
+      ],
+      "size": [
+       96.2,
+       96.2,
+       96.2
+      ],
+      "dir": [
+       0.05,
+       1,
+       0.3
+      ]
+     },
+     "cut": {
+      "x": 143
+     },
+     "dx": "Bunionette (tailor's bunion), severe"
+    }
+   ]
+  },
+  {
+   "key": "hammertoe",
+   "name": "Hammer, mallet and claw toe",
+   "group": "Toes and shape of the foot",
+   "about": "Shown on the second toe. Hammer: the middle joint is bent. Mallet: only the end joint. Claw: the base joint is pulled up and both others are bent.",
+   "word": "Type",
+   "start": 2,
+   "conditions": [
+    "Mallet toe",
+    "Hammer toe",
+    "Claw toe",
+    "Hammer toe with corn"
+   ],
+   "plain": [
+    "Hammer, mallet and claw toe",
+    "Your toe is bent and cannot lie flat. The top of the bent joint rubs on the shoe, and the tip presses on the ground. That is where the pain and hard skin come from."
+   ],
+   "help": [
+    "Shoes with a high, roomy toe box",
+    "Toe sleeves or splints while the toe is still flexible",
+    "Surgery for a stiff, painful toe"
+   ],
+   "stages": [
+    {
+     "label": "Mallet toe: end joint",
+     "view": {
+      "at": [
+       102,
+       24,
+       106
+      ],
+      "size": [
+       62.2,
+       62.2,
+       62.2
+      ],
+      "dir": [
+       -1,
+       0.32,
+       0.45
+      ]
+     },
+     "cut": {
+      "x": 102
+     },
+     "dx": "Mallet toe"
+    },
+    {
+     "label": "Hammer toe: middle joint",
+     "view": {
+      "at": [
+       102,
+       24,
+       106
+      ],
+      "size": [
+       62.2,
+       62.2,
+       62.2
+      ],
+      "dir": [
+       -1,
+       0.32,
+       0.45
+      ]
+     },
+     "cut": {
+      "x": 102
+     },
+     "dx": "Hammer toe"
+    },
+    {
+     "label": "Claw toe: all joints",
+     "view": {
+      "at": [
+       102,
+       24,
+       106
+      ],
+      "size": [
+       62.2,
+       62.2,
+       62.2
+      ],
+      "dir": [
+       -1,
+       0.32,
+       0.45
+      ]
+     },
+     "cut": {
+      "x": 102
+     },
+     "dx": "Claw toe"
+    },
+    {
+     "label": "Stiff hammer toe with a corn",
+     "view": {
+      "at": [
+       102,
+       24,
+       106
+      ],
+      "size": [
+       62.2,
+       62.2,
+       62.2
+      ],
+      "dir": [
+       -1,
+       0.32,
+       0.45
+      ]
+     },
+     "cut": {
+      "x": 98
+     },
+     "dx": "Hammer toe with corn"
+    }
+   ]
+  },
+  {
+   "key": "flatfoot",
+   "name": "Flat foot",
+   "group": "Toes and shape of the foot",
+   "about": "The inner arch sinks, the heel tips outwards and the forefoot turns out. In adults it often follows weakness of the tibialis posterior tendon, shown here.",
+   "word": "Stage",
+   "start": 3,
+   "conditions": [
+    "Pes planus, mild",
+    "Pes planus",
+    "Pes planus, severe",
+    "Pes planus, flexible",
+    "Pes planus, rigid",
+    "Adult acquired flat foot",
+    "Tibialis posterior tendon dysfunction"
+   ],
+   "plain": [
+    "Flat foot",
+    "The arch on the inside of your foot has dropped, so more of the sole touches the ground. The heel leans outwards. This can tire the foot and strain the inside of the ankle."
+   ],
+   "help": [
+    "Supportive shoes and insoles",
+    "Calf stretching and foot exercises",
+    "Review if one foot changes shape quickly"
+   ],
+   "stages": [
+    {
+     "label": "Normal arch",
+     "view": {
+      "at": [
+       98,
+       45,
+       15
+      ],
+      "size": [
+       192.4,
+       192.4,
+       192.4
+      ],
+      "dir": [
+       -1,
+       0.18,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 98
+     },
+     "plain": "This is a normal foot, shown so you can compare.",
+     "normal": true
+    },
+    {
+     "label": "Lower arch",
+     "view": {
+      "at": [
+       98,
+       45,
+       15
+      ],
+      "size": [
+       192.4,
+       192.4,
+       192.4
+      ],
+      "dir": [
+       -1,
+       0.18,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 52
+     },
+     "dx": "Pes planus, mild"
+    },
+    {
+     "label": "Flat arch, heel tips out",
+     "view": {
+      "at": [
+       98,
+       45,
+       15
+      ],
+      "size": [
+       192.4,
+       192.4,
+       192.4
+      ],
+      "dir": [
+       -1,
+       0.18,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 52
+     },
+     "dx": "Pes planus"
+    },
+    {
+     "label": "Collapsed arch",
+     "view": {
+      "at": [
+       98,
+       45,
+       15
+      ],
+      "size": [
+       192.4,
+       192.4,
+       192.4
+      ],
+      "dir": [
+       -1,
+       0.18,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 52
+     },
+     "dx": "Pes planus, severe"
+    }
+   ]
+  },
+  {
+   "key": "cavus",
+   "name": "High arch (pes cavus)",
+   "group": "Toes and shape of the foot",
+   "about": "A raised arch puts the load on the heel and the ball of the foot. The heel often tips inwards and the toes claw. A nerve or muscle disorder should be looked for.",
+   "word": "Stage",
+   "start": 3,
+   "conditions": [
+    "Pes cavus, mild",
+    "Pes cavus",
+    "Pes cavus with claw toes",
+    "Cavovarus foot",
+    "Claw toes",
+    "Metatarsalgia"
+   ],
+   "plain": [
+    "High arch (pes cavus)",
+    "The arch of your foot is higher than usual. Your weight rests on the heel and the ball of the foot, so these places can become sore."
+   ],
+   "help": [
+    "Cushioned insoles that spread the load",
+    "Shoes with depth for the toes",
+    "A check for nerve or muscle causes"
+   ],
+   "stages": [
+    {
+     "label": "Normal arch",
+     "view": {
+      "at": [
+       98,
+       50,
+       15
+      ],
+      "size": [
+       196.1,
+       196.1,
+       196.1
+      ],
+      "dir": [
+       -1,
+       0.18,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 98
+     },
+     "plain": "This is a normal foot, shown so you can compare.",
+     "normal": true
+    },
+    {
+     "label": "Slightly raised",
+     "view": {
+      "at": [
+       98,
+       50,
+       15
+      ],
+      "size": [
+       196.1,
+       196.1,
+       196.1
+      ],
+      "dir": [
+       -1,
+       0.18,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 98
+     },
+     "dx": "Pes cavus, mild"
+    },
+    {
+     "label": "High arch",
+     "view": {
+      "at": [
+       98,
+       50,
+       15
+      ],
+      "size": [
+       196.1,
+       196.1,
+       196.1
+      ],
+      "dir": [
+       -1,
+       0.18,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 72
+     },
+     "dx": "Pes cavus"
+    },
+    {
+     "label": "High arch with claw toes",
+     "view": {
+      "at": [
+       98,
+       50,
+       15
+      ],
+      "size": [
+       196.1,
+       196.1,
+       196.1
+      ],
+      "dir": [
+       -1,
+       0.18,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 72
+     },
+     "dx": "Pes cavus with claw toes"
+    }
+   ]
+  },
+  {
+   "key": "rigidus",
+   "name": "Stiff big toe (hallux rigidus)",
+   "group": "Toes and shape of the foot",
+   "about": "Wear of the first metatarsophalangeal joint. The space narrows and bony spurs on top block upward movement.",
+   "word": "Grade",
+   "start": 3,
+   "conditions": [
+    "Hallux limitus",
+    "Hallux rigidus, mild",
+    "Hallux rigidus, moderate",
+    "Hallux rigidus, severe",
+    "Hallux rigidus",
+    "First MTP joint osteoarthritis"
+   ],
+   "plain": [
+    "Stiff big toe (hallux rigidus)",
+    "The joint at the base of your big toe is worn. Extra bone has grown on top of it, so the toe cannot bend up well when you walk."
+   ],
+   "help": [
+    "Stiff-soled or rocker shoes",
+    "Insoles that limit bending of the toe",
+    "Injection or surgery in some cases"
+   ],
+   "stages": [
+    {
+     "label": "Early wear",
+     "view": {
+      "at": [
+       72,
+       25,
+       82
+      ],
+      "size": [
+       66.6,
+       66.6,
+       66.6
+      ],
+      "dir": [
+       -1,
+       0.45,
+       0.25
+      ]
+     },
+     "cut": {
+      "x": 68
+     },
+     "dx": "Hallux limitus",
+     "plain": "The joint at the base of your big toe is starting to wear. It can feel stiff or sore when you walk."
+    },
+    {
+     "label": "Small spur, less space",
+     "view": {
+      "at": [
+       72,
+       25,
+       82
+      ],
+      "size": [
+       66.6,
+       66.6,
+       66.6
+      ],
+      "dir": [
+       -1,
+       0.45,
+       0.25
+      ]
+     },
+     "cut": {
+      "x": 68
+     },
+     "dx": "Hallux rigidus, mild"
+    },
+    {
+     "label": "Large spurs, narrow space",
+     "view": {
+      "at": [
+       72,
+       25,
+       82
+      ],
+      "size": [
+       66.6,
+       66.6,
+       66.6
+      ],
+      "dir": [
+       -1,
+       0.45,
+       0.25
+      ]
+     },
+     "cut": {
+      "x": 68
+     },
+     "dx": "Hallux rigidus, moderate"
+    },
+    {
+     "label": "Joint space lost",
+     "view": {
+      "at": [
+       72,
+       25,
+       82
+      ],
+      "size": [
+       66.6,
+       66.6,
+       66.6
+      ],
+      "dir": [
+       -1,
+       0.45,
+       0.25
+      ]
+     },
+     "cut": {
+      "x": 68
+     },
+     "dx": "Hallux rigidus, severe"
+    }
+   ]
+  },
+  {
+   "key": "fasciitis",
+   "name": "Plantar fasciitis and heel spur",
+   "group": "Heel and tendons",
+   "about": "Overload at the origin of the plantar fascia on the inner side of the heel bone. A spur can be present with or without pain.",
+   "word": "Stage",
+   "start": 3,
+   "conditions": [
+    "Plantar fasciitis",
+    "Plantar fasciitis with heel spur",
+    "Plantar fascia partial tear",
+    "Heel pain"
+   ],
+   "plain": [
+    "Plantar fasciitis and heel spur",
+    "The strong band under your foot is irritated where it joins the heel bone. This is why the first steps in the morning hurt most."
+   ],
+   "help": [
+    "Calf and sole stretching every day",
+    "Cushioned, supportive shoes; avoid walking barefoot on hard floors",
+    "Most people get better over months"
+   ],
+   "stages": [
+    {
+     "label": "Early irritation",
+     "view": {
+      "at": [
+       78,
+       24,
+       -36
+      ],
+      "size": [
+       88.8,
+       88.8,
+       88.8
+      ],
+      "dir": [
+       -1,
+       -0.14,
+       -0.12
+      ]
+     },
+     "cut": {
+      "x": 74
+     },
+     "dx": "Plantar fasciitis"
+    },
+    {
+     "label": "Thickened band",
+     "view": {
+      "at": [
+       78,
+       24,
+       -36
+      ],
+      "size": [
+       88.8,
+       88.8,
+       88.8
+      ],
+      "dir": [
+       -1,
+       -0.14,
+       -0.12
+      ]
+     },
+     "cut": {
+      "x": 74
+     },
+     "dx": "Plantar fasciitis"
+    },
+    {
+     "label": "Thick band with heel spur",
+     "view": {
+      "at": [
+       78,
+       24,
+       -36
+      ],
+      "size": [
+       88.8,
+       88.8,
+       88.8
+      ],
+      "dir": [
+       -1,
+       -0.14,
+       -0.12
+      ]
+     },
+     "cut": {
+      "x": 74
+     },
+     "dx": "Plantar fasciitis with heel spur",
+     "plain": "The strong band under your foot is irritated where it joins the heel bone, and a small spur of bone has grown there. Many people have a spur without pain; the sore band is what hurts."
+    },
+    {
+     "label": "Partial tear",
+     "view": {
+      "at": [
+       78,
+       24,
+       -36
+      ],
+      "size": [
+       88.8,
+       88.8,
+       88.8
+      ],
+      "dir": [
+       -1,
+       -0.14,
+       -0.12
+      ]
+     },
+     "cut": {
+      "x": 74
+     },
+     "dx": "Plantar fascia partial tear",
+     "plain": "Part of the strong band under your foot has torn near the heel bone. It needs rest and support while it heals."
+    }
+   ]
+  },
+  {
+   "key": "achilles",
+   "name": "Achilles tendinopathy",
+   "group": "Heel and tendons",
+   "about": "Painful thickening, most often 2–6 cm above the heel bone, where the blood supply is weakest.",
+   "word": "Stage",
+   "start": 3,
+   "conditions": [
+    "Achilles tendinopathy, early",
+    "Achilles tendinopathy, mid-portion",
+    "Achilles tendinopathy, mid-portion, degenerative",
+    "Achilles tendon partial tear",
+    "Achilles tendinopathy, insertional",
+    "Achilles paratendinitis"
+   ],
+   "plain": [
+    "Achilles tendinopathy",
+    "The big tendon at the back of your heel is overloaded. It has become thicker and sore. It needs steady strengthening, not only rest."
+   ],
+   "help": [
+    "Guided heel-raise exercises",
+    "Reducing running or jumping for a while",
+    "A small heel lift can ease pain"
+   ],
+   "stages": [
+    {
+     "label": "Reactive: mild swelling",
+     "view": {
+      "at": [
+       74,
+       75,
+       -62
+      ],
+      "size": [
+       125.8,
+       125.8,
+       125.8
+      ],
+      "dir": [
+       -0.8,
+       0.12,
+       -0.6
+      ]
+     },
+     "cut": {
+      "x": 72
+     },
+     "dx": "Achilles tendinopathy, early",
+     "plain": "The big tendon at the back of your heel is overloaded and a little swollen. Reducing the load now helps it settle."
+    },
+    {
+     "label": "Thickened tendon",
+     "view": {
+      "at": [
+       74,
+       75,
+       -62
+      ],
+      "size": [
+       125.8,
+       125.8,
+       125.8
+      ],
+      "dir": [
+       -0.8,
+       0.12,
+       -0.6
+      ]
+     },
+     "cut": {
+      "x": 72
+     },
+     "dx": "Achilles tendinopathy, mid-portion"
+    },
+    {
+     "label": "Degenerated, knobbly tendon",
+     "view": {
+      "at": [
+       74,
+       75,
+       -62
+      ],
+      "size": [
+       125.8,
+       125.8,
+       125.8
+      ],
+      "dir": [
+       -0.8,
+       0.12,
+       -0.6
+      ]
+     },
+     "cut": {
+      "x": 73
+     },
+     "dx": "Achilles tendinopathy, mid-portion, degenerative"
+    },
+    {
+     "label": "Partial tear",
+     "view": {
+      "at": [
+       74,
+       75,
+       -62
+      ],
+      "size": [
+       125.8,
+       125.8,
+       125.8
+      ],
+      "dir": [
+       -0.8,
+       0.12,
+       -0.6
+      ]
+     },
+     "cut": {
+      "x": 73
+     },
+     "dx": "Achilles tendon partial tear",
+     "plain": "The big tendon at the back of your heel is worn, and some of its fibres have torn. It needs protection and a careful plan before you load it again."
+    }
+   ]
+  },
+  {
+   "key": "rupture",
+   "name": "Achilles tendon rupture",
+   "group": "Heel and tendons",
+   "about": "Sudden tear, usually 3–6 cm above the heel bone. The calf squeeze test does not move the foot.",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Achilles tendon rupture, partial",
+    "Achilles tendon rupture, complete",
+    "Achilles tendon rupture, complete, with gap",
+    "Achilles tendon repair, follow-up"
+   ],
+   "plain": [
+    "Achilles tendon rupture",
+    "The tendon that joins your calf muscle to the heel has torn. You cannot push off with this foot until it heals. A boot or an operation brings the ends together."
+   ],
+   "help": [
+    "Do not walk on it without protection",
+    "Early specialist review: boot or surgery",
+    "Several months of guided rehabilitation"
+   ],
+   "stages": [
+    {
+     "label": "Partial tear",
+     "view": {
+      "at": [
+       78,
+       95,
+       -55
+      ],
+      "size": [
+       162.8,
+       162.8,
+       162.8
+      ],
+      "dir": [
+       -0.8,
+       0.12,
+       -0.6
+      ]
+     },
+     "cut": {
+      "x": 71
+     },
+     "dx": "Achilles tendon rupture, partial",
+     "plain": "Part of the tendon that joins your calf muscle to the heel has torn. It needs protection so that the tear does not become complete."
+    },
+    {
+     "label": "Complete tear",
+     "view": {
+      "at": [
+       78,
+       95,
+       -55
+      ],
+      "size": [
+       162.8,
+       162.8,
+       162.8
+      ],
+      "dir": [
+       -0.8,
+       0.12,
+       -0.6
+      ]
+     },
+     "cut": {
+      "x": 71
+     },
+     "dx": "Achilles tendon rupture, complete"
+    },
+    {
+     "label": "Ends pulled apart",
+     "view": {
+      "at": [
+       78,
+       95,
+       -55
+      ],
+      "size": [
+       162.8,
+       162.8,
+       162.8
+      ],
+      "dir": [
+       -0.8,
+       0.12,
+       -0.6
+      ]
+     },
+     "cut": {
+      "x": 71
+     },
+     "dx": "Achilles tendon rupture, complete, with gap"
+    },
+    {
+     "label": "Repaired and healing",
+     "view": {
+      "at": [
+       78,
+       95,
+       -55
+      ],
+      "size": [
+       162.8,
+       162.8,
+       162.8
+      ],
+      "dir": [
+       -0.8,
+       0.12,
+       -0.6
+      ]
+     },
+     "cut": {
+      "x": 71
+     },
+     "dx": "Achilles tendon repair, follow-up",
+     "plain": "The torn ends of your tendon have been joined and are healing. It still needs protection, then exercises step by step."
+    }
+   ]
+  },
+  {
+   "key": "haglund",
+   "name": "Haglund's heel and bursitis",
+   "group": "Heel and tendons",
+   "about": "A prominent upper corner of the heel bone presses on the Achilles tendon and the bursa between them.",
+   "word": "Stage",
+   "start": 3,
+   "conditions": [
+    "Haglund's deformity",
+    "Haglund's deformity with early bursitis",
+    "Retrocalcaneal bursitis",
+    "Insertional Achilles tendinopathy"
+   ],
+   "plain": [
+    "Haglund's heel and bursitis",
+    "A bony bump at the back of your heel rubs against the tendon and the shoe. The small cushion between them is swollen."
+   ],
+   "help": [
+    "Shoes with a soft or open back",
+    "Heel lifts and calf stretching",
+    "Injection or surgery only in selected cases"
+   ],
+   "stages": [
+    {
+     "label": "Small bump",
+     "view": {
+      "at": [
+       76,
+       52,
+       -72
+      ],
+      "size": [
+       85.1,
+       85.1,
+       85.1
+      ],
+      "dir": [
+       -1,
+       0.22,
+       -0.3
+      ]
+     },
+     "cut": {
+      "x": 74
+     },
+     "dx": "Haglund's deformity",
+     "plain": "There is a bony bump at the back of your heel. It can rub against the tendon and the shoe."
+    },
+    {
+     "label": "Bump with sore cushion",
+     "view": {
+      "at": [
+       76,
+       52,
+       -72
+      ],
+      "size": [
+       85.1,
+       85.1,
+       85.1
+      ],
+      "dir": [
+       -1,
+       0.22,
+       -0.3
+      ]
+     },
+     "cut": {
+      "x": 74
+     },
+     "dx": "Haglund's deformity with early bursitis"
+    },
+    {
+     "label": "Swollen bursa",
+     "view": {
+      "at": [
+       76,
+       52,
+       -72
+      ],
+      "size": [
+       85.1,
+       85.1,
+       85.1
+      ],
+      "dir": [
+       -1,
+       0.22,
+       -0.3
+      ]
+     },
+     "cut": {
+      "x": 74
+     },
+     "dx": "Retrocalcaneal bursitis"
+    },
+    {
+     "label": "Tendon worn at the bone",
+     "view": {
+      "at": [
+       76,
+       52,
+       -72
+      ],
+      "size": [
+       85.1,
+       85.1,
+       85.1
+      ],
+      "dir": [
+       -1,
+       0.22,
+       -0.3
+      ]
+     },
+     "cut": {
+      "x": 74
+     },
+     "dx": "Insertional Achilles tendinopathy",
+     "plain": "A bony bump at the back of your heel has rubbed against the tendon. The tendon is now worn where it joins the bone."
+    }
+   ]
+  },
+  {
+   "key": "pttd",
+   "name": "Tibialis posterior tendon problem",
+   "group": "Heel and tendons",
+   "about": "The tendon that holds up the inner arch becomes inflamed, then stretches or tears, and the arch follows.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Tibialis posterior tendinopathy",
+    "Tibialis posterior tendon dysfunction",
+    "Adult acquired flat foot, rigid",
+    "Adult acquired flat foot with ankle tilt",
+    "Adult acquired flat foot"
+   ],
+   "plain": [
+    "Tibialis posterior tendon problem",
+    "The tendon behind your inner ankle holds up the arch. It is inflamed and weak. If it is not supported, the foot can slowly become flat."
+   ],
+   "help": [
+    "Support with a brace or insoles",
+    "Guided strengthening",
+    "Do not ignore a foot that is changing shape"
+   ],
+   "stages": [
+    {
+     "label": "Inflamed tendon, normal arch",
+     "view": {
+      "at": [
+       80,
+       60,
+       -20
+      ],
+      "size": [
+       140.6,
+       140.6,
+       140.6
+      ],
+      "dir": [
+       -1,
+       0.18,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 44
+     },
+     "dx": "Tibialis posterior tendinopathy"
+    },
+    {
+     "label": "Stretched tendon, arch sinking",
+     "view": {
+      "at": [
+       80,
+       60,
+       -20
+      ],
+      "size": [
+       140.6,
+       140.6,
+       140.6
+      ],
+      "dir": [
+       -1,
+       0.18,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 44
+     },
+     "dx": "Tibialis posterior tendon dysfunction",
+     "plain": "The tendon behind your inner ankle holds up the arch. It has stretched, and the arch is starting to sink."
+    },
+    {
+     "label": "Torn tendon, stiff flat foot",
+     "view": {
+      "at": [
+       80,
+       60,
+       -20
+      ],
+      "size": [
+       140.6,
+       140.6,
+       140.6
+      ],
+      "dir": [
+       -1,
+       0.18,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 44
+     },
+     "dx": "Adult acquired flat foot, rigid",
+     "plain": "The tendon that holds up your arch has torn. The foot has become flat and stiff."
+    },
+    {
+     "label": "Ankle also tilting",
+     "view": {
+      "at": [
+       80,
+       60,
+       -20
+      ],
+      "size": [
+       140.6,
+       140.6,
+       140.6
+      ],
+      "dir": [
+       -1,
+       0.18,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 44
+     },
+     "dx": "Adult acquired flat foot with ankle tilt",
+     "plain": "The tendon that held up your arch no longer works. The foot is flat, and the ankle has begun to tilt as well."
+    }
+   ]
+  },
+  {
+   "key": "morton",
+   "name": "Morton's neuroma",
+   "group": "Nerves",
+   "about": "Thickening of a common plantar digital nerve, usually between the third and fourth toes, where it is squeezed under the ligament between the metatarsal heads.",
+   "word": "Stage",
+   "start": 3,
+   "conditions": [
+    "Interdigital nerve irritation, third web space",
+    "Morton's neuroma, third web space, small",
+    "Morton's neuroma, third web space",
+    "Morton's neuroma, third web space, large",
+    "Morton's neuroma, second web space",
+    "Metatarsalgia"
+   ],
+   "plain": [
+    "Morton's neuroma",
+    "A small nerve between your toes is squeezed and has become thick. It can burn, tingle or feel like a pebble in the shoe."
+   ],
+   "help": [
+    "Wide shoes without high heels",
+    "A small pad behind the ball of the foot",
+    "Injection or surgery if it does not settle"
+   ],
+   "stages": [
+    {
+     "label": "Irritated nerve",
+     "view": {
+      "at": [
+       108,
+       14,
+       72
+      ],
+      "size": [
+       81.4,
+       81.4,
+       81.4
+      ],
+      "dir": [
+       0.05,
+       -1,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 114
+     },
+     "dx": "Interdigital nerve irritation, third web space",
+     "plain": "A small nerve between your toes is squeezed and irritated. It can burn or tingle."
+    },
+    {
+     "label": "Small neuroma",
+     "view": {
+      "at": [
+       108,
+       14,
+       72
+      ],
+      "size": [
+       81.4,
+       81.4,
+       81.4
+      ],
+      "dir": [
+       0.05,
+       -1,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 114
+     },
+     "dx": "Morton's neuroma, third web space, small"
+    },
+    {
+     "label": "Clear neuroma",
+     "view": {
+      "at": [
+       108,
+       14,
+       72
+      ],
+      "size": [
+       81.4,
+       81.4,
+       81.4
+      ],
+      "dir": [
+       0.05,
+       -1,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 114
+     },
+     "dx": "Morton's neuroma, third web space"
+    },
+    {
+     "label": "Large neuroma",
+     "view": {
+      "at": [
+       108,
+       14,
+       72
+      ],
+      "size": [
+       81.4,
+       81.4,
+       81.4
+      ],
+      "dir": [
+       0.05,
+       -1,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 114
+     },
+     "dx": "Morton's neuroma, third web space, large"
+    }
+   ]
+  },
+  {
+   "key": "tarsaltunnel",
+   "name": "Tarsal tunnel syndrome",
+   "group": "Nerves",
+   "about": "The tibial nerve is compressed under the flexor retinaculum behind the inner ankle.",
+   "word": "Stage",
+   "start": 3,
+   "conditions": [
+    "Tarsal tunnel syndrome, mild",
+    "Tarsal tunnel syndrome",
+    "Tarsal tunnel syndrome from a ganglion",
+    "Tarsal tunnel syndrome, long-standing",
+    "Tibial nerve entrapment",
+    "Ganglion in the tarsal tunnel"
+   ],
+   "plain": [
+    "Tarsal tunnel syndrome",
+    "A nerve behind your inner ankle passes through a narrow tunnel and is being squeezed. This causes burning or tingling in the sole."
+   ],
+   "help": [
+    "Treating swelling and the cause of the pressure",
+    "Insoles if the heel tips outwards",
+    "Nerve tests or a scan, and sometimes surgery"
+   ],
+   "stages": [
+    {
+     "label": "Mild pressure",
+     "view": {
+      "at": [
+       70,
+       55,
+       -30
+      ],
+      "size": [
+       111,
+       111,
+       111
+      ],
+      "dir": [
+       -1,
+       0.18,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 57
+     },
+     "dx": "Tarsal tunnel syndrome, mild"
+    },
+    {
+     "label": "Swollen tunnel",
+     "view": {
+      "at": [
+       70,
+       55,
+       -30
+      ],
+      "size": [
+       111,
+       111,
+       111
+      ],
+      "dir": [
+       -1,
+       0.18,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 57
+     },
+     "dx": "Tarsal tunnel syndrome"
+    },
+    {
+     "label": "Pressure from a cyst",
+     "view": {
+      "at": [
+       70,
+       55,
+       -30
+      ],
+      "size": [
+       111,
+       111,
+       111
+      ],
+      "dir": [
+       -1,
+       0.18,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 57
+     },
+     "dx": "Tarsal tunnel syndrome from a ganglion",
+     "plain": "A small fluid-filled lump (cyst) behind your inner ankle is pressing on a nerve. This causes burning or tingling in the sole."
+    },
+    {
+     "label": "Long-standing: nerve thinned",
+     "view": {
+      "at": [
+       70,
+       55,
+       -30
+      ],
+      "size": [
+       111,
+       111,
+       111
+      ],
+      "dir": [
+       -1,
+       0.18,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 57
+     },
+     "dx": "Tarsal tunnel syndrome, long-standing",
+     "plain": "A nerve behind your inner ankle has been squeezed for a long time and has become thin. The sole can feel numb or weak."
+    }
+   ]
+  },
+  {
+   "key": "neuropathy",
+   "name": "Diabetic nerve damage",
+   "group": "Nerves",
+   "about": "Long nerves are affected first, so feeling is lost from the toes upwards. Grey shows where the nerves no longer work well.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Diabetic peripheral neuropathy, toes",
+    "Diabetic peripheral neuropathy, forefoot",
+    "Diabetic peripheral neuropathy, whole foot",
+    "Diabetic peripheral neuropathy, foot and leg",
+    "Diabetic peripheral neuropathy",
+    "Painful diabetic neuropathy",
+    "Loss of protective sensation"
+   ],
+   "plain": [
+    "Diabetic nerve damage",
+    "High sugar has harmed the nerves in your feet, starting at the toes. You may not feel a cut or a hot surface. That is why you should look at your feet every day."
+   ],
+   "help": [
+    "Check both feet every day, also between the toes",
+    "Never walk barefoot; feel inside shoes first",
+    "Good sugar control and a yearly foot check"
+   ],
+   "stages": [
+    {
+     "label": "Toes only",
+     "view": {
+      "at": [
+       98,
+       70,
+       10
+      ],
+      "size": [
+       214.6,
+       214.6,
+       214.6
+      ],
+      "dir": [
+       0.75,
+       0.5,
+       0.7
+      ]
+     },
+     "cut": {
+      "x": 98
+     },
+     "dx": "Diabetic peripheral neuropathy, toes"
+    },
+    {
+     "label": "Front half of the foot",
+     "view": {
+      "at": [
+       98,
+       70,
+       10
+      ],
+      "size": [
+       214.6,
+       214.6,
+       214.6
+      ],
+      "dir": [
+       0.75,
+       0.5,
+       0.7
+      ]
+     },
+     "cut": {
+      "x": 98
+     },
+     "dx": "Diabetic peripheral neuropathy, forefoot"
+    },
+    {
+     "label": "Whole foot",
+     "view": {
+      "at": [
+       98,
+       70,
+       10
+      ],
+      "size": [
+       214.6,
+       214.6,
+       214.6
+      ],
+      "dir": [
+       0.75,
+       0.5,
+       0.7
+      ]
+     },
+     "cut": {
+      "x": 98
+     },
+     "dx": "Diabetic peripheral neuropathy, whole foot"
+    },
+    {
+     "label": "Up to the ankle and leg",
+     "view": {
+      "at": [
+       98,
+       70,
+       10
+      ],
+      "size": [
+       214.6,
+       214.6,
+       214.6
+      ],
+      "dir": [
+       0.75,
+       0.5,
+       0.7
+      ]
+     },
+     "cut": {
+      "x": 98
+     },
+     "dx": "Diabetic peripheral neuropathy, foot and leg"
+    }
+   ]
+  },
+  {
+   "key": "ulcer",
+   "name": "Diabetic foot ulcer: under the big-toe joint",
+   "group": "Diabetic foot and circulation",
+   "about": "Pressure on skin without protective feeling. Depth, infection and blood supply decide the treatment. Site can be changed below the stages.",
+   "note": "Needs early review: this can get worse within days.",
+   "word": "Stage",
+   "start": 3,
+   "conditions": [
+    "Pre-ulcerative callus",
+    "Diabetic foot ulcer, superficial",
+    "Infected diabetic foot ulcer, deep",
+    "Diabetic foot osteomyelitis",
+    "Diabetic foot ulcer, deep",
+    "Infected diabetic foot ulcer"
+   ],
+   "plain": [
+    "Diabetic foot ulcer",
+    "Pressure has worn a hole in the skin of your foot. You may not feel pain, but it is serious, because infection can reach the bone. Taking pressure off is the most important treatment."
+   ],
+   "help": [
+    "Keep weight off the wound as advised",
+    "Clean dressings; do not cut or treat it yourself",
+    "Come back the same day for redness, smell, fever or black skin"
+   ],
+   "stages": [
+    {
+     "label": "Warning sign: callus with bleeding under it",
+     "view": {
+      "at": [
+       74,
+       0,
+       72
+      ],
+      "size": [
+       62.9,
+       62.9,
+       62.9
+      ],
+      "dir": [
+       0.05,
+       -1,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 70
+     },
+     "dx": "Pre-ulcerative callus",
+     "plain": "Hard skin has built up where your foot takes too much pressure, and there is bleeding under it. This is a warning: without less pressure here, a wound can open."
+    },
+    {
+     "label": "Shallow ulcer",
+     "view": {
+      "at": [
+       74,
+       0,
+       72
+      ],
+      "size": [
+       62.9,
+       62.9,
+       62.9
+      ],
+      "dir": [
+       0.05,
+       -1,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 70
+     },
+     "dx": "Diabetic foot ulcer, superficial"
+    },
+    {
+     "label": "Deep and infected ulcer",
+     "view": {
+      "at": [
+       74,
+       0,
+       72
+      ],
+      "size": [
+       62.9,
+       62.9,
+       62.9
+      ],
+      "dir": [
+       0.05,
+       -1,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 70
+     },
+     "dx": "Infected diabetic foot ulcer, deep",
+     "plain": "The wound on your foot is deep and infected. You may not feel pain, but it is serious and needs treatment now. Taking pressure off is part of the treatment."
+    },
+    {
+     "label": "Bone infection",
+     "view": {
+      "at": [
+       74,
+       0,
+       72
+      ],
+      "size": [
+       62.9,
+       62.9,
+       62.9
+      ],
+      "dir": [
+       0.05,
+       -1,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 70
+     },
+     "dx": "Diabetic foot osteomyelitis",
+     "plain": "The infection in your wound has reached the bone. This is serious and needs treatment now, even if it does not hurt."
+    }
+   ]
+  },
+  {
+   "key": "ulcer-heel",
+   "name": "Diabetic foot ulcer: heel",
+   "group": "Diabetic foot and circulation",
+   "about": "Pressure on skin without protective feeling. Depth, infection and blood supply decide the treatment. Site can be changed below the stages.",
+   "note": "Needs early review: this can get worse within days.",
+   "word": "Stage",
+   "start": 3,
+   "conditions": [
+    "Pre-ulcerative callus",
+    "Diabetic foot ulcer, superficial",
+    "Infected diabetic foot ulcer, deep",
+    "Diabetic foot osteomyelitis",
+    "Diabetic foot ulcer, deep",
+    "Infected diabetic foot ulcer"
+   ],
+   "plain": [
+    "Diabetic foot ulcer",
+    "Pressure has worn a hole in the skin of your foot. You may not feel pain, but it is serious, because infection can reach the bone. Taking pressure off is the most important treatment."
+   ],
+   "help": [
+    "Keep weight off the wound as advised",
+    "Clean dressings; do not cut or treat it yourself",
+    "Come back the same day for redness, smell, fever or black skin"
+   ],
+   "stages": [
+    {
+     "label": "Warning sign: callus with bleeding under it",
+     "view": {
+      "at": [
+       83,
+       3,
+       -72
+      ],
+      "size": [
+       62.9,
+       62.9,
+       62.9
+      ],
+      "dir": [
+       0.05,
+       -1,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 79
+     },
+     "dx": "Pre-ulcerative callus",
+     "plain": "Hard skin has built up where your foot takes too much pressure, and there is bleeding under it. This is a warning: without less pressure here, a wound can open."
+    },
+    {
+     "label": "Shallow ulcer",
+     "view": {
+      "at": [
+       83,
+       3,
+       -72
+      ],
+      "size": [
+       62.9,
+       62.9,
+       62.9
+      ],
+      "dir": [
+       0.05,
+       -1,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 79
+     },
+     "dx": "Diabetic foot ulcer, superficial"
+    },
+    {
+     "label": "Deep and infected ulcer",
+     "view": {
+      "at": [
+       83,
+       3,
+       -72
+      ],
+      "size": [
+       62.9,
+       62.9,
+       62.9
+      ],
+      "dir": [
+       0.05,
+       -1,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 79
+     },
+     "dx": "Infected diabetic foot ulcer, deep",
+     "plain": "The wound on your foot is deep and infected. You may not feel pain, but it is serious and needs treatment now. Taking pressure off is part of the treatment."
+    },
+    {
+     "label": "Bone infection",
+     "view": {
+      "at": [
+       83,
+       3,
+       -72
+      ],
+      "size": [
+       62.9,
+       62.9,
+       62.9
+      ],
+      "dir": [
+       0.05,
+       -1,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 79
+     },
+     "dx": "Diabetic foot osteomyelitis",
+     "plain": "The infection in your wound has reached the bone. This is serious and needs treatment now, even if it does not hurt."
+    }
+   ]
+  },
+  {
+   "key": "ulcer-mid",
+   "name": "Diabetic foot ulcer: under the second toe joint",
+   "group": "Diabetic foot and circulation",
+   "about": "Pressure on skin without protective feeling. Depth, infection and blood supply decide the treatment. Site can be changed below the stages.",
+   "note": "Needs early review: this can get worse within days.",
+   "word": "Stage",
+   "start": 3,
+   "conditions": [
+    "Pre-ulcerative callus",
+    "Diabetic foot ulcer, superficial",
+    "Infected diabetic foot ulcer, deep",
+    "Diabetic foot osteomyelitis",
+    "Diabetic foot ulcer, deep",
+    "Infected diabetic foot ulcer"
+   ],
+   "plain": [
+    "Diabetic foot ulcer",
+    "Pressure has worn a hole in the skin of your foot. You may not feel pain, but it is serious, because infection can reach the bone. Taking pressure off is the most important treatment."
+   ],
+   "help": [
+    "Keep weight off the wound as advised",
+    "Clean dressings; do not cut or treat it yourself",
+    "Come back the same day for redness, smell, fever or black skin"
+   ],
+   "stages": [
+    {
+     "label": "Warning sign: callus with bleeding under it",
+     "view": {
+      "at": [
+       94,
+       0,
+       74
+      ],
+      "size": [
+       62.9,
+       62.9,
+       62.9
+      ],
+      "dir": [
+       0.05,
+       -1,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 90
+     },
+     "dx": "Pre-ulcerative callus",
+     "plain": "Hard skin has built up where your foot takes too much pressure, and there is bleeding under it. This is a warning: without less pressure here, a wound can open."
+    },
+    {
+     "label": "Shallow ulcer",
+     "view": {
+      "at": [
+       94,
+       0,
+       74
+      ],
+      "size": [
+       62.9,
+       62.9,
+       62.9
+      ],
+      "dir": [
+       0.05,
+       -1,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 90
+     },
+     "dx": "Diabetic foot ulcer, superficial"
+    },
+    {
+     "label": "Deep and infected ulcer",
+     "view": {
+      "at": [
+       94,
+       0,
+       74
+      ],
+      "size": [
+       62.9,
+       62.9,
+       62.9
+      ],
+      "dir": [
+       0.05,
+       -1,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 90
+     },
+     "dx": "Infected diabetic foot ulcer, deep",
+     "plain": "The wound on your foot is deep and infected. You may not feel pain, but it is serious and needs treatment now. Taking pressure off is part of the treatment."
+    },
+    {
+     "label": "Bone infection",
+     "view": {
+      "at": [
+       94,
+       0,
+       74
+      ],
+      "size": [
+       62.9,
+       62.9,
+       62.9
+      ],
+      "dir": [
+       0.05,
+       -1,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 90
+     },
+     "dx": "Diabetic foot osteomyelitis",
+     "plain": "The infection in your wound has reached the bone. This is serious and needs treatment now, even if it does not hurt."
+    }
+   ]
+  },
+  {
+   "key": "ulcer-outer",
+   "name": "Diabetic foot ulcer: outer edge of the foot",
+   "group": "Diabetic foot and circulation",
+   "about": "Pressure on skin without protective feeling. Depth, infection and blood supply decide the treatment. Site can be changed below the stages.",
+   "note": "Needs early review: this can get worse within days.",
+   "word": "Stage",
+   "start": 3,
+   "conditions": [
+    "Pre-ulcerative callus",
+    "Diabetic foot ulcer, superficial",
+    "Infected diabetic foot ulcer, deep",
+    "Diabetic foot osteomyelitis",
+    "Diabetic foot ulcer, deep",
+    "Infected diabetic foot ulcer"
+   ],
+   "plain": [
+    "Diabetic foot ulcer",
+    "Pressure has worn a hole in the skin of your foot. You may not feel pain, but it is serious, because infection can reach the bone. Taking pressure off is the most important treatment."
+   ],
+   "help": [
+    "Keep weight off the wound as advised",
+    "Clean dressings; do not cut or treat it yourself",
+    "Come back the same day for redness, smell, fever or black skin"
+   ],
+   "stages": [
+    {
+     "label": "Warning sign: callus with bleeding under it",
+     "view": {
+      "at": [
+       131,
+       2,
+       48
+      ],
+      "size": [
+       62.9,
+       62.9,
+       62.9
+      ],
+      "dir": [
+       0.05,
+       -1,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 127
+     },
+     "dx": "Pre-ulcerative callus",
+     "plain": "Hard skin has built up where your foot takes too much pressure, and there is bleeding under it. This is a warning: without less pressure here, a wound can open."
+    },
+    {
+     "label": "Shallow ulcer",
+     "view": {
+      "at": [
+       131,
+       2,
+       48
+      ],
+      "size": [
+       62.9,
+       62.9,
+       62.9
+      ],
+      "dir": [
+       0.05,
+       -1,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 127
+     },
+     "dx": "Diabetic foot ulcer, superficial"
+    },
+    {
+     "label": "Deep and infected ulcer",
+     "view": {
+      "at": [
+       131,
+       2,
+       48
+      ],
+      "size": [
+       62.9,
+       62.9,
+       62.9
+      ],
+      "dir": [
+       0.05,
+       -1,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 127
+     },
+     "dx": "Infected diabetic foot ulcer, deep",
+     "plain": "The wound on your foot is deep and infected. You may not feel pain, but it is serious and needs treatment now. Taking pressure off is part of the treatment."
+    },
+    {
+     "label": "Bone infection",
+     "view": {
+      "at": [
+       131,
+       2,
+       48
+      ],
+      "size": [
+       62.9,
+       62.9,
+       62.9
+      ],
+      "dir": [
+       0.05,
+       -1,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 127
+     },
+     "dx": "Diabetic foot osteomyelitis",
+     "plain": "The infection in your wound has reached the bone. This is serious and needs treatment now, even if it does not hurt."
+    }
+   ]
+  },
+  {
+   "key": "charcot",
+   "name": "Charcot foot",
+   "group": "Diabetic foot and circulation",
+   "about": "In a foot without feeling, the midfoot bones soften, break and shift. A hot, swollen foot in diabetes is Charcot until shown otherwise.",
+   "note": "Needs early review: this can get worse within days.",
+   "word": "Stage",
+   "start": 3,
+   "conditions": [
+    "Charcot neuroarthropathy, acute",
+    "Charcot neuroarthropathy, bones breaking up",
+    "Charcot neuroarthropathy with arch collapse",
+    "Rocker-bottom deformity",
+    "Charcot neuroarthropathy, chronic"
+   ],
+   "plain": [
+    "Charcot foot",
+    "Because the nerves do not warn you, the bones in the middle of your foot have weakened and broken while you kept walking. The foot must be protected in a cast or boot until it is cool and stable."
+   ],
+   "help": [
+    "No walking on it without the cast or boot",
+    "Regular checks of temperature and shape",
+    "Special footwear for life"
+   ],
+   "stages": [
+    {
+     "label": "Hot, swollen foot",
+     "view": {
+      "at": [
+       98,
+       45,
+       15
+      ],
+      "size": [
+       192.4,
+       192.4,
+       192.4
+      ],
+      "dir": [
+       -1,
+       0.18,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 88
+     },
+     "dx": "Charcot neuroarthropathy, acute",
+     "plain": "Because the nerves do not warn you, the middle of your foot has been harmed without much pain. It is hot and swollen, and the bones can break. It must be protected in a cast or boot now."
+    },
+    {
+     "label": "Bones break up",
+     "view": {
+      "at": [
+       98,
+       45,
+       15
+      ],
+      "size": [
+       192.4,
+       192.4,
+       192.4
+      ],
+      "dir": [
+       -1,
+       0.18,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 88
+     },
+     "dx": "Charcot neuroarthropathy, bones breaking up"
+    },
+    {
+     "label": "Arch collapses",
+     "view": {
+      "at": [
+       98,
+       45,
+       15
+      ],
+      "size": [
+       192.4,
+       192.4,
+       192.4
+      ],
+      "dir": [
+       -1,
+       0.18,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 88
+     },
+     "dx": "Charcot neuroarthropathy with arch collapse"
+    },
+    {
+     "label": "Healed as a rocker-bottom foot",
+     "view": {
+      "at": [
+       98,
+       45,
+       15
+      ],
+      "size": [
+       192.4,
+       192.4,
+       192.4
+      ],
+      "dir": [
+       -1,
+       0.18,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 88
+     },
+     "dx": "Rocker-bottom deformity",
+     "plain": "The bones in the middle of your foot broke and have healed in a new shape, with a curved sole. The lowest point takes too much pressure and can get a wound."
+    }
+   ]
+  },
+  {
+   "key": "pad",
+   "name": "Poor circulation and gangrene",
+   "group": "Diabetic foot and circulation",
+   "about": "Narrowed leg arteries starve the foot, and the toes suffer first. Pulses, ankle or toe pressures and vascular referral guide care.",
+   "note": "Needs early review: this can get worse within days.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Peripheral arterial disease",
+    "Peripheral arterial disease, reduced blood flow",
+    "Arterial ulcer of toe",
+    "Dry gangrene of toe",
+    "Critical limb-threatening ischaemia",
+    "Arterial ulcer"
+   ],
+   "plain": [
+    "Poor circulation and gangrene",
+    "The blood vessels to your foot are narrowed, so too little blood reaches the toes. Wounds heal poorly, and in the worst stage a toe can turn black."
+   ],
+   "help": [
+    "Stop smoking",
+    "Protect the feet from cuts, heat and tight shoes",
+    "Urgent review for pain at rest, a wound or a black toe"
+   ],
+   "stages": [
+    {
+     "label": "Arteries begin to narrow",
+     "view": {
+      "at": [
+       98,
+       65,
+       20
+      ],
+      "size": [
+       207.2,
+       207.2,
+       207.2
+      ],
+      "dir": [
+       0.75,
+       0.5,
+       0.7
+      ]
+     },
+     "cut": {
+      "x": 74
+     },
+     "dx": "Peripheral arterial disease"
+    },
+    {
+     "label": "Pale, cold foot",
+     "view": {
+      "at": [
+       98,
+       65,
+       20
+      ],
+      "size": [
+       207.2,
+       207.2,
+       207.2
+      ],
+      "dir": [
+       0.75,
+       0.5,
+       0.7
+      ]
+     },
+     "cut": {
+      "x": 74
+     },
+     "dx": "Peripheral arterial disease, reduced blood flow"
+    },
+    {
+     "label": "Wound on the toe",
+     "view": {
+      "at": [
+       88,
+       15,
+       125
+      ],
+      "size": [
+       59.2,
+       59.2,
+       59.2
+      ],
+      "dir": [
+       -0.35,
+       0.2,
+       1
+      ]
+     },
+     "cut": {
+      "z": -30
+     },
+     "dx": "Arterial ulcer of toe",
+     "plain": "Too little blood reaches your toes, and a wound has opened that cannot heal well by itself. The blood flow needs to be checked soon."
+    },
+    {
+     "label": "Dry gangrene of the toe",
+     "view": {
+      "at": [
+       88,
+       18,
+       112
+      ],
+      "size": [
+       77.7,
+       77.7,
+       77.7
+      ],
+      "dir": [
+       -0.55,
+       0.6,
+       0.75
+      ]
+     },
+     "cut": {
+      "z": -30
+     },
+     "dx": "Dry gangrene of toe",
+     "plain": "The blood flow to part of your foot has stopped, and the toe tissue has died. You need urgent specialist care to protect the rest of the foot."
+    }
+   ]
+  },
+  {
+   "key": "infection",
+   "name": "Foot infection and abscess",
+   "group": "Diabetic foot and circulation",
+   "about": "Infection often enters between the toes. Spreading redness, fever or severe pain needs urgent care, above all in diabetes.",
+   "note": "Needs early review: this can get worse within days.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Web space infection",
+    "Cellulitis of foot",
+    "Foot abscess",
+    "Severe foot infection, possible necrotising infection",
+    "Necrotising soft tissue infection"
+   ],
+   "plain": [
+    "Foot infection and abscess",
+    "Germs have entered through a small break in the skin, often between the toes. The skin is red, hot and swollen. It needs treatment soon, before it spreads."
+   ],
+   "help": [
+    "Take the full course of prescribed medicine",
+    "Rest with the foot raised",
+    "Return at once if the redness spreads or you have fever"
+   ],
+   "stages": [
+    {
+     "label": "Infected web space",
+     "view": {
+      "at": [
+       98,
+       40,
+       60
+      ],
+      "size": [
+       155.4,
+       155.4,
+       155.4
+      ],
+      "dir": [
+       0.05,
+       1,
+       0.3
+      ]
+     },
+     "cut": {
+      "x": 122
+     },
+     "dx": "Web space infection"
+    },
+    {
+     "label": "Spreading redness (cellulitis)",
+     "view": {
+      "at": [
+       98,
+       40,
+       60
+      ],
+      "size": [
+       155.4,
+       155.4,
+       155.4
+      ],
+      "dir": [
+       0.05,
+       1,
+       0.3
+      ]
+     },
+     "cut": {
+      "x": 127
+     },
+     "dx": "Cellulitis of foot"
+    },
+    {
+     "label": "Abscess",
+     "view": {
+      "at": [
+       98,
+       40,
+       60
+      ],
+      "size": [
+       155.4,
+       155.4,
+       155.4
+      ],
+      "dir": [
+       0.05,
+       1,
+       0.3
+      ]
+     },
+     "cut": {
+      "x": 127
+     },
+     "dx": "Foot abscess",
+     "plain": "A pocket of pus has formed inside your foot. It usually has to be drained, together with medicine."
+    },
+    {
+     "label": "Severe: skin breaking down",
+     "view": {
+      "at": [
+       98,
+       40,
+       60
+      ],
+      "size": [
+       155.4,
+       155.4,
+       155.4
+      ],
+      "dir": [
+       0.05,
+       1,
+       0.3
+      ]
+     },
+     "cut": {
+      "x": 127
+     },
+     "dx": "Severe foot infection, possible necrotising infection",
+     "plain": "The infection is severe, and the skin is breaking down. This needs hospital treatment at once."
+    }
+   ]
+  },
+  {
+   "key": "sprain",
+   "name": "Ankle sprain",
+   "group": "Injuries",
+   "about": "Rolling inwards injures the outer ligaments: first the anterior talofibular, then the calcaneofibular ligament.",
+   "word": "Grade",
+   "start": 2,
+   "conditions": [
+    "Lateral ankle sprain, grade 1",
+    "Lateral ankle sprain, grade 2",
+    "Lateral ankle sprain, grade 3",
+    "Lateral ankle sprain, healing",
+    "Chronic ankle instability"
+   ],
+   "plain": [
+    "Ankle sprain",
+    "You rolled your ankle and hurt the bands that hold the outer side. They can be stretched or torn. With support and exercises most heal well."
+   ],
+   "help": [
+    "Support, cold packs and keeping the leg raised at first",
+    "Start gentle movement early, then balance exercises",
+    "X-ray if you cannot take four steps"
+   ],
+   "stages": [
+    {
+     "label": "Stretched",
+     "view": {
+      "at": [
+       98,
+       65,
+       -42
+      ],
+      "size": [
+       85.1,
+       85.1,
+       85.1
+      ],
+      "dir": [
+       1,
+       0.12,
+       0.35
+      ]
+     },
+     "cut": {
+      "x": 97
+     },
+     "dx": "Lateral ankle sprain, grade 1",
+     "plain": "You rolled your ankle and stretched the bands that hold the outer side. With support and exercises this usually heals well."
+    },
+    {
+     "label": "Partly torn",
+     "view": {
+      "at": [
+       98,
+       65,
+       -42
+      ],
+      "size": [
+       85.1,
+       85.1,
+       85.1
+      ],
+      "dir": [
+       1,
+       0.12,
+       0.35
+      ]
+     },
+     "cut": {
+      "x": 97
+     },
+     "dx": "Lateral ankle sprain, grade 2",
+     "plain": "You rolled your ankle and partly tore a band that holds the outer side. With support and exercises most heal well."
+    },
+    {
+     "label": "Completely torn",
+     "view": {
+      "at": [
+       98,
+       65,
+       -42
+      ],
+      "size": [
+       85.1,
+       85.1,
+       85.1
+      ],
+      "dir": [
+       1,
+       0.12,
+       0.35
+      ]
+     },
+     "cut": {
+      "x": 97
+     },
+     "dx": "Lateral ankle sprain, grade 3",
+     "plain": "You rolled your ankle and a band that holds the outer side has torn completely. It needs good support first, then exercises."
+    },
+    {
+     "label": "Healing",
+     "view": {
+      "at": [
+       98,
+       65,
+       -42
+      ],
+      "size": [
+       85.1,
+       85.1,
+       85.1
+      ],
+      "dir": [
+       1,
+       0.12,
+       0.35
+      ]
+     },
+     "cut": {
+      "x": 97
+     },
+     "dx": "Lateral ankle sprain, healing",
+     "plain": "The torn band at the outer side of your ankle is healing. Balance exercises help to prevent another sprain."
+    }
+   ]
+  },
+  {
+   "key": "anklefx",
+   "name": "Ankle fracture",
+   "group": "Injuries",
+   "about": "Weber A lies below the joint line, B at its level, C above it. Injury on both sides makes the ankle unstable.",
+   "word": "Type",
+   "start": 2,
+   "conditions": [
+    "Lateral malleolus fracture (Weber A)",
+    "Lateral malleolus fracture (Weber B)",
+    "Fibula fracture above the ankle joint (Weber C)",
+    "Bimalleolar fracture",
+    "Lateral malleolus fracture (Weber C)",
+    "Trimalleolar fracture"
+   ],
+   "plain": [
+    "Ankle fracture",
+    "One or more of the bones that form your ankle are broken. If the pieces still sit well, a boot or cast can be enough. If they have moved, an operation may be needed."
+   ],
+   "help": [
+    "Keep weight off until told otherwise",
+    "Keep the leg raised; watch the toes for numbness or colour change",
+    "Follow-up X-rays"
+   ],
+   "stages": [
+    {
+     "label": "Weber A: below the joint",
+     "view": {
+      "at": [
+       88,
+       85,
+       -40
+      ],
+      "size": [
+       118.4,
+       118.4,
+       118.4
+      ],
+      "dir": [
+       0.55,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": -52
+     },
+     "dx": "Lateral malleolus fracture (Weber A)"
+    },
+    {
+     "label": "Weber B: at the joint",
+     "view": {
+      "at": [
+       88,
+       85,
+       -40
+      ],
+      "size": [
+       118.4,
+       118.4,
+       118.4
+      ],
+      "dir": [
+       0.55,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": -50
+     },
+     "dx": "Lateral malleolus fracture (Weber B)"
+    },
+    {
+     "label": "Weber C: above the joint",
+     "view": {
+      "at": [
+       88,
+       85,
+       -40
+      ],
+      "size": [
+       118.4,
+       118.4,
+       118.4
+      ],
+      "dir": [
+       0.55,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": -48
+     },
+     "dx": "Fibula fracture above the ankle joint (Weber C)"
+    },
+    {
+     "label": "Both sides broken",
+     "view": {
+      "at": [
+       88,
+       85,
+       -40
+      ],
+      "size": [
+       118.4,
+       118.4,
+       118.4
+      ],
+      "dir": [
+       0.55,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": -50
+     },
+     "dx": "Bimalleolar fracture",
+     "plain": "The bones on both sides of your ankle are broken. This makes the ankle unstable, so an operation is often needed."
+    }
+   ]
+  },
+  {
+   "key": "fifthmet",
+   "name": "Fifth metatarsal fracture",
+   "group": "Injuries",
+   "about": "The zone decides healing: base avulsions heal well, Jones fractures have a poorer blood supply and heal slowly.",
+   "word": "Type",
+   "start": 1,
+   "conditions": [
+    "Avulsion fracture, fifth metatarsal base (zone 1)",
+    "Jones fracture (zone 2)",
+    "Proximal shaft stress fracture (zone 3)",
+    "Spiral fracture, fifth metatarsal shaft"
+   ],
+   "plain": [
+    "Fifth metatarsal fracture",
+    "The long bone on the outer side of your foot is broken. The exact place matters, because some of these breaks heal slowly and need more protection."
+   ],
+   "help": [
+    "Boot or stiff shoe as advised",
+    "Some types need no weight for several weeks",
+    "Follow-up X-rays to see it has healed"
+   ],
+   "stages": [
+    {
+     "label": "Avulsion at the base",
+     "view": {
+      "at": [
+       115,
+       28,
+       15
+      ],
+      "size": [
+       92.5,
+       92.5,
+       92.5
+      ],
+      "dir": [
+       0.8,
+       0.9,
+       0.15
+      ]
+     },
+     "cut": {
+      "x": 110
+     },
+     "dx": "Avulsion fracture, fifth metatarsal base (zone 1)"
+    },
+    {
+     "label": "Jones fracture",
+     "view": {
+      "at": [
+       115,
+       28,
+       15
+      ],
+      "size": [
+       92.5,
+       92.5,
+       92.5
+      ],
+      "dir": [
+       0.8,
+       0.9,
+       0.15
+      ]
+     },
+     "cut": {
+      "x": 113
+     },
+     "dx": "Jones fracture (zone 2)"
+    },
+    {
+     "label": "Stress fracture of the shaft",
+     "view": {
+      "at": [
+       115,
+       28,
+       15
+      ],
+      "size": [
+       92.5,
+       92.5,
+       92.5
+      ],
+      "dir": [
+       0.8,
+       0.9,
+       0.15
+      ]
+     },
+     "cut": {
+      "x": 117
+     },
+     "dx": "Proximal shaft stress fracture (zone 3)"
+    },
+    {
+     "label": "Spiral break of the shaft",
+     "view": {
+      "at": [
+       115,
+       28,
+       15
+      ],
+      "size": [
+       92.5,
+       92.5,
+       92.5
+      ],
+      "dir": [
+       0.8,
+       0.9,
+       0.15
+      ]
+     },
+     "cut": {
+      "x": 127
+     },
+     "dx": "Spiral fracture, fifth metatarsal shaft"
+    }
+   ]
+  },
+  {
+   "key": "stressfx",
+   "name": "Metatarsal stress fracture",
+   "group": "Injuries",
+   "about": "Repeated load on the second metatarsal shaft. Early X-rays can be normal; new bone appears after two to three weeks.",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Metatarsal stress reaction",
+    "Second metatarsal stress fracture",
+    "Second metatarsal fracture, complete",
+    "Second metatarsal stress fracture, healing",
+    "Healing stress fracture"
+   ],
+   "plain": [
+    "Metatarsal stress fracture",
+    "Repeated loading, for example more running than usual, has made a small crack in a foot bone. It heals with rest from impact, and new bone forms around it."
+   ],
+   "help": [
+    "Stop running and jumping; walk in a stiff shoe or boot",
+    "Return to sport step by step",
+    "Check training, shoes, vitamin D and nutrition"
+   ],
+   "stages": [
+    {
+     "label": "Bone under stress",
+     "view": {
+      "at": [
+       91,
+       42,
+       50
+      ],
+      "size": [
+       96.2,
+       96.2,
+       96.2
+      ],
+      "dir": [
+       0.05,
+       1,
+       0.3
+      ]
+     },
+     "cut": {
+      "x": 90.2
+     },
+     "dx": "Metatarsal stress reaction",
+     "plain": "Repeated loading, for example more running than usual, has strained a foot bone. It has not cracked. Rest from impact now can prevent a break."
+    },
+    {
+     "label": "Hairline crack",
+     "view": {
+      "at": [
+       91,
+       42,
+       50
+      ],
+      "size": [
+       96.2,
+       96.2,
+       96.2
+      ],
+      "dir": [
+       0.05,
+       1,
+       0.3
+      ]
+     },
+     "cut": {
+      "x": 90.2
+     },
+     "dx": "Second metatarsal stress fracture"
+    },
+    {
+     "label": "Complete break",
+     "view": {
+      "at": [
+       91,
+       42,
+       50
+      ],
+      "size": [
+       96.2,
+       96.2,
+       96.2
+      ],
+      "dir": [
+       0.05,
+       1,
+       0.3
+      ]
+     },
+     "cut": {
+      "x": 90.2
+     },
+     "dx": "Second metatarsal fracture, complete",
+     "plain": "A foot bone that was under repeated strain has now broken through. It needs protection until it has healed."
+    },
+    {
+     "label": "Healing with new bone",
+     "view": {
+      "at": [
+       91,
+       42,
+       50
+      ],
+      "size": [
+       96.2,
+       96.2,
+       96.2
+      ],
+      "dir": [
+       0.05,
+       1,
+       0.3
+      ]
+     },
+     "cut": {
+      "x": 93
+     },
+     "dx": "Second metatarsal stress fracture, healing",
+     "plain": "The crack in your foot bone is healing. The thick area is new bone that makes it strong again."
+    }
+   ]
+  },
+  {
+   "key": "lisfranc",
+   "name": "Lisfranc injury (midfoot)",
+   "group": "Injuries",
+   "about": "Injury between the medial cuneiform and the second metatarsal base. A gap on standing X-ray is the key sign and is easily missed.",
+   "word": "Stage",
+   "start": 3,
+   "conditions": [
+    "Lisfranc sprain",
+    "Lisfranc injury with small gap",
+    "Lisfranc injury with displacement",
+    "Lisfranc fracture-dislocation",
+    "Tarsometatarsal joint injury"
+   ],
+   "plain": [
+    "Lisfranc injury (midfoot)",
+    "The joints in the middle of your foot, which hold the arch together, have been injured. If the bones have moved apart they usually need to be put back and fixed."
+   ],
+   "help": [
+    "No weight on the foot until it has been assessed",
+    "Standing X-rays or a CT scan",
+    "Often surgery, then slow return to walking"
+   ],
+   "stages": [
+    {
+     "label": "Sprain, bones in place",
+     "view": {
+      "at": [
+       92,
+       45,
+       32
+      ],
+      "size": [
+       122.1,
+       122.1,
+       122.1
+      ],
+      "dir": [
+       0.05,
+       1,
+       0.3
+      ]
+     },
+     "cut": {
+      "x": 84
+     },
+     "dx": "Lisfranc sprain",
+     "plain": "The bands that hold the middle of your foot together have been hurt, but the bones are still in place. The foot needs protection while they heal."
+    },
+    {
+     "label": "Small gap",
+     "view": {
+      "at": [
+       92,
+       45,
+       32
+      ],
+      "size": [
+       122.1,
+       122.1,
+       122.1
+      ],
+      "dir": [
+       0.05,
+       1,
+       0.3
+      ]
+     },
+     "cut": {
+      "x": 84
+     },
+     "dx": "Lisfranc injury with small gap"
+    },
+    {
+     "label": "Clear gap, second to fifth rays moved",
+     "view": {
+      "at": [
+       92,
+       45,
+       32
+      ],
+      "size": [
+       122.1,
+       122.1,
+       122.1
+      ],
+      "dir": [
+       0.05,
+       1,
+       0.3
+      ]
+     },
+     "cut": {
+      "x": 84
+     },
+     "dx": "Lisfranc injury with displacement"
+    },
+    {
+     "label": "Bones dislocated",
+     "view": {
+      "at": [
+       92,
+       45,
+       32
+      ],
+      "size": [
+       122.1,
+       122.1,
+       122.1
+      ],
+      "dir": [
+       0.05,
+       1,
+       0.3
+      ]
+     },
+     "cut": {
+      "x": 84
+     },
+     "dx": "Lisfranc fracture-dislocation"
+    }
+   ]
+  },
+  {
+   "key": "gout",
+   "name": "Gout of the big toe",
+   "group": "Joints",
+   "about": "Urate crystals in the first metatarsophalangeal joint. Tophi and punched-out bone edges appear after years without control.",
+   "word": "Stage",
+   "start": 1,
+   "conditions": [
+    "Acute gout, first MTP joint",
+    "Intercritical gout",
+    "Recurrent gout with bone erosion",
+    "Chronic tophaceous gout"
+   ],
+   "plain": [
+    "Gout of the big toe",
+    "Tiny sharp crystals from uric acid have collected in your big-toe joint. In an attack it becomes red, hot and very painful. Keeping uric acid low prevents new attacks and lumps."
+   ],
+   "help": [
+    "Treat attacks early; rest and cool the joint",
+    "Long-term treatment if attacks return",
+    "Water, less alcohol and fewer sugary drinks"
+   ],
+   "stages": [
+    {
+     "label": "Acute attack",
+     "view": {
+      "at": [
+       74,
+       26,
+       85
+      ],
+      "size": [
+       92.5,
+       92.5,
+       92.5
+      ],
+      "dir": [
+       -0.55,
+       0.6,
+       0.75
+      ]
+     },
+     "cut": {
+      "z": 83
+     },
+     "dx": "Acute gout, first MTP joint"
+    },
+    {
+     "label": "Between attacks: crystals remain",
+     "view": {
+      "at": [
+       74,
+       26,
+       85
+      ],
+      "size": [
+       92.5,
+       92.5,
+       92.5
+      ],
+      "dir": [
+       -0.55,
+       0.6,
+       0.75
+      ]
+     },
+     "cut": {
+      "z": 83
+     },
+     "dx": "Intercritical gout",
+     "plain": "The attack is over, but tiny uric acid crystals are still in your big-toe joint. Keeping uric acid low prevents the next attack."
+    },
+    {
+     "label": "Repeated attacks, bone damage",
+     "view": {
+      "at": [
+       74,
+       26,
+       85
+      ],
+      "size": [
+       92.5,
+       92.5,
+       92.5
+      ],
+      "dir": [
+       -0.55,
+       0.6,
+       0.75
+      ]
+     },
+     "cut": {
+      "z": 83
+     },
+     "dx": "Recurrent gout with bone erosion",
+     "plain": "Repeated gout attacks have begun to damage the bone at your big-toe joint. Keeping uric acid low can stop this."
+    },
+    {
+     "label": "Tophi: chalky lumps",
+     "view": {
+      "at": [
+       74,
+       26,
+       85
+      ],
+      "size": [
+       92.5,
+       92.5,
+       92.5
+      ],
+      "dir": [
+       -0.55,
+       0.6,
+       0.75
+      ]
+     },
+     "cut": {
+      "z": 83
+     },
+     "dx": "Chronic tophaceous gout",
+     "plain": "Uric acid crystals have built up into chalky lumps around your big-toe joint. Long-term treatment can make them shrink."
+    }
+   ]
+  },
+  {
+   "key": "ankleoa",
+   "name": "Ankle arthritis",
+   "group": "Joints",
+   "about": "Usually follows an old fracture or repeated sprains. The space narrows, spurs form at the edges and the talus may tilt.",
+   "word": "Stage",
+   "start": 3,
+   "conditions": [
+    "Ankle osteoarthritis, early",
+    "Ankle osteoarthritis, mild",
+    "Ankle osteoarthritis, moderate",
+    "Ankle osteoarthritis, severe",
+    "Ankle osteoarthritis",
+    "Post-traumatic ankle arthritis",
+    "Rheumatoid arthritis of ankle"
+   ],
+   "plain": [
+    "Ankle arthritis",
+    "The smooth lining of your ankle joint has worn down, often years after an injury. The bones move closer together and extra bone grows at the edges."
+   ],
+   "help": [
+    "Supportive or rocker-soled shoes, a brace",
+    "Strength and weight management",
+    "Injection or surgery if daily life is limited"
+   ],
+   "stages": [
+    {
+     "label": "Early wear",
+     "view": {
+      "at": [
+       78,
+       82,
+       -36
+      ],
+      "size": [
+       92.5,
+       92.5,
+       92.5
+      ],
+      "dir": [
+       0.35,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": -38
+     },
+     "dx": "Ankle osteoarthritis, early",
+     "plain": "The smooth lining of your ankle joint is starting to wear, often after an old injury."
+    },
+    {
+     "label": "Narrower joint, small spurs",
+     "view": {
+      "at": [
+       78,
+       82,
+       -36
+      ],
+      "size": [
+       92.5,
+       92.5,
+       92.5
+      ],
+      "dir": [
+       0.35,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": -38
+     },
+     "dx": "Ankle osteoarthritis, mild"
+    },
+    {
+     "label": "Clear narrowing and spurs",
+     "view": {
+      "at": [
+       78,
+       82,
+       -36
+      ],
+      "size": [
+       92.5,
+       92.5,
+       92.5
+      ],
+      "dir": [
+       0.35,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": -38
+     },
+     "dx": "Ankle osteoarthritis, moderate"
+    },
+    {
+     "label": "Bone on bone",
+     "view": {
+      "at": [
+       78,
+       82,
+       -36
+      ],
+      "size": [
+       92.5,
+       92.5,
+       92.5
+      ],
+      "dir": [
+       0.35,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": -38
+     },
+     "dx": "Ankle osteoarthritis, severe"
+    }
+   ]
+  },
+  {
+   "key": "ingrown",
+   "name": "Ingrown toenail",
+   "group": "Skin and nails",
+   "about": "The nail edge digs into the fold, which swells, becomes infected and grows moist red tissue over the nail.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Ingrown toenail (onychocryptosis)",
+    "Infected ingrown toenail",
+    "Ingrown toenail with granulation tissue",
+    "Partial nail avulsion, follow-up",
+    "Paronychia"
+   ],
+   "plain": [
+    "Ingrown toenail",
+    "The edge of your nail is growing into the skin beside it. The skin reacts with swelling, redness and sometimes pus. Removing a thin strip of nail usually solves it."
+   ],
+   "help": [
+    "Cut nails straight across, not too short",
+    "Roomy shoes and dry feet",
+    "Do not dig at the corner yourself, above all with diabetes"
+   ],
+   "stages": [
+    {
+     "label": "Red, sore edge",
+     "view": {
+      "at": [
+       84,
+       20,
+       129
+      ],
+      "size": [
+       37,
+       37,
+       37
+      ],
+      "dir": [
+       -0.5,
+       0.85,
+       0.6
+      ]
+     },
+     "cut": {
+      "x": 74
+     },
+     "dx": "Ingrown toenail (onychocryptosis)",
+     "plain": "The edge of your nail is growing into the skin beside it. The skin there is red and sore."
+    },
+    {
+     "label": "Infected, with pus",
+     "view": {
+      "at": [
+       84,
+       20,
+       129
+      ],
+      "size": [
+       37,
+       37,
+       37
+      ],
+      "dir": [
+       -0.5,
+       0.85,
+       0.6
+      ]
+     },
+     "cut": {
+      "x": 74
+     },
+     "dx": "Infected ingrown toenail",
+     "plain": "The edge of your nail has grown into the skin beside it, and the skin is infected. Removing a thin strip of nail usually solves it."
+    },
+    {
+     "label": "Extra tissue over the nail",
+     "view": {
+      "at": [
+       84,
+       20,
+       129
+      ],
+      "size": [
+       37,
+       37,
+       37
+      ],
+      "dir": [
+       -0.5,
+       0.85,
+       0.6
+      ]
+     },
+     "cut": {
+      "x": 74
+     },
+     "dx": "Ingrown toenail with granulation tissue",
+     "plain": "The edge of your nail has grown into the skin, and soft red tissue has grown over it. Removing a thin strip of nail usually solves it."
+    },
+    {
+     "label": "After removing the nail edge",
+     "view": {
+      "at": [
+       84,
+       20,
+       129
+      ],
+      "size": [
+       37,
+       37,
+       37
+      ],
+      "dir": [
+       -0.5,
+       0.85,
+       0.6
+      ]
+     },
+     "cut": {
+      "x": 74
+     },
+     "dx": "Partial nail avulsion, follow-up",
+     "plain": "A thin strip of nail has been removed so that it no longer grows into the skin. Keep the toe clean and dry while it heals."
+    }
+   ]
+  },
+  {
+   "key": "fungalnail",
+   "name": "Fungal nail",
+   "group": "Skin and nails",
+   "about": "Usually starts at the free edge and moves back. Take a nail sample before long treatment, as other diseases look alike.",
+   "word": "Stage",
+   "start": 3,
+   "conditions": [
+    "Onychomycosis, distal",
+    "Onychomycosis, total dystrophic",
+    "Onychomycosis, several nails",
+    "Nail psoriasis (to exclude)",
+    "Traumatic nail change"
+   ],
+   "plain": [
+    "Fungal nail",
+    "A fungus is growing in your nail. The nail turns yellow, thick and crumbly. New healthy nail grows slowly, so treatment takes many months."
+   ],
+   "help": [
+    "Keep feet dry; change socks every day",
+    "Treat athlete’s foot at the same time",
+    "Do not share clippers; expect 12 months or more for a new big toenail"
+   ],
+   "stages": [
+    {
+     "label": "White-yellow tip",
+     "view": {
+      "at": [
+       104,
+       20,
+       126
+      ],
+      "size": [
+       65.1,
+       65.1,
+       65.1
+      ],
+      "dir": [
+       0.05,
+       1,
+       0.75
+      ]
+     },
+     "cut": {
+      "x": 84
+     },
+     "dx": "Onychomycosis, distal",
+     "plain": "A fungus has started to grow at the tip of your nail and turns it white or yellow. New healthy nail grows slowly, so treatment takes many months."
+    },
+    {
+     "label": "Half the nail",
+     "view": {
+      "at": [
+       104,
+       20,
+       126
+      ],
+      "size": [
+       65.1,
+       65.1,
+       65.1
+      ],
+      "dir": [
+       0.05,
+       1,
+       0.75
+      ]
+     },
+     "cut": {
+      "x": 84
+     },
+     "dx": "Onychomycosis, distal"
+    },
+    {
+     "label": "Whole nail thick and yellow",
+     "view": {
+      "at": [
+       104,
+       20,
+       126
+      ],
+      "size": [
+       65.1,
+       65.1,
+       65.1
+      ],
+      "dir": [
+       0.05,
+       1,
+       0.75
+      ]
+     },
+     "cut": {
+      "x": 84
+     },
+     "dx": "Onychomycosis, total dystrophic"
+    },
+    {
+     "label": "Several crumbling nails",
+     "view": {
+      "at": [
+       104,
+       20,
+       126
+      ],
+      "size": [
+       65.1,
+       65.1,
+       65.1
+      ],
+      "dir": [
+       0.05,
+       1,
+       0.75
+      ]
+     },
+     "cut": {
+      "x": 84
+     },
+     "dx": "Onychomycosis, several nails",
+     "plain": "A fungus is growing in several of your nails. They are yellow, thick and crumbly. New healthy nail grows slowly, so treatment takes many months."
+    }
+   ]
+  },
+  {
+   "key": "corn",
+   "name": "Corns and callus",
+   "group": "Skin and nails",
+   "about": "Thick skin from pressure and rubbing. The cause, such as shoes, toe shape or load, needs attention, or it returns.",
+   "word": "Type",
+   "start": 1,
+   "conditions": [
+    "Callus (tyloma)",
+    "Hard corn (heloma durum)",
+    "Soft corn (heloma molle)",
+    "Fissured heel"
+   ],
+   "plain": [
+    "Corns and callus",
+    "Your skin has become thick to protect itself from pressure. A corn has a hard centre that presses inwards and hurts. Better-fitting shoes stop it from coming back."
+   ],
+   "help": [
+    "Moisturiser every day; gentle filing",
+    "Shoes that fit, and padding",
+    "With diabetes or poor circulation, let a podiatrist treat it"
+   ],
+   "stages": [
+    {
+     "label": "Callus under the ball of the foot",
+     "view": {
+      "at": [
+       92,
+       2,
+       66
+      ],
+      "size": [
+       77.7,
+       77.7,
+       77.7
+      ],
+      "dir": [
+       0.05,
+       -1,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 78
+     },
+     "dx": "Callus (tyloma)",
+     "plain": "The skin under the ball of your foot has become thick to protect itself from pressure."
+    },
+    {
+     "label": "Hard corn on the little toe",
+     "view": {
+      "at": [
+       138,
+       17,
+       82
+      ],
+      "size": [
+       38.5,
+       38.5,
+       38.5
+      ],
+      "dir": [
+       1,
+       0.75,
+       0.5
+      ]
+     },
+     "cut": {
+      "x": 144
+     },
+     "dx": "Hard corn (heloma durum)",
+     "plain": "Pressure from the shoe has made a corn on your little toe. Its hard centre presses inwards and hurts. Better-fitting shoes stop it from coming back."
+    },
+    {
+     "label": "Soft corn between the toes",
+     "view": {
+      "at": [
+       134,
+       14,
+       96
+      ],
+      "size": [
+       35.5,
+       35.5,
+       35.5
+      ],
+      "dir": [
+       0.35,
+       0.55,
+       1
+      ]
+     },
+     "cut": {
+      "z": 93
+     },
+     "dx": "Soft corn (heloma molle)",
+     "plain": "Two toes press against each other and have made a corn between them. It stays soft and white because the skin there is damp."
+    },
+    {
+     "label": "Cracked heel",
+     "view": {
+      "at": [
+       73,
+       22,
+       -92
+      ],
+      "size": [
+       66.6,
+       66.6,
+       66.6
+      ],
+      "dir": [
+       -0.2,
+       0.12,
+       -1
+      ]
+     },
+     "cut": {
+      "z": -98
+     },
+     "dx": "Fissured heel",
+     "plain": "The thick, dry skin on your heel has cracked. Deep cracks can hurt, bleed or let germs in."
+    }
+   ]
+  },
+  {
+   "key": "wart",
+   "name": "Plantar wart (verruca)",
+   "group": "Skin and nails",
+   "about": "Caused by human papillomavirus. It breaks the skin lines and shows dark dots, and hurts when pinched, unlike a corn.",
+   "word": "Type",
+   "start": 1,
+   "conditions": [
+    "Plantar wart",
+    "Plantar warts, multiple",
+    "Mosaic plantar warts",
+    "Plantar wart, clearing after treatment",
+    "Corn (to exclude)"
+   ],
+   "plain": [
+    "Plantar wart (verruca)",
+    "A common virus has made a small rough growth in the skin of your sole. It is harmless, and many go away on their own, but it can hurt when you walk."
+   ],
+   "help": [
+    "Salicylic acid or freezing, if it bothers you",
+    "Do not pick it; wear slippers in wet shared areas",
+    "It can take months to clear"
+   ],
+   "stages": [
+    {
+     "label": "Single wart",
+     "view": {
+      "at": [
+       92,
+       2,
+       66
+      ],
+      "size": [
+       74,
+       74,
+       74
+      ],
+      "dir": [
+       0.05,
+       -1,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 96
+     },
+     "dx": "Plantar wart"
+    },
+    {
+     "label": "Several warts",
+     "view": {
+      "at": [
+       92,
+       2,
+       66
+      ],
+      "size": [
+       74,
+       74,
+       74
+      ],
+      "dir": [
+       0.05,
+       -1,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 96
+     },
+     "dx": "Plantar warts, multiple",
+     "plain": "A common virus has made several small rough growths in the skin of your sole. They are harmless, but they can hurt when you walk."
+    },
+    {
+     "label": "Mosaic: joined together",
+     "view": {
+      "at": [
+       92,
+       2,
+       66
+      ],
+      "size": [
+       74,
+       74,
+       74
+      ],
+      "dir": [
+       0.05,
+       -1,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 92
+     },
+     "dx": "Mosaic plantar warts",
+     "plain": "A common virus has made many small warts that have joined into one patch. They are harmless, but can take longer to clear."
+    },
+    {
+     "label": "Clearing after treatment",
+     "view": {
+      "at": [
+       92,
+       2,
+       66
+      ],
+      "size": [
+       74,
+       74,
+       74
+      ],
+      "dir": [
+       0.05,
+       -1,
+       0.12
+      ]
+     },
+     "cut": {
+      "x": 96
+     },
+     "dx": "Plantar wart, clearing after treatment",
+     "plain": "The wart on your sole is clearing after treatment. Keep watching the spot until the skin looks normal again."
+    }
+   ]
+  },
+  {
+   "key": "tinea",
+   "name": "Athlete's foot",
+   "group": "Skin and nails",
+   "about": "Fungal skin infection. Between the toes it is white and moist; on the sole it is dry and scaly. It is a common entry point for cellulitis.",
+   "word": "Type",
+   "start": 1,
+   "conditions": [
+    "Tinea pedis, interdigital",
+    "Tinea pedis, moccasin type",
+    "Tinea pedis, vesicular",
+    "Tinea pedis with bacterial infection"
+   ],
+   "plain": [
+    "Athlete's foot",
+    "A fungus is growing on the skin of your foot. It likes warm, damp places such as between the toes. It is easily treated, but it returns if the feet stay damp."
+   ],
+   "help": [
+    "Dry well between the toes",
+    "Use the antifungal for the full time, also after it looks better",
+    "Fresh socks every day; let shoes dry out"
+   ],
+   "stages": [
+    {
+     "label": "Between the toes",
+     "view": {
+      "at": [
+       124,
+       16,
+       98
+      ],
+      "size": [
+       62.9,
+       62.9,
+       62.9
+      ],
+      "dir": [
+       0.3,
+       0.75,
+       1
+      ]
+     },
+     "cut": {
+      "z": 88
+     },
+     "dx": "Tinea pedis, interdigital"
+    },
+    {
+     "label": "Dry, scaly sole",
+     "view": {
+      "at": [
+       90,
+       15,
+       10
+      ],
+      "size": [
+       170.2,
+       170.2,
+       170.2
+      ],
+      "dir": [
+       -0.7,
+       -0.75,
+       0.1
+      ]
+     },
+     "cut": {
+      "x": 90
+     },
+     "dx": "Tinea pedis, moccasin type",
+     "plain": "A fungus is growing on the sole of your foot and makes the skin dry and scaly. It is treatable, but it can return if the feet stay damp."
+    },
+    {
+     "label": "Small blisters on the arch",
+     "view": {
+      "at": [
+       82,
+       12,
+       12
+      ],
+      "size": [
+       85.1,
+       85.1,
+       85.1
+      ],
+      "dir": [
+       -0.55,
+       -0.85,
+       0.1
+      ]
+     },
+     "cut": {
+      "x": 74
+     },
+     "dx": "Tinea pedis, vesicular",
+     "plain": "A fungus is growing on your foot and has caused small itchy blisters. It is treatable, but it can return if the feet stay damp."
+    },
+    {
+     "label": "Cracked and infected",
+     "view": {
+      "at": [
+       124,
+       18,
+       92
+      ],
+      "size": [
+       77.7,
+       77.7,
+       77.7
+      ],
+      "dir": [
+       0.3,
+       0.75,
+       1
+      ]
+     },
+     "cut": {
+      "z": 86
+     },
+     "dx": "Tinea pedis with bacterial infection",
+     "plain": "A fungus has cracked the skin between your toes, and germs have entered. This needs treatment for both."
+    }
+   ]
+  }
+ ]
+}
