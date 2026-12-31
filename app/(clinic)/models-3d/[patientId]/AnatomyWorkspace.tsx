@@ -11,6 +11,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
   CheckCircle2,
+  Contrast,
   Crosshair,
   Download,
   Eye,
@@ -26,6 +27,7 @@ import {
   RotateCcw,
   Rotate3d,
   Scissors,
+  Search,
   Smile,
   Stethoscope,
   Trash2,
@@ -37,13 +39,15 @@ import { StatusBadge, type BadgeTone } from "@/components/app/status-badge";
 import { inputClass } from "@/components/app/styles";
 import { cn } from "@/lib/utils";
 import { ORGAN_CATALOG, type OrganKey } from "@/features/models3d/organ-catalog";
+import { isShown, matchesSearch } from "@/features/models3d/layer-selection";
 import { ORGAN_PROFILES, structureWithSide, sideText, type OrganProfile, type SideChoice } from "@/features/models3d/organ-profiles";
 import { addModelPointAction, deleteModelPointAction, setModelPointStatusAction, updateModelPointAction } from "@/features/models3d/models3d.actions";
 import type { PointAnatomy } from "@/features/models3d/point-rules";
 import { DENTITIONS, dentalPartKey, dentitionWith, toothOfPart, type Dentition } from "@/features/models3d/dental-anatomy";
 import { hasDentalData, toothStates, type DentalChart, type ToothState } from "@/features/models3d/dental-rules";
 import { DentalPanel } from "./DentalPanels";
-import type { AnatomyEngine, Axis, EngineMarker, EngineState, PickHit, Tool } from "./anatomy-engine";
+import type { ChartEngine } from "./cycle-engine";
+import type { Axis, EngineMarker, EngineState, PickHit, Tool } from "./anatomy-engine";
 
 export type AnatomyPoint = {
   id: string;
@@ -106,7 +110,7 @@ export function AnatomyWorkspace({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const tipRef = useRef<HTMLDivElement>(null);
   const labelsRef = useRef<HTMLDivElement>(null);
-  const engineRef = useRef<AnatomyEngine | null>(null);
+  const engineRef = useRef<ChartEngine | null>(null);
   const profile = ORGAN_PROFILES[organKey];
   const organName = ORGAN_CATALOG[organKey].displayName;
   const listRef = useRef<HTMLDivElement>(null);
@@ -119,6 +123,7 @@ export function AnatomyWorkspace({
   const [filter, setFilter] = useState<"all" | Status>("all");
 
   const ready = load === null;
+  const [layerQuery, setLayerQuery] = useState("");
   const [tooth, setTooth] = useState<number | null>(null);
   const shown = useMemo(
     () => points.filter((p) => filter === "all" || p.status === filter),
@@ -161,11 +166,13 @@ export function AnatomyWorkspace({
 
   // Create the 3D engine once.
   useEffect(() => {
-    let engine: AnatomyEngine | null = null;
+    let engine: ChartEngine | null = null;
     let cancelled = false;
-    void import("./anatomy-engine").then(({ AnatomyEngine }) => {
+    // The menstrual cycle model is drawn by its own code; the tools are the same.
+    const viewer = ORGAN_PROFILES[organKey].viewer === "cycle" ? import("./cycle-engine").then((m) => m.CycleEngine) : import("./anatomy-engine").then((m) => m.AnatomyEngine);
+    void viewer.then((Engine) => {
       if (cancelled || !stageRef.current || !canvasRef.current || !tipRef.current || !labelsRef.current) return;
-      engine = new AnatomyEngine(ORGAN_PROFILES[organKey], stageRef.current, canvasRef.current, tipRef.current, labelsRef.current, {
+      engine = new Engine(ORGAN_PROFILES[organKey], stageRef.current, canvasRef.current, tipRef.current, labelsRef.current, {
         onProgress: (text, fraction) => setLoad({ text, fraction }),
         onReady: () => {
           const variants = ORGAN_PROFILES[organKey].variants;
@@ -211,8 +218,9 @@ export function AnatomyWorkspace({
       color: p.status === "Resolved" ? RESOLVED_COLOUR : SEVERITY_COLOUR[p.severity],
       selected: p.id === selectedId,
       partKey: p.anatomy?.partKey ?? null,
+      meshName: p.meshName,
     }));
-    if (pending) list.push({ id: "pending", no: "+", position: pending.position, normal: pending.normal, color: PENDING_COLOUR, selected: true, pending: true });
+    if (pending) list.push({ id: "pending", no: "+", position: pending.position, normal: pending.normal, color: PENDING_COLOUR, selected: true, pending: true, meshName: pending.meshName });
     engine.setMarkers(list);
   }, [shown, selectedId, pending, engineState === null]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -243,6 +251,23 @@ export function AnatomyWorkspace({
     chooseTooth(t);
     engineRef.current?.framePart(dentalPartKey(dentitionWith(t, dentition), t));
   };
+
+  /** What a searchable Layers tab lists. A structure is also found by the name of its layer. */
+  const searching = !!profile.layerSearch && layerQuery.trim() !== "";
+  const layerName = Object.fromEntries(profile.layers.map((l) => [l.key, l.label]));
+  const foundLayers = profile.layers.filter((l) => !searching || matchesSearch(layerQuery.trim(), l.label));
+  const foundItems = (profile.structures?.items ?? []).filter((i) => !searching || matchesSearch(layerQuery.trim(), i.label, layerName[i.group] ?? ""));
+  const foundKeys = searching ? foundItems.map((i) => i.key) : undefined;
+
+  function setAllParts(on: boolean) {
+    if (profile.layerSearch) engineRef.current?.changeParts(on ? "show" : "hide", foundKeys);
+    else engineRef.current?.setAllParts(on);
+  }
+
+  function setPartVisible(key: string, on: boolean) {
+    if (profile.layerSearch) engineRef.current?.changeParts(on ? "show" : "hide", [key]);
+    else engineRef.current?.setPartVisible(key, on);
+  }
 
   function setTool(t: Tool) {
     engineRef.current?.setTool(t);
@@ -321,24 +346,25 @@ export function AnatomyWorkspace({
           </OverlayButton>
         </div>
 
-        {profile.variants && (
-          <div className="absolute right-3 top-3 z-10" title={`${profile.variants.title}: set from the patient's ${profile.variants.chosenFrom ?? "sex"}, change if needed`}>
-            <Segmented>
-              {profile.variants.options.map((o) => (
-                <ToolButton key={o.key} active={st?.variant === o.key} onClick={() => engineRef.current?.setVariant(o.key)} label={o.label} />
-              ))}
-            </Segmented>
-          </div>
-        )}
-        {profile.presets.length > 0 && (
-          <div className="absolute right-3 top-3 z-10">
+        {/* One row, so a chart with both keeps them side by side. */}
+        <div className="absolute right-3 top-3 z-10 flex gap-2">
+          {profile.variants && (
+            <div title={profile.variants.chosenFrom === null ? `${profile.variants.title}: choose what the model shows` : `${profile.variants.title}: set from the patient's ${profile.variants.chosenFrom ?? "sex"}, change if needed`}>
+              <Segmented>
+                {profile.variants.options.map((o) => (
+                  <ToolButton key={o.key} active={st?.variant === o.key} onClick={() => engineRef.current?.setVariant(o.key)} label={o.label} />
+                ))}
+              </Segmented>
+            </div>
+          )}
+          {profile.presets.length > 0 && (
             <Segmented>
               {profile.presets.map((p) => (
                 <ToolButton key={p.key} active={st?.preset === p.key} onClick={() => engineRef.current?.setPreset(p.key)} label={p.label} />
               ))}
             </Segmented>
-          </div>
-        )}
+          )}
+        </div>
         {profile.opacity && (
           <label
             className={cn("absolute right-3 z-10 hidden items-center gap-2 rounded-xl border border-white/15 bg-zinc-900/80 px-3 py-1.5 text-xs font-medium text-zinc-200 backdrop-blur sm:flex", profile.presets.length || profile.variants ? "top-14" : "top-3")}
@@ -528,25 +554,62 @@ export function AnatomyWorkspace({
 
           {tab === "layers" && st && (
             <div className="space-y-6">
-              <section>
+              {profile.layerSearch && <div className="sticky -top-4 z-10 -mx-4 -mt-4 border-b border-zinc-100 bg-white px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900">
+                <div className="flex items-center gap-2">
+                  <div className="relative min-w-0 flex-1">
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+                    <input
+                      type="text"
+                      value={layerQuery}
+                      onChange={(e) => setLayerQuery(e.target.value)}
+                      onKeyDown={(e) => e.key === "Escape" && setLayerQuery("")}
+                      placeholder="Search structures…"
+                      aria-label="Search layers and structures"
+                      autoComplete="off"
+                      className={cn(inputClass, "h-10 pl-9 pr-9")}
+                    />
+                    {layerQuery && (
+                      <button type="button" onClick={() => setLayerQuery("")} aria-label="Clear search" className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200">
+                        <X className="h-4 w-4" />
+                      </button>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => engineRef.current?.changeParts("invert", foundKeys)}
+                    disabled={foundItems.length === 0}
+                    aria-label={searching ? "Invert the found items" : "Invert selection"}
+                    title={searching ? "Invert the found items: hide the shown ones and show the hidden ones" : "Invert selection: hide what is shown and show what is hidden"}
+                    className={buttonClass("secondary", "sm", "h-10 w-10 shrink-0 p-0")}
+                  >
+                    <Contrast className="h-4 w-4" />
+                  </button>
+                </div>
+                {searching && (
+                  <p role="status" className="mt-2 text-xs text-zinc-500">
+                    {foundItems.length === 0 ? `Nothing found for “${layerQuery.trim()}”.` : `${foundItems.length} found. All, None and invert change only these.`}
+                  </p>
+                )}
+              </div>}
+              {foundLayers.length > 0 && <section>
                 <SectionTitle icon={Eye}>{profile.layersTitle}</SectionTitle>
                 <div className="space-y-1">
-                  {profile.layers.map((l) => (
+                  {foundLayers.map((l) => (
                     <CheckRow key={l.key} checked={st.layer[l.key] !== false} onChange={(v) => engineRef.current?.setLayer(l.key, v)}>
                       <span className="h-3 w-3 rounded-sm border border-black/10" style={{ background: l.color }} /> {l.label}
                     </CheckRow>
                   ))}
                 </div>
-                {profile.opacity && (
+                {profile.opacity && !searching && (
                   <div className="mt-3 flex items-center gap-3 text-sm">
                     <span className="w-28 shrink-0 text-zinc-600 dark:text-zinc-400">{profile.opacity.label}</span>
                     <input type="range" min={profile.opacity.min ?? 10} max={100} value={st.opacity} onChange={(e) => engineRef.current?.setOpacity(+e.target.value)} className="flex-1 accent-teal-600" />
                     <span className="w-10 text-right font-mono text-xs text-zinc-500">{st.opacity}%</span>
                   </div>
                 )}
-                {profile.opacity && <p className="mt-1 text-xs text-zinc-400">{profile.opacity.min === 0 ? "Below 60% you can mark structures inside. Raise it to 60% or more to mark the layer itself." : "Below 60% you can mark structures inside."}</p>}
-              </section>
-              {(profile.regions.length > 0 || profile.sides) && (
+                {profile.opacity && !searching && <p className="mt-1 text-xs text-zinc-400">{profile.opacity.min === 0 ? "Below 60% you can mark structures inside. Raise it to 60% or more to mark the layer itself." : "Below 60% you can mark structures inside."}</p>}
+              </section>}
+              {!searching && (profile.regions.length > 0 || profile.sides) && (
                 <section>
                   <SectionTitle icon={Move3d}>{profile.regions.length > 0 ? profile.regionsTitle : "Side"}</SectionTitle>
                   {profile.regions.length > 0 && (
@@ -583,15 +646,15 @@ export function AnatomyWorkspace({
                   </div>
                 </section>
               )}
-              {profile.structures && (
+              {profile.structures && foundItems.length > 0 && (
                 <section>
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <SectionTitle icon={ListTree}>{profile.structures.title}</SectionTitle>
                     <span className="-mt-2 flex gap-1">
-                      <button type="button" onClick={() => engineRef.current?.setAllParts(true)} className={buttonClass("secondary", "sm", "h-7 px-2 text-xs")}>
+                      <button type="button" onClick={() => setAllParts(true)} className={buttonClass("secondary", "sm", "h-7 px-2 text-xs")}>
                         All
                       </button>
-                      <button type="button" onClick={() => engineRef.current?.setAllParts(false)} className={buttonClass("secondary", "sm", "h-7 px-2 text-xs")}>
+                      <button type="button" onClick={() => setAllParts(false)} className={buttonClass("secondary", "sm", "h-7 px-2 text-xs")}>
                         None
                       </button>
                     </span>
@@ -599,7 +662,7 @@ export function AnatomyWorkspace({
                   <p className="mb-2 text-xs text-zinc-400">Tick to show or hide. Click a name to show only that structure and zoom to it.</p>
                   {profile.structures.groups.map((g) => {
                     const variantOff = profile.variants?.options.find((o) => o.key === st.variant)?.hideParts ?? [];
-                    const items = profile.structures!.items.filter((i) => i.group === g.key && !variantOff.includes(i.key));
+                    const items = foundItems.filter((i) => i.group === g.key && !variantOff.includes(i.key));
                     if (!items.length) return null;
                     return (
                       <div key={g.key} className="mb-3">
@@ -609,8 +672,8 @@ export function AnatomyWorkspace({
                             <input
                               type="checkbox"
                               aria-label={`Show ${i.label}`}
-                              checked={!st.hiddenParts[i.key]}
-                              onChange={(e) => engineRef.current?.setPartVisible(i.key, e.target.checked)}
+                              checked={profile.layerSearch ? isShown(i, st) : !st.hiddenParts[i.key]}
+                              onChange={(e) => setPartVisible(i.key, e.target.checked)}
                               className="h-4 w-4 accent-teal-600"
                             />
                             <span className="h-3 w-3 shrink-0 rounded-sm border border-black/10" style={{ background: i.color ?? profile.layers.find((l) => l.key === i.group)?.color ?? "#ccc" }} />
@@ -661,9 +724,11 @@ export function AnatomyWorkspace({
                 );
               })}
               <div className="flex items-center justify-between">
-                <CheckRow inline checked={st.showPlanes} onChange={(v) => engineRef.current?.setShowPlanes(v)}>
-                  Show cutting planes
-                </CheckRow>
+                {profile.viewer !== "cycle" ? (
+                  <CheckRow inline checked={st.showPlanes} onChange={(v) => engineRef.current?.setShowPlanes(v)}>
+                    Show cutting planes
+                  </CheckRow>
+                ) : <span />}
                 <button type="button" onClick={() => engineRef.current?.resetSections()} className={buttonClass("secondary", "sm", "h-8")}>
                   Turn all off
                 </button>

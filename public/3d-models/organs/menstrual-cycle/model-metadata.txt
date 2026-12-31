@@ -1,0 +1,8 @@
+Uterus, tubes, ovaries and pelvis through the menstrual cycle - reference anatomy model for the 3D chart.
+
+Source: HuBMAP Human Reference Atlas, Visible Human Female, CC BY 4.0, as prepared for the
+approved menstrual cycle page; model.json is that page's own data file, unchanged.
+Lining, follicles, corpus luteum and ligaments are drawn by the shaders and are illustrative.
+
+Units: millimetres. Origin: centre of the uterus. Axes: +X patient left, +Y superior, +Z anterior.
+Read by app/(clinic)/models-3d/[patientId]/cycle-model/model.js.
