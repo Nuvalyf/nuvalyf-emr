@@ -1,0 +1,2953 @@
+{
+ "parts": {
+  "disease_shingles": {
+   "label": "Shingles",
+   "layer": "disease",
+   "conditions": [
+    "Herpes zoster (shingles)",
+    "Disseminated zoster",
+    "Post-herpetic neuralgia"
+   ]
+  },
+  "disease_cellulitis": {
+   "label": "Cellulitis and skin abscess",
+   "layer": "disease",
+   "conditions": [
+    "Cellulitis",
+    "Erysipelas",
+    "Cutaneous abscess",
+    "Lymphangitis",
+    "Suspected necrotising infection"
+   ]
+  },
+  "disease_tonsillitis": {
+   "label": "Tonsillitis",
+   "layer": "disease",
+   "conditions": [
+    "Viral tonsillitis",
+    "Streptococcal tonsillitis",
+    "Peritonsillar abscess",
+    "Recurrent tonsillitis"
+   ]
+  },
+  "disease_pneumonia": {
+   "label": "Pneumonia",
+   "layer": "disease",
+   "conditions": [
+    "Community-acquired pneumonia",
+    "Hospital-acquired pneumonia",
+    "Aspiration pneumonia",
+    "Viral pneumonia",
+    "Parapneumonic effusion",
+    "Empyema"
+   ]
+  },
+  "disease_lungabscess": {
+   "label": "Lung abscess",
+   "layer": "disease",
+   "conditions": [
+    "Primary lung abscess",
+    "Secondary lung abscess",
+    "Aspiration-related lung abscess"
+   ]
+  },
+  "disease_tb": {
+   "label": "Pulmonary tuberculosis",
+   "layer": "disease",
+   "conditions": [
+    "Primary pulmonary TB",
+    "Post-primary (reactivated) pulmonary TB",
+    "Cavitary TB",
+    "Miliary TB",
+    "Suspected drug-resistant TB"
+   ]
+  },
+  "disease_endocarditis": {
+   "label": "Infective endocarditis",
+   "layer": "disease",
+   "conditions": [
+    "Native valve endocarditis",
+    "Prosthetic valve endocarditis",
+    "Perivalvular abscess",
+    "Septic emboli"
+   ]
+  },
+  "disease_liverabscess": {
+   "label": "Pyogenic liver abscess",
+   "layer": "disease",
+   "conditions": [
+    "Pyogenic liver abscess",
+    "Amoebic liver abscess",
+    "Multiple liver abscesses",
+    "Ruptured liver abscess"
+   ]
+  },
+  "disease_appendicitis": {
+   "label": "Appendicitis",
+   "layer": "disease",
+   "conditions": [
+    "Acute uncomplicated appendicitis",
+    "Perforated appendicitis",
+    "Appendiceal abscess",
+    "Appendix mass"
+   ]
+  },
+  "disease_uti": {
+   "label": "Urinary infection and pyelonephritis",
+   "layer": "disease",
+   "conditions": [
+    "Acute cystitis",
+    "Acute pyelonephritis",
+    "Complicated urinary tract infection",
+    "Renal abscess",
+    "Urosepsis"
+   ]
+  },
+  "disease_brainabscess": {
+   "label": "Brain abscess",
+   "layer": "disease",
+   "conditions": [
+    "Brain abscess",
+    "Multiple brain abscesses",
+    "Subdural empyema",
+    "Suspected toxoplasmosis"
+   ]
+  },
+  "disease_osteomyelitis": {
+   "label": "Osteomyelitis (bone infection)",
+   "layer": "disease",
+   "conditions": [
+    "Acute osteomyelitis",
+    "Chronic osteomyelitis",
+    "Subperiosteal abscess",
+    "Diabetic foot osteomyelitis"
+   ]
+  },
+  "disease_discitis": {
+   "label": "Spine infection (discitis)",
+   "layer": "disease",
+   "conditions": [
+    "Pyogenic discitis",
+    "Vertebral osteomyelitis",
+    "Spinal tuberculosis (Pott disease)",
+    "Epidural abscess"
+   ]
+  },
+  "disease_pid": {
+   "label": "Pelvic inflammatory disease",
+   "layer": "disease",
+   "conditions": [
+    "Pelvic inflammatory disease",
+    "Endometritis",
+    "Pyosalpinx",
+    "Tubo-ovarian abscess"
+   ]
+  },
+  "vermiform_appendix": {
+   "label": "Vermiform appendix",
+   "layer": "gi",
+   "conditions": [
+    "Acute uncomplicated appendicitis",
+    "Perforated appendicitis",
+    "Appendiceal abscess",
+    "Appendix mass",
+    "Appendicitis",
+    "Abscess"
+   ]
+  },
+  "urinary_bladder": {
+   "label": "Urinary bladder",
+   "layer": "bladder",
+   "conditions": [
+    "Acute cystitis",
+    "Acute pyelonephritis",
+    "Complicated urinary tract infection",
+    "Renal abscess",
+    "Urosepsis",
+    "Cystitis",
+    "Bladder wall inflammation"
+   ]
+  },
+  "ureter": {
+   "label": "Ureter",
+   "layer": "renal",
+   "conditions": [
+    "Acute cystitis",
+    "Acute pyelonephritis",
+    "Complicated urinary tract infection",
+    "Renal abscess",
+    "Urosepsis",
+    "Ureteritis",
+    "Urinary tract infection"
+   ]
+  },
+  "colon": {
+   "label": "Colon",
+   "layer": "gi",
+   "conditions": [
+    "Colitis",
+    "Abscess",
+    "Diverticulitis"
+   ]
+  },
+  "trachea": {
+   "label": "Trachea",
+   "layer": "air",
+   "conditions": [
+    "Tracheitis",
+    "Airway inflammation"
+   ]
+  },
+  "testis": {
+   "label": "Testis",
+   "layer": "pelvis",
+   "conditions": [
+    "Orchitis",
+    "Testicular abscess"
+   ],
+   "sex": "male"
+  },
+  "bronchi": {
+   "label": "Bronchi",
+   "layer": "air",
+   "conditions": [
+    "Bronchitis",
+    "Airway inflammation",
+    "Obstruction"
+   ]
+  },
+  "superior_lobe_of_right_lung": {
+   "label": "Superior lobe of right lung",
+   "layer": "lung",
+   "conditions": [
+    "Primary lung abscess",
+    "Secondary lung abscess",
+    "Aspiration-related lung abscess",
+    "Primary pulmonary TB",
+    "Post-primary (reactivated) pulmonary TB",
+    "Cavitary TB",
+    "Miliary TB",
+    "Suspected drug-resistant TB",
+    "Pneumonia",
+    "Lung abscess",
+    "Pulmonary tuberculosis",
+    "Fungal infection",
+    "Consolidation",
+    "Cavitary lesion"
+   ]
+  },
+  "superior_lobe_of_left_lung": {
+   "label": "Superior lobe of left lung",
+   "layer": "lung",
+   "conditions": [
+    "Primary pulmonary TB",
+    "Post-primary (reactivated) pulmonary TB",
+    "Cavitary TB",
+    "Miliary TB",
+    "Suspected drug-resistant TB",
+    "Pneumonia",
+    "Lung abscess",
+    "Pulmonary tuberculosis",
+    "Fungal infection",
+    "Consolidation",
+    "Cavitary lesion"
+   ]
+  },
+  "stomach": {
+   "label": "Stomach",
+   "layer": "gi",
+   "conditions": [
+    "Gastritis",
+    "Focal lesion"
+   ]
+  },
+  "spleen": {
+   "label": "Spleen",
+   "layer": "spleen",
+   "conditions": [
+    "Infectious mononucleosis (EBV)",
+    "Mononucleosis-like illness (CMV)",
+    "Splenomegaly",
+    "Uncomplicated malaria",
+    "P. falciparum malaria",
+    "P. vivax malaria",
+    "Severe malaria",
+    "Cerebral malaria",
+    "Abscess",
+    "Enlargement",
+    "Focal lesion"
+   ]
+  },
+  "sinuses": {
+   "label": "Sinuses",
+   "layer": "ent",
+   "conditions": [
+    "Sinusitis",
+    "Fluid collection"
+   ]
+  },
+  "heart_valves": {
+   "label": "Heart valves",
+   "layer": "valve",
+   "conditions": [
+    "Infective endocarditis",
+    "Vegetation",
+    "Valve abscess"
+   ]
+  },
+  "right_ventricle": {
+   "label": "Right ventricle",
+   "layer": "heart",
+   "conditions": [
+    "Myocarditis",
+    "Cardiac abscess",
+    "Focal lesion"
+   ]
+  },
+  "thymus": {
+   "label": "Thymus",
+   "layer": "spleen",
+   "conditions": [
+    "Enlargement",
+    "Focal lesion"
+   ]
+  },
+  "right_atrium": {
+   "label": "Right atrium",
+   "layer": "heart",
+   "conditions": [
+    "Myocarditis",
+    "Cardiac abscess",
+    "Focal lesion"
+   ]
+  },
+  "renal_pelvis": {
+   "label": "Renal pelvis",
+   "layer": "renal",
+   "conditions": [
+    "Acute cystitis",
+    "Acute pyelonephritis",
+    "Complicated urinary tract infection",
+    "Renal abscess",
+    "Urosepsis",
+    "Pyelonephritis",
+    "Focal lesion"
+   ]
+  },
+  "prostate": {
+   "label": "Prostate",
+   "layer": "pelvis",
+   "conditions": [
+    "Prostatitis",
+    "Prostatic abscess"
+   ],
+   "sex": "male"
+  },
+  "pancreas": {
+   "label": "Pancreas",
+   "layer": "gi",
+   "conditions": [
+    "Infected necrosis",
+    "Infected fluid collection"
+   ]
+  },
+  "oesophagus": {
+   "label": "Oesophagus",
+   "layer": "gi",
+   "conditions": [
+    "Esophagitis",
+    "Ulceration"
+   ]
+  },
+  "pleura": {
+   "label": "Pleura",
+   "layer": "pleura",
+   "conditions": [
+    "Empyema",
+    "Pleural effusion",
+    "Pleuritis"
+   ]
+  },
+  "tonsil": {
+   "label": "Palatine tonsils",
+   "layer": "ent",
+   "conditions": [
+    "Viral tonsillitis",
+    "Streptococcal tonsillitis",
+    "Peritonsillar abscess",
+    "Recurrent tonsillitis",
+    "Infectious mononucleosis (EBV)",
+    "Mononucleosis-like illness (CMV)",
+    "Splenomegaly",
+    "Tonsillitis"
+   ]
+  },
+  "pharynx": {
+   "label": "Throat (pharynx)",
+   "layer": "ent",
+   "conditions": [
+    "Pharyngitis",
+    "Abscess",
+    "Inflammation"
+   ]
+  },
+  "middle_lobe_of_right_lung": {
+   "label": "Middle lobe of right lung",
+   "layer": "lung",
+   "conditions": [
+    "Community-acquired pneumonia",
+    "Hospital-acquired pneumonia",
+    "Aspiration pneumonia",
+    "Viral pneumonia",
+    "Parapneumonic effusion",
+    "Empyema",
+    "Primary pulmonary TB",
+    "Post-primary (reactivated) pulmonary TB",
+    "Cavitary TB",
+    "Miliary TB",
+    "Suspected drug-resistant TB",
+    "Pneumonia",
+    "Lung abscess",
+    "Pulmonary tuberculosis",
+    "Fungal infection",
+    "Consolidation",
+    "Cavitary lesion"
+   ]
+  },
+  "liver": {
+   "label": "Liver",
+   "layer": "liver",
+   "conditions": [
+    "Pyogenic liver abscess",
+    "Amoebic liver abscess",
+    "Multiple liver abscesses",
+    "Ruptured liver abscess",
+    "Uncomplicated malaria",
+    "P. falciparum malaria",
+    "P. vivax malaria",
+    "Severe malaria",
+    "Cerebral malaria",
+    "Hepatitis",
+    "Liver abscess",
+    "Focal lesion"
+   ]
+  },
+  "left_ventricle": {
+   "label": "Left ventricle",
+   "layer": "heart",
+   "conditions": [
+    "Myocarditis",
+    "Cardiac abscess",
+    "Focal lesion"
+   ]
+  },
+  "left_atrium": {
+   "label": "Left atrium",
+   "layer": "heart",
+   "conditions": [
+    "Myocarditis",
+    "Cardiac abscess",
+    "Focal lesion"
+   ]
+  },
+  "kidney": {
+   "label": "Kidney",
+   "layer": "renal",
+   "conditions": [
+    "Acute cystitis",
+    "Acute pyelonephritis",
+    "Complicated urinary tract infection",
+    "Renal abscess",
+    "Urosepsis",
+    "Pyelonephritis",
+    "Focal lesion"
+   ]
+  },
+  "jejunum": {
+   "label": "Jejunum",
+   "layer": "gi",
+   "conditions": [
+    "Enteritis",
+    "Abscess",
+    "Inflammation"
+   ]
+  },
+  "inferior_lobe_of_right_lung": {
+   "label": "Inferior lobe of right lung",
+   "layer": "lung",
+   "conditions": [
+    "Community-acquired pneumonia",
+    "Hospital-acquired pneumonia",
+    "Aspiration pneumonia",
+    "Viral pneumonia",
+    "Parapneumonic effusion",
+    "Empyema",
+    "Primary pulmonary TB",
+    "Post-primary (reactivated) pulmonary TB",
+    "Cavitary TB",
+    "Miliary TB",
+    "Suspected drug-resistant TB",
+    "Pneumonia",
+    "Lung abscess",
+    "Pulmonary tuberculosis",
+    "Fungal infection",
+    "Consolidation",
+    "Cavitary lesion"
+   ]
+  },
+  "inferior_lobe_of_left_lung": {
+   "label": "Inferior lobe of left lung",
+   "layer": "lung",
+   "conditions": [
+    "Community-acquired pneumonia",
+    "Hospital-acquired pneumonia",
+    "Aspiration pneumonia",
+    "Viral pneumonia",
+    "Parapneumonic effusion",
+    "Empyema",
+    "Primary pulmonary TB",
+    "Post-primary (reactivated) pulmonary TB",
+    "Cavitary TB",
+    "Miliary TB",
+    "Suspected drug-resistant TB",
+    "Pneumonia",
+    "Lung abscess",
+    "Pulmonary tuberculosis",
+    "Fungal infection",
+    "Consolidation",
+    "Cavitary lesion"
+   ]
+  },
+  "gallbladder": {
+   "label": "Gallbladder",
+   "layer": "liver",
+   "conditions": [
+    "Cholecystitis",
+    "Empyema"
+   ]
+  },
+  "epididymis": {
+   "label": "Epididymis",
+   "layer": "pelvis",
+   "conditions": [
+    "Epididymitis",
+    "Abscess"
+   ],
+   "sex": "male"
+  },
+  "duodenum": {
+   "label": "Duodenum",
+   "layer": "gi",
+   "conditions": [
+    "Enteritis",
+    "Abscess",
+    "Inflammation"
+   ]
+  },
+  "bile_duct": {
+   "label": "Bile duct",
+   "layer": "liver",
+   "conditions": [
+    "Cholangitis",
+    "Obstruction"
+   ]
+  },
+  "neck_nodes": {
+   "label": "Neck nodes",
+   "layer": "nodes",
+   "conditions": [
+    "Infectious mononucleosis (EBV)",
+    "Mononucleosis-like illness (CMV)",
+    "Splenomegaly",
+    "Viral tonsillitis",
+    "Streptococcal tonsillitis",
+    "Peritonsillar abscess",
+    "Recurrent tonsillitis",
+    "Lymphadenitis",
+    "Enlarged nodes",
+    "Suppurative lymphadenitis"
+   ]
+  },
+  "limb_nodes": {
+   "label": "Groin & limb nodes",
+   "layer": "nodes",
+   "conditions": [
+    "Infectious mononucleosis (EBV)",
+    "Mononucleosis-like illness (CMV)",
+    "Splenomegaly",
+    "Lymphadenitis",
+    "Enlarged nodes",
+    "Suppurative lymphadenitis"
+   ]
+  },
+  "chest_nodes": {
+   "label": "Chest nodes",
+   "layer": "nodes",
+   "conditions": [
+    "Infectious mononucleosis (EBV)",
+    "Mononucleosis-like illness (CMV)",
+    "Splenomegaly",
+    "Primary pulmonary TB",
+    "Post-primary (reactivated) pulmonary TB",
+    "Cavitary TB",
+    "Miliary TB",
+    "Suspected drug-resistant TB",
+    "Lymphadenitis",
+    "Enlarged nodes",
+    "Suppurative lymphadenitis"
+   ]
+  },
+  "abdominal_nodes": {
+   "label": "Abdominal nodes",
+   "layer": "nodes",
+   "conditions": [
+    "Infectious mononucleosis (EBV)",
+    "Mononucleosis-like illness (CMV)",
+    "Splenomegaly",
+    "Lymphadenitis",
+    "Enlarged nodes",
+    "Suppurative lymphadenitis"
+   ]
+  },
+  "pelvic_nodes": {
+   "label": "Pelvic nodes",
+   "layer": "nodes",
+   "conditions": [
+    "Infectious mononucleosis (EBV)",
+    "Mononucleosis-like illness (CMV)",
+    "Splenomegaly",
+    "Lymphadenitis",
+    "Enlarged nodes",
+    "Suppurative lymphadenitis"
+   ]
+  },
+  "axillary_nodes": {
+   "label": "Armpit nodes",
+   "layer": "nodes",
+   "conditions": [
+    "Infectious mononucleosis (EBV)",
+    "Mononucleosis-like illness (CMV)",
+    "Splenomegaly",
+    "Lymphadenitis",
+    "Enlarged nodes",
+    "Suppurative lymphadenitis"
+   ]
+  },
+  "cerebellum": {
+   "label": "Cerebellum",
+   "layer": "brain",
+   "conditions": [
+    "Suspected bacterial meningitis",
+    "Confirmed bacterial meningitis",
+    "Viral meningitis",
+    "Tuberculous meningitis",
+    "Brain abscess",
+    "Multiple brain abscesses",
+    "Subdural empyema",
+    "Suspected toxoplasmosis",
+    "Uncomplicated malaria",
+    "P. falciparum malaria",
+    "P. vivax malaria",
+    "Severe malaria",
+    "Cerebral malaria",
+    "Encephalitis",
+    "Focal lesion"
+   ]
+  },
+  "white_matter": {
+   "label": "White matter",
+   "layer": "brain",
+   "conditions": [
+    "Suspected bacterial meningitis",
+    "Confirmed bacterial meningitis",
+    "Viral meningitis",
+    "Tuberculous meningitis",
+    "Brain abscess",
+    "Multiple brain abscesses",
+    "Subdural empyema",
+    "Suspected toxoplasmosis",
+    "Uncomplicated malaria",
+    "P. falciparum malaria",
+    "P. vivax malaria",
+    "Severe malaria",
+    "Cerebral malaria",
+    "Encephalitis",
+    "Focal lesion"
+   ]
+  },
+  "spinal_cord": {
+   "label": "Spinal cord",
+   "layer": "brain",
+   "conditions": [
+    "Suspected bacterial meningitis",
+    "Confirmed bacterial meningitis",
+    "Viral meningitis",
+    "Tuberculous meningitis",
+    "Brain abscess",
+    "Multiple brain abscesses",
+    "Subdural empyema",
+    "Suspected toxoplasmosis",
+    "Myelitis",
+    "Focal lesion"
+   ]
+  },
+  "cerebral_cortex": {
+   "label": "Cerebral cortex",
+   "layer": "brain",
+   "conditions": [
+    "Suspected bacterial meningitis",
+    "Confirmed bacterial meningitis",
+    "Viral meningitis",
+    "Tuberculous meningitis",
+    "Brain abscess",
+    "Multiple brain abscesses",
+    "Subdural empyema",
+    "Suspected toxoplasmosis",
+    "Uncomplicated malaria",
+    "P. falciparum malaria",
+    "P. vivax malaria",
+    "Severe malaria",
+    "Cerebral malaria",
+    "Encephalitis",
+    "Focal lesion"
+   ]
+  },
+  "deep_brain": {
+   "label": "Brainstem & deep brain",
+   "layer": "brain",
+   "conditions": [
+    "Suspected bacterial meningitis",
+    "Confirmed bacterial meningitis",
+    "Viral meningitis",
+    "Tuberculous meningitis",
+    "Brain abscess",
+    "Multiple brain abscesses",
+    "Subdural empyema",
+    "Suspected toxoplasmosis",
+    "Encephalitis",
+    "Focal lesion"
+   ]
+  },
+  "brain_arteries": {
+   "label": "Brain arteries",
+   "layer": "brain",
+   "conditions": [
+    "Suspected bacterial meningitis",
+    "Confirmed bacterial meningitis",
+    "Viral meningitis",
+    "Tuberculous meningitis",
+    "Brain abscess",
+    "Multiple brain abscesses",
+    "Subdural empyema",
+    "Suspected toxoplasmosis",
+    "Uncomplicated malaria",
+    "P. falciparum malaria",
+    "P. vivax malaria",
+    "Severe malaria",
+    "Cerebral malaria",
+    "Vascular finding",
+    "Inflammation"
+   ]
+  },
+  "skull": {
+   "label": "Skull & jaw",
+   "layer": "frame",
+   "conditions": [
+    "Infectious mononucleosis (EBV)",
+    "Mononucleosis-like illness (CMV)",
+    "Splenomegaly",
+    "Osteomyelitis",
+    "Bone abscess",
+    "Focal lesion"
+   ]
+  },
+  "spine": {
+   "label": "Spine",
+   "layer": "frame",
+   "conditions": [
+    "Pyogenic discitis",
+    "Vertebral osteomyelitis",
+    "Spinal tuberculosis (Pott disease)",
+    "Epidural abscess",
+    "Osteomyelitis",
+    "Bone abscess",
+    "Focal lesion"
+   ]
+  },
+  "rib_cage": {
+   "label": "Rib cage",
+   "layer": "frame",
+   "conditions": [
+    "Osteomyelitis",
+    "Bone abscess",
+    "Focal lesion"
+   ]
+  },
+  "arm_bones": {
+   "label": "Arm & hand bones",
+   "layer": "frame",
+   "conditions": [
+    "Osteomyelitis",
+    "Bone abscess",
+    "Focal lesion"
+   ]
+  },
+  "leg_bones": {
+   "label": "Leg & foot bones",
+   "layer": "frame",
+   "conditions": [
+    "Acute osteomyelitis",
+    "Chronic osteomyelitis",
+    "Subperiosteal abscess",
+    "Diabetic foot osteomyelitis",
+    "Osteomyelitis",
+    "Bone abscess",
+    "Focal lesion"
+   ]
+  },
+  "pelvis_bones": {
+   "label": "Pelvis",
+   "layer": "frame",
+   "conditions": [
+    "Osteomyelitis",
+    "Bone abscess",
+    "Focal lesion"
+   ]
+  },
+  "joint_capsules": {
+   "label": "Joint capsules",
+   "layer": "joint",
+   "conditions": [
+    "Septic arthritis",
+    "Joint effusion",
+    "Synovitis"
+   ]
+  },
+  "discs": {
+   "label": "Intervertebral discs",
+   "layer": "joint",
+   "conditions": [
+    "Pyogenic discitis",
+    "Vertebral osteomyelitis",
+    "Spinal tuberculosis (Pott disease)",
+    "Epidural abscess",
+    "Discitis",
+    "Spondylodiscitis"
+   ]
+  },
+  "skin_head": {
+   "label": "Skin: head & neck",
+   "layer": "skin",
+   "conditions": [
+    "Cellulitis",
+    "Abscess",
+    "Infected wound",
+    "Impetigo",
+    "Herpes zoster",
+    "Fungal infection",
+    "Rash"
+   ]
+  },
+  "skin_trunk": {
+   "label": "Skin: trunk",
+   "layer": "skin",
+   "conditions": [
+    "Cellulitis",
+    "Erysipelas",
+    "Cutaneous abscess",
+    "Lymphangitis",
+    "Suspected necrotising infection",
+    "Herpes zoster (shingles)",
+    "Disseminated zoster",
+    "Post-herpetic neuralgia",
+    "Abscess",
+    "Infected wound",
+    "Impetigo",
+    "Herpes zoster",
+    "Fungal infection",
+    "Rash"
+   ]
+  },
+  "skin_arm": {
+   "label": "Skin: arm & hand",
+   "layer": "skin",
+   "conditions": [
+    "Cellulitis",
+    "Abscess",
+    "Infected wound",
+    "Impetigo",
+    "Herpes zoster",
+    "Fungal infection",
+    "Rash"
+   ]
+  },
+  "skin_leg": {
+   "label": "Skin: leg & foot",
+   "layer": "skin",
+   "conditions": [
+    "Cellulitis",
+    "Erysipelas",
+    "Cutaneous abscess",
+    "Lymphangitis",
+    "Suspected necrotising infection",
+    "Abscess",
+    "Infected wound",
+    "Impetigo",
+    "Herpes zoster",
+    "Fungal infection",
+    "Rash"
+   ]
+  },
+  "uterus": {
+   "label": "Uterus",
+   "layer": "pelvis",
+   "conditions": [
+    "Pelvic inflammatory disease",
+    "Endometritis",
+    "Pyosalpinx",
+    "Tubo-ovarian abscess"
+   ],
+   "sex": "female"
+  },
+  "fallopian_tube": {
+   "label": "Fallopian tube",
+   "layer": "pelvis",
+   "conditions": [
+    "Pelvic inflammatory disease",
+    "Endometritis",
+    "Pyosalpinx",
+    "Tubo-ovarian abscess"
+   ],
+   "sex": "female"
+  },
+  "fimbriae": {
+   "label": "Fimbriae",
+   "layer": "pelvis",
+   "conditions": [
+    "Pelvic inflammatory disease",
+    "Endometritis",
+    "Pyosalpinx",
+    "Tubo-ovarian abscess"
+   ],
+   "sex": "female"
+  },
+  "ovary": {
+   "label": "Ovary",
+   "layer": "pelvis",
+   "conditions": [
+    "Pelvic inflammatory disease",
+    "Endometritis",
+    "Pyosalpinx",
+    "Tubo-ovarian abscess"
+   ],
+   "sex": "female"
+  },
+  "ovarian_follicles": {
+   "label": "Ovarian follicles",
+   "layer": "pelvis",
+   "conditions": [
+    "Pelvic inflammatory disease",
+    "Endometritis",
+    "Pyosalpinx",
+    "Tubo-ovarian abscess"
+   ],
+   "sex": "female"
+  },
+  "ovarian_ligament": {
+   "label": "Ovarian ligament",
+   "layer": "pelvis",
+   "conditions": [
+    "Pelvic inflammatory disease",
+    "Endometritis",
+    "Pyosalpinx",
+    "Tubo-ovarian abscess"
+   ],
+   "sex": "female"
+  },
+  "uterine_artery": {
+   "label": "Uterine artery",
+   "layer": "pelvis",
+   "conditions": [
+    "Pelvic infection",
+    "Abscess",
+    "Inflammation"
+   ],
+   "sex": "female"
+  },
+  "ovarian_vascular_arcade": {
+   "label": "Ovarian vascular arcade",
+   "layer": "pelvis",
+   "conditions": [
+    "Pelvic inflammatory disease",
+    "Endometritis",
+    "Pyosalpinx",
+    "Tubo-ovarian abscess"
+   ],
+   "sex": "female"
+  },
+  "ovarian_surface_vessels": {
+   "label": "Ovarian surface vessels",
+   "layer": "pelvis",
+   "conditions": [
+    "Pelvic inflammatory disease",
+    "Endometritis",
+    "Pyosalpinx",
+    "Tubo-ovarian abscess"
+   ],
+   "sex": "female"
+  }
+ },
+ "scenes": [
+  {
+   "key": "shingles",
+   "name": "Shingles",
+   "group": "Skin",
+   "about": "Varicella-zoster virus. The virus follows one nerve, so the rash stays in a band on one side of the body.",
+   "url": "https://www.cdc.gov/shingles/signs-symptoms/index.html",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Herpes zoster (shingles)",
+    "Disseminated zoster",
+    "Post-herpetic neuralgia"
+   ],
+   "plain": [
+    "Shingles",
+    "The chickenpox virus can wake up years later in one nerve. It makes a painful band of blisters on one side of the body. The blisters dry up and form crusts as they heal."
+   ],
+   "stages": [
+    {
+     "label": "Red patches",
+     "view": {
+      "at": [
+       73,
+       1222,
+       123
+      ],
+      "size": [
+       185,
+       155.4,
+       185
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 123
+     }
+    },
+    {
+     "label": "Fluid-filled blisters",
+     "view": {
+      "at": [
+       73,
+       1222,
+       123
+      ],
+      "size": [
+       185,
+       155.4,
+       185
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 100.8
+     }
+    },
+    {
+     "label": "Cloudy blisters and first crusts",
+     "view": {
+      "at": [
+       73,
+       1222,
+       123
+      ],
+      "size": [
+       185,
+       155.4,
+       185
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 100.9
+     }
+    },
+    {
+     "label": "Healing crusts",
+     "view": {
+      "at": [
+       73,
+       1222,
+       123
+      ],
+      "size": [
+       185,
+       155.4,
+       185
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 100.9
+     }
+    }
+   ]
+  },
+  {
+   "key": "cellulitis",
+   "name": "Cellulitis and skin abscess",
+   "group": "Skin",
+   "about": "Usually Streptococcus or Staphylococcus aureus. Redness with a blurred edge spreads through the skin of the lower leg. Redness can be hard to see on darker skin.",
+   "url": "https://www.cdc.gov/group-a-strep/about/cellulitis.html",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Cellulitis",
+    "Erysipelas",
+    "Cutaneous abscess",
+    "Lymphangitis",
+    "Suspected necrotising infection"
+   ],
+   "plain": [
+    "Skin infection",
+    "Germs have got into the skin and the tissue just below it. The skin turns red, warm, swollen and sore. Sometimes a pocket of pus forms or the redness spreads."
+   ],
+   "stages": [
+    {
+     "label": "Small red patch",
+     "view": {
+      "at": [
+       90,
+       257,
+       -0.6
+      ],
+      "size": [
+       240,
+       201.6,
+       240
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -0.6
+     }
+    },
+    {
+     "label": "Spreading redness",
+     "view": {
+      "at": [
+       90,
+       257,
+       -0.6
+      ],
+      "size": [
+       240,
+       201.6,
+       240
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -0.6
+     }
+    },
+    {
+     "label": "With a skin abscess",
+     "view": {
+      "at": [
+       90,
+       257,
+       -0.6
+      ],
+      "size": [
+       240,
+       201.6,
+       240
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 3.6
+     }
+    },
+    {
+     "label": "Red streak to swollen groin nodes",
+     "view": {
+      "at": [
+       80,
+       525,
+       55.4
+      ],
+      "size": [
+       800,
+       672,
+       800
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 68
+     }
+    }
+   ]
+  },
+  {
+   "key": "tonsillitis",
+   "name": "Tonsillitis",
+   "group": "Ear, nose & throat",
+   "about": "Viruses or group A Streptococcus. The tonsils swell at the back of the throat. The throat wall is see-through here so both tonsils show.",
+   "url": "https://medlineplus.gov/tonsillitis.html",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Viral tonsillitis",
+    "Streptococcal tonsillitis",
+    "Peritonsillar abscess",
+    "Recurrent tonsillitis"
+   ],
+   "plain": [
+    "Tonsillitis",
+    "The tonsils are two small pads at the back of the throat. An infection makes them red, swollen and sore, sometimes with white spots of pus."
+   ],
+   "stages": [
+    {
+     "label": "Red, swollen tonsils",
+     "view": {
+      "at": [
+       0,
+       1539,
+       40
+      ],
+      "size": [
+       112,
+       94.1,
+       112
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 40
+     }
+    },
+    {
+     "label": "White spots of pus",
+     "view": {
+      "at": [
+       0,
+       1539,
+       40
+      ],
+      "size": [
+       112,
+       94.1,
+       112
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 40
+     }
+    },
+    {
+     "label": "Abscess beside the left tonsil",
+     "view": {
+      "at": [
+       0,
+       1539,
+       40
+      ],
+      "size": [
+       112,
+       94.1,
+       112
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 28.4
+     }
+    },
+    {
+     "label": "With swollen neck nodes",
+     "view": {
+      "at": [
+       0,
+       1510,
+       35
+      ],
+      "size": [
+       170,
+       142.8,
+       170
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 28.1
+     }
+    }
+   ]
+  },
+  {
+   "key": "pneumonia",
+   "name": "Pneumonia",
+   "group": "Lungs",
+   "about": "Often Streptococcus pneumoniae; also other bacteria and viruses. The infected part of the lung fills with fluid and becomes solid, so less air gets in.",
+   "url": "https://medlineplus.gov/pneumonia.html",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Community-acquired pneumonia",
+    "Hospital-acquired pneumonia",
+    "Aspiration pneumonia",
+    "Viral pneumonia",
+    "Parapneumonic effusion",
+    "Empyema"
+   ],
+   "plain": [
+    "Pneumonia",
+    "Part of the lung is infected. The tiny air spaces fill with fluid, so it is harder to breathe. The grey areas in the picture show where the lung is not filling with air."
+   ],
+   "stages": [
+    {
+     "label": "Patch in the right lower lobe",
+     "view": {
+      "at": [
+       0,
+       1300,
+       20
+      ],
+      "size": [
+       330,
+       277.2,
+       330
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 20
+     }
+    },
+    {
+     "label": "Whole right lower lobe solid",
+     "view": {
+      "at": [
+       0,
+       1300,
+       20
+      ],
+      "size": [
+       330,
+       277.2,
+       330
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 20
+     }
+    },
+    {
+     "label": "Three lobes affected",
+     "view": {
+      "at": [
+       0,
+       1300,
+       20
+      ],
+      "size": [
+       330,
+       277.2,
+       330
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 20
+     }
+    },
+    {
+     "label": "With pus around the lung (empyema)",
+     "view": {
+      "at": [
+       0,
+       1300,
+       20
+      ],
+      "size": [
+       330,
+       277.2,
+       330
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 9.6
+     }
+    }
+   ]
+  },
+  {
+   "key": "lungabscess",
+   "name": "Lung abscess",
+   "group": "Lungs",
+   "about": "Often mouth bacteria breathed into the lung. Lung tissue dies and leaves a pocket of pus. When it drains into an airway, air enters and a flat fluid level appears.",
+   "url": "https://www.msdmanuals.com/professional/pulmonary-disorders/lung-abscess/lung-abscess",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Primary lung abscess",
+    "Secondary lung abscess",
+    "Aspiration-related lung abscess"
+   ],
+   "plain": [
+    "Lung abscess",
+    "A pocket of pus has formed inside the lung. As it drains, air takes its place. With treatment the pocket slowly shrinks."
+   ],
+   "stages": [
+    {
+     "label": "Inflamed, solid patch",
+     "view": {
+      "at": [
+       -61,
+       1345,
+       -14
+      ],
+      "size": [
+       210,
+       176.4,
+       210
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -14
+     },
+     "opens": true
+    },
+    {
+     "label": "Pocket full of pus",
+     "view": {
+      "at": [
+       -61,
+       1345,
+       -14
+      ],
+      "size": [
+       210,
+       176.4,
+       210
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -14
+     },
+     "opens": true
+    },
+    {
+     "label": "Cavity with air and fluid",
+     "view": {
+      "at": [
+       -61,
+       1345,
+       -14
+      ],
+      "size": [
+       210,
+       176.4,
+       210
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -14
+     },
+     "opens": true
+    },
+    {
+     "label": "Healing: small, thin-walled cavity",
+     "view": {
+      "at": [
+       -61,
+       1345,
+       -14
+      ],
+      "size": [
+       210,
+       176.4,
+       210
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -14
+     },
+     "opens": true
+    }
+   ]
+  },
+  {
+   "key": "tb",
+   "name": "Pulmonary tuberculosis",
+   "group": "Lungs",
+   "about": "Mycobacterium tuberculosis. TB often settles near the top of the lungs, where it can eat out a cavity.",
+   "url": "https://medlineplus.gov/tuberculosis.html",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Primary pulmonary TB",
+    "Post-primary (reactivated) pulmonary TB",
+    "Cavitary TB",
+    "Miliary TB",
+    "Suspected drug-resistant TB"
+   ],
+   "plain": [
+    "Tuberculosis of the lung",
+    "TB is an infection that grows slowly, often near the top of the lungs. It can leave spots or a hollow space. TB can be treated, and every dose of the medicine matters."
+   ],
+   "stages": [
+    {
+     "label": "First infection: small spot and swollen node",
+     "view": {
+      "at": [
+       0,
+       1320,
+       20
+      ],
+      "size": [
+       290,
+       243.6,
+       290
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -14
+     },
+     "opens": true
+    },
+    {
+     "label": "Spots near the top of the right lung",
+     "view": {
+      "at": [
+       -50,
+       1355,
+       0
+      ],
+      "size": [
+       190,
+       159.6,
+       190
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -14
+     },
+     "opens": true
+    },
+    {
+     "label": "Cavity at the top of the right lung",
+     "view": {
+      "at": [
+       -50,
+       1355,
+       0
+      ],
+      "size": [
+       190,
+       159.6,
+       190
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -14
+     },
+     "opens": true
+    },
+    {
+     "label": "Miliary: tiny spots through both lungs",
+     "view": {
+      "at": [
+       0,
+       1320,
+       20
+      ],
+      "size": [
+       290,
+       243.6,
+       290
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -14
+     },
+     "opens": true
+    }
+   ]
+  },
+  {
+   "key": "endocarditis",
+   "name": "Infective endocarditis",
+   "group": "Heart",
+   "about": "Often Staphylococcus aureus or streptococci. Clumps of germs and clot (vegetations) grow on a heart valve. The heart wall is see-through here.",
+   "url": "https://medlineplus.gov/endocarditis.html",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Native valve endocarditis",
+    "Prosthetic valve endocarditis",
+    "Perivalvular abscess",
+    "Septic emboli"
+   ],
+   "plain": [
+    "Heart valve infection",
+    "Germs have settled on a heart valve and formed small clumps. The clumps can harm the valve, and pieces can break off and travel in the blood."
+   ],
+   "stages": [
+    {
+     "label": "Tiny growths on the mitral valve",
+     "view": {
+      "at": [
+       37,
+       1279,
+       0
+      ],
+      "size": [
+       82,
+       68.9,
+       82
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 4.2
+     }
+    },
+    {
+     "label": "Larger growths",
+     "view": {
+      "at": [
+       37,
+       1279,
+       0
+      ],
+      "size": [
+       82,
+       68.9,
+       82
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 4.5
+     }
+    },
+    {
+     "label": "Large growth that can break off",
+     "view": {
+      "at": [
+       37,
+       1279,
+       0
+      ],
+      "size": [
+       82,
+       68.9,
+       82
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 4.9
+     }
+    },
+    {
+     "label": "Abscess beside the valve",
+     "view": {
+      "at": [
+       37,
+       1279,
+       0
+      ],
+      "size": [
+       82,
+       68.9,
+       82
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -0.1
+     }
+    }
+   ]
+  },
+  {
+   "key": "liverabscess",
+   "name": "Pyogenic liver abscess",
+   "group": "Abdomen",
+   "about": "Bacteria, often Klebsiella or E. coli. Bacteria reach the liver through bile ducts or blood and form pockets of pus.",
+   "url": "https://medlineplus.gov/ency/article/000261.htm",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Pyogenic liver abscess",
+    "Amoebic liver abscess",
+    "Multiple liver abscesses",
+    "Ruptured liver abscess"
+   ],
+   "plain": [
+    "Liver abscess",
+    "A pocket of pus has formed inside the liver. It can cause fever and pain on the right side. It is usually treated with antibiotics and by draining the pus."
+   ],
+   "stages": [
+    {
+     "label": "Inflamed area, no pus yet",
+     "view": {
+      "at": [
+       -15,
+       1177,
+       30
+      ],
+      "size": [
+       235,
+       197.4,
+       235
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 34
+     },
+     "opens": true
+    },
+    {
+     "label": "One pocket of pus",
+     "view": {
+      "at": [
+       -15,
+       1177,
+       30
+      ],
+      "size": [
+       235,
+       197.4,
+       235
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 34
+     },
+     "opens": true
+    },
+    {
+     "label": "Several pockets",
+     "view": {
+      "at": [
+       -15,
+       1177,
+       30
+      ],
+      "size": [
+       235,
+       197.4,
+       235
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 34
+     },
+     "opens": true
+    },
+    {
+     "label": "Large, bursting through the top",
+     "view": {
+      "at": [
+       -15,
+       1177,
+       30
+      ],
+      "size": [
+       235,
+       197.4,
+       235
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 34
+     },
+     "opens": true
+    }
+   ]
+  },
+  {
+   "key": "appendicitis",
+   "name": "Appendicitis",
+   "group": "Abdomen",
+   "about": "Mixed gut bacteria behind a blockage. The appendix is blocked, swells and can burst.",
+   "url": "https://medlineplus.gov/appendicitis.html",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Acute uncomplicated appendicitis",
+    "Perforated appendicitis",
+    "Appendiceal abscess",
+    "Appendix mass"
+   ],
+   "plain": [
+    "Appendicitis",
+    "The appendix is a small tube joined to the large bowel. It has become blocked, swollen and infected. If it is not treated in time it can burst."
+   ],
+   "stages": [
+    {
+     "label": "Swollen appendix",
+     "view": {
+      "at": [
+       -58,
+       963,
+       20
+      ],
+      "size": [
+       170,
+       142.8,
+       170
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 20
+     }
+    },
+    {
+     "label": "Red and covered in pus",
+     "view": {
+      "at": [
+       -58,
+       963,
+       20
+      ],
+      "size": [
+       170,
+       142.8,
+       170
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 12.9
+     }
+    },
+    {
+     "label": "Burst appendix",
+     "view": {
+      "at": [
+       -58,
+       963,
+       20
+      ],
+      "size": [
+       170,
+       142.8,
+       170
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 17.2
+     }
+    },
+    {
+     "label": "Abscess around the appendix",
+     "view": {
+      "at": [
+       -58,
+       963,
+       20
+      ],
+      "size": [
+       170,
+       142.8,
+       170
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 9.6
+     }
+    }
+   ]
+  },
+  {
+   "key": "uti",
+   "name": "Urinary infection and pyelonephritis",
+   "group": "Kidneys & pelvis",
+   "about": "Most often E. coli. Infection usually starts in the bladder and can climb the ureter to the kidney.",
+   "url": "https://medlineplus.gov/urinarytractinfections.html",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Acute cystitis",
+    "Acute pyelonephritis",
+    "Complicated urinary tract infection",
+    "Renal abscess",
+    "Urosepsis"
+   ],
+   "plain": [
+    "Urine infection",
+    "Germs have got into the urine system. The infection usually starts in the bladder. It can climb the tube to the kidney, which causes fever and back pain."
+   ],
+   "stages": [
+    {
+     "label": "Bladder infection (cystitis)",
+     "view": {
+      "at": [
+       0,
+       995,
+       0
+      ],
+      "size": [
+       400,
+       336,
+       400
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "Climbing the left ureter",
+     "view": {
+      "at": [
+       0,
+       995,
+       0
+      ],
+      "size": [
+       400,
+       336,
+       400
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "Kidney infection (pyelonephritis)",
+     "view": {
+      "at": [
+       62,
+       1111,
+       0
+      ],
+      "size": [
+       150,
+       126,
+       150
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -17
+     },
+     "opens": true
+    },
+    {
+     "label": "With a kidney abscess",
+     "view": {
+      "at": [
+       62,
+       1111,
+       0
+      ],
+      "size": [
+       150,
+       126,
+       150
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -17
+     },
+     "opens": true
+    }
+   ]
+  },
+  {
+   "key": "meningitis",
+   "name": "Bacterial meningitis",
+   "group": "Brain",
+   "about": "Often Streptococcus pneumoniae or Neisseria meningitidis. The covering of the brain is infected and pus collects in the grooves on its surface.",
+   "url": "https://medlineplus.gov/meningitis.html",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Suspected bacterial meningitis",
+    "Confirmed bacterial meningitis",
+    "Viral meningitis",
+    "Tuberculous meningitis"
+   ],
+   "plain": [
+    "Meningitis",
+    "The thin covering around the brain is infected. This is an emergency. It needs treatment in hospital straight away."
+   ],
+   "stages": [
+    {
+     "label": "Red, irritated surface",
+     "view": {
+      "at": [
+       0,
+       1640,
+       0
+      ],
+      "size": [
+       178,
+       149.5,
+       178
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "Pus in the grooves",
+     "view": {
+      "at": [
+       0,
+       1640,
+       0
+      ],
+      "size": [
+       178,
+       149.5,
+       178
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "Pus over much of the brain",
+     "view": {
+      "at": [
+       0,
+       1640,
+       0
+      ],
+      "size": [
+       178,
+       149.5,
+       178
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "Brain and spinal cord covered",
+     "view": {
+      "at": [
+       0,
+       1545,
+       0
+      ],
+      "size": [
+       380,
+       319.2,
+       380
+      ],
+      "dir": [
+       -1,
+       0,
+       0
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    }
+   ]
+  },
+  {
+   "key": "brainabscess",
+   "name": "Brain abscess",
+   "group": "Brain",
+   "about": "Often streptococci or mixed bacteria. A pocket of pus forms inside the brain. The top is cut away, like a scan slice seen from above.",
+   "url": "https://medlineplus.gov/ency/article/000783.htm",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Brain abscess",
+    "Multiple brain abscesses",
+    "Subdural empyema",
+    "Suspected toxoplasmosis"
+   ],
+   "plain": [
+    "Brain abscess",
+    "A pocket of pus has formed inside the brain and presses on the area around it. It needs hospital treatment, and often a small operation to drain it."
+   ],
+   "stages": [
+    {
+     "label": "Early infection, no pus yet",
+     "view": {
+      "at": [
+       0,
+       1655,
+       0
+      ],
+      "size": [
+       172,
+       144.5,
+       172
+      ],
+      "dir": [
+       0,
+       1,
+       0.001
+      ]
+     },
+     "cut": {
+      "y": 1654
+     },
+     "opens": true
+    },
+    {
+     "label": "Soft centre starts to form",
+     "view": {
+      "at": [
+       0,
+       1655,
+       0
+      ],
+      "size": [
+       172,
+       144.5,
+       172
+      ],
+      "dir": [
+       0,
+       1,
+       0.001
+      ]
+     },
+     "cut": {
+      "y": 1654
+     },
+     "opens": true
+    },
+    {
+     "label": "Pus inside a firm wall",
+     "view": {
+      "at": [
+       0,
+       1655,
+       0
+      ],
+      "size": [
+       172,
+       144.5,
+       172
+      ],
+      "dir": [
+       0,
+       1,
+       0.001
+      ]
+     },
+     "cut": {
+      "y": 1654
+     },
+     "opens": true
+    },
+    {
+     "label": "Large, with a second abscess",
+     "view": {
+      "at": [
+       0,
+       1655,
+       0
+      ],
+      "size": [
+       172,
+       144.5,
+       172
+      ],
+      "dir": [
+       0,
+       1,
+       0.001
+      ]
+     },
+     "cut": {
+      "y": 1654
+     },
+     "opens": true
+    }
+   ]
+  },
+  {
+   "key": "osteomyelitis",
+   "name": "Osteomyelitis (bone infection)",
+   "group": "Bones & joints",
+   "about": "Most often Staphylococcus aureus. Infection grows inside the shin bone, breaks through and can leave a dead piece of bone.",
+   "url": "https://medlineplus.gov/ency/article/000437.htm",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Acute osteomyelitis",
+    "Chronic osteomyelitis",
+    "Subperiosteal abscess",
+    "Diabetic foot osteomyelitis"
+   ],
+   "plain": [
+    "Bone infection",
+    "Germs are growing inside the bone. Pus builds up and can break through the hard outer layer. Treatment is long, and sometimes surgery is needed to clean the bone."
+   ],
+   "stages": [
+    {
+     "label": "Infection starts in the bone marrow",
+     "view": {
+      "at": [
+       78,
+       350,
+       -15
+      ],
+      "size": [
+       190,
+       159.6,
+       190
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -17
+     },
+     "opens": true
+    },
+    {
+     "label": "Pus fills the marrow",
+     "view": {
+      "at": [
+       78,
+       350,
+       -15
+      ],
+      "size": [
+       190,
+       159.6,
+       190
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -17
+     },
+     "opens": true
+    },
+    {
+     "label": "Pus breaks out under the bone lining",
+     "view": {
+      "at": [
+       78,
+       350,
+       -15
+      ],
+      "size": [
+       190,
+       159.6,
+       190
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -17
+     },
+     "opens": true
+    },
+    {
+     "label": "Dead bone piece and new bone around it",
+     "view": {
+      "at": [
+       78,
+       350,
+       -15
+      ],
+      "size": [
+       190,
+       159.6,
+       190
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": -17
+     },
+     "opens": true
+    }
+   ]
+  },
+  {
+   "key": "discitis",
+   "name": "Spine infection (discitis)",
+   "group": "Bones & joints",
+   "about": "Staphylococcus aureus; also tuberculosis. A disc and the bones on either side are infected. The spine is cut down the middle and seen from the patient’s left.",
+   "url": "https://medlineplus.gov/ency/article/000437.htm",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Pyogenic discitis",
+    "Vertebral osteomyelitis",
+    "Spinal tuberculosis (Pott disease)",
+    "Epidural abscess"
+   ],
+   "plain": [
+    "Spine infection",
+    "A disc in the lower back and the bones next to it are infected. It causes back pain that does not go away with rest. Treatment takes many weeks."
+   ],
+   "stages": [
+    {
+     "label": "Disc infected",
+     "view": {
+      "at": [
+       0,
+       1027,
+       -12
+      ],
+      "size": [
+       150,
+       126,
+       150
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     "cut": {
+      "x": 3
+     },
+     "opens": true
+    },
+    {
+     "label": "Bone edges eaten away",
+     "view": {
+      "at": [
+       0,
+       1027,
+       -12
+      ],
+      "size": [
+       150,
+       126,
+       150
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     "cut": {
+      "x": 3
+     },
+     "opens": true
+    },
+    {
+     "label": "Abscess in front of the spine",
+     "view": {
+      "at": [
+       0,
+       1027,
+       -12
+      ],
+      "size": [
+       150,
+       126,
+       150
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     "cut": {
+      "x": 3
+     },
+     "opens": true
+    },
+    {
+     "label": "Abscess pressing on the nerves",
+     "view": {
+      "at": [
+       0,
+       1027,
+       -12
+      ],
+      "size": [
+       150,
+       126,
+       150
+      ],
+      "dir": [
+       1,
+       0,
+       0
+      ]
+     },
+     "cut": {
+      "x": 3
+     },
+     "opens": true
+    }
+   ]
+  },
+  {
+   "key": "mono",
+   "name": "Glandular fever (mononucleosis)",
+   "group": "Whole body",
+   "about": "Epstein-Barr virus. Lymph nodes swell, first in the neck, and the spleen can grow.",
+   "url": "https://medlineplus.gov/infectiousmononucleosis.html",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Infectious mononucleosis (EBV)",
+    "Mononucleosis-like illness (CMV)",
+    "Splenomegaly"
+   ],
+   "plain": [
+    "Glandular fever",
+    "A common virus has made the lymph glands swell, mostly in the neck. The spleen can also get bigger, so avoid contact sports until your doctor says it is safe."
+   ],
+   "stages": [
+    {
+     "label": "Swollen neck nodes",
+     "view": {
+      "at": [
+       0,
+       1515,
+       0
+      ],
+      "size": [
+       270,
+       226.8,
+       270
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "Neck nodes and tonsils",
+     "view": {
+      "at": [
+       0,
+       1515,
+       0
+      ],
+      "size": [
+       270,
+       226.8,
+       270
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "Armpit nodes and a larger spleen",
+     "view": {
+      "at": [
+       0,
+       1375,
+       0
+      ],
+      "size": [
+       510,
+       428.4,
+       510
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "Nodes all over and a large spleen",
+     "view": {
+      "at": [
+       0,
+       1285,
+       0
+      ],
+      "size": [
+       760,
+       638.4,
+       760
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    }
+   ]
+  },
+  {
+   "key": "malaria",
+   "name": "Malaria",
+   "group": "Whole body",
+   "about": "Plasmodium parasites, spread by mosquitoes. Infected red cells collect in the spleen and liver, which can both grow.",
+   "url": "https://medlineplus.gov/malaria.html",
+   "word": "Step",
+   "start": 2,
+   "conditions": [
+    "Uncomplicated malaria",
+    "P. falciparum malaria",
+    "P. vivax malaria",
+    "Severe malaria",
+    "Cerebral malaria"
+   ],
+   "plain": [
+    "Malaria",
+    "A mosquito bite has passed on a tiny parasite that lives in the blood. The spleen and liver work hard to clear it, so they can swell. Malaria can be treated, and early treatment matters."
+   ],
+   "stages": [
+    {
+     "label": "Slightly enlarged spleen",
+     "view": {
+      "at": [
+       0,
+       1150,
+       0
+      ],
+      "size": [
+       330,
+       277.2,
+       330
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "Enlarged spleen",
+     "view": {
+      "at": [
+       0,
+       1150,
+       0
+      ],
+      "size": [
+       330,
+       277.2,
+       330
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "Very large spleen and larger liver",
+     "view": {
+      "at": [
+       0,
+       1150,
+       0
+      ],
+      "size": [
+       330,
+       277.2,
+       330
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "Severe malaria: brain also affected",
+     "view": {
+      "at": [
+       0,
+       1395,
+       0
+      ],
+      "size": [
+       680,
+       571.2,
+       680
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    }
+   ]
+  },
+  {
+   "key": "pid",
+   "name": "Pelvic inflammatory disease",
+   "group": "Kidneys & pelvis",
+   "about": "Often chlamydia, gonorrhoea or mixed bacteria. Infection climbs from the cervix into the womb and tubes. Female body only.",
+   "url": "https://medlineplus.gov/pelvicinflammatorydisease.html",
+   "word": "Step",
+   "start": 2,
+   "sex": "female",
+   "conditions": [
+    "Pelvic inflammatory disease",
+    "Endometritis",
+    "Pyosalpinx",
+    "Tubo-ovarian abscess"
+   ],
+   "plain": [
+    "Pelvic infection",
+    "An infection has spread from the neck of the womb up into the womb and tubes. Early treatment helps protect the tubes. Partners may also need treatment."
+   ],
+   "stages": [
+    {
+     "label": "Womb inflamed",
+     "view": {
+      "at": [
+       0,
+       908,
+       0
+      ],
+      "size": [
+       152,
+       127.7,
+       152
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "Tubes red and swollen",
+     "view": {
+      "at": [
+       0,
+       908,
+       0
+      ],
+      "size": [
+       152,
+       127.7,
+       152
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0
+     }
+    },
+    {
+     "label": "Left tube full of pus",
+     "view": {
+      "at": [
+       0,
+       908,
+       0
+      ],
+      "size": [
+       152,
+       127.7,
+       152
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 4.8
+     }
+    },
+    {
+     "label": "Abscess around the left tube and ovary",
+     "view": {
+      "at": [
+       0,
+       908,
+       0
+      ],
+      "size": [
+       152,
+       127.7,
+       152
+      ],
+      "dir": [
+       0,
+       0,
+       1
+      ]
+     },
+     "cut": {
+      "z": 2.2
+     }
+    }
+   ]
+  }
+ ]
+}

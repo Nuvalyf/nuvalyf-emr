@@ -1,0 +1,3960 @@
+{
+ "parts": {
+  "cerebral_cortex": {
+   "label": "Cerebral cortex",
+   "layer": "nerve",
+   "conditions": [
+    "Glioblastoma, IDH-wildtype (WHO grade 4)",
+    "Astrocytoma, IDH-mutant (grade 2-4)",
+    "Oligodendroglioma, IDH-mutant & 1p/19q-codeleted",
+    "Brain metastasis",
+    "Primary CNS lymphoma",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "oral_cavity_salivary_glands": {
+   "label": "Oral cavity & salivary glands",
+   "layer": "organ",
+   "conditions": [
+    "Squamous cell carcinoma, HPV-independent",
+    "Squamous cell carcinoma, HPV-associated (tongue base)",
+    "Verrucous carcinoma",
+    "Minor salivary gland carcinoma",
+    "Leukoplakia with dysplasia",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "lymph_nodes": {
+   "label": "Lymph nodes",
+   "layer": "node",
+   "conditions": [
+    "Regional nodal metastasis",
+    "Sentinel node, positive",
+    "Sentinel node, negative",
+    "Extranodal extension",
+    "Suspicious enlarged node",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "trachea_bronchi": {
+   "label": "Trachea & bronchi",
+   "layer": "organ",
+   "conditions": [
+    "Endobronchial tumour",
+    "Tracheal squamous cell carcinoma",
+    "Adenoid cystic carcinoma",
+    "Malignant airway obstruction",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "great_vessels": {
+   "label": "Great vessels",
+   "layer": "vessel",
+   "conditions": [
+    "Vascular encasement by tumour",
+    "Superior vena cava obstruction",
+    "Tumour thrombus",
+    "Leiomyosarcoma of the inferior vena cava",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "pancreas": {
+   "label": "Pancreas",
+   "layer": "organ",
+   "conditions": [
+    "Pancreatic ductal adenocarcinoma",
+    "Pancreatic neuroendocrine tumour",
+    "Intraductal papillary mucinous neoplasm (IPMN)",
+    "Mucinous cystic neoplasm",
+    "Ampullary carcinoma",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "pituitary_pineal": {
+   "label": "Pituitary & pineal",
+   "layer": "nerve",
+   "conditions": [
+    "Pituitary neuroendocrine tumour (adenoma)",
+    "Craniopharyngioma",
+    "Pineoblastoma",
+    "Germinoma",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "deep_brain": {
+   "label": "Deep brain",
+   "layer": "nerve",
+   "conditions": [
+    "Diffuse midline glioma",
+    "Primary CNS lymphoma",
+    "Glioma of the corpus callosum",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "skin": {
+   "label": "Skin",
+   "layer": "skin",
+   "conditions": [
+    "Superficial spreading melanoma",
+    "Nodular melanoma",
+    "Lentigo maligna melanoma",
+    "Acral lentiginous melanoma",
+    "Basal cell carcinoma",
+    "Cutaneous squamous cell carcinoma",
+    "Merkel cell carcinoma",
+    "Dysplastic naevus",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "liver": {
+   "label": "Liver",
+   "layer": "organ",
+   "conditions": [
+    "Hepatocellular carcinoma",
+    "Intrahepatic cholangiocarcinoma",
+    "Combined HCC-cholangiocarcinoma",
+    "Fibrolamellar carcinoma",
+    "Hepatoblastoma",
+    "Metastasis: colorectal primary",
+    "Metastasis: pancreatic primary",
+    "Metastasis: breast primary",
+    "Metastasis: neuroendocrine tumour",
+    "Metastasis: unknown primary",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "cerebellum": {
+   "label": "Cerebellum",
+   "layer": "nerve",
+   "conditions": [
+    "Medulloblastoma",
+    "Pilocytic astrocytoma",
+    "Haemangioblastoma",
+    "Cerebellar metastasis",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "ventricles": {
+   "label": "Ventricles",
+   "layer": "nerve",
+   "conditions": [
+    "Ependymoma",
+    "Central neurocytoma",
+    "Choroid plexus tumour",
+    "Malignant hydrocephalus",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "larynx_pharynx": {
+   "label": "Larynx & pharynx",
+   "layer": "organ",
+   "conditions": [
+    "Laryngeal squamous cell carcinoma",
+    "Nasopharyngeal carcinoma",
+    "Oropharyngeal carcinoma (HPV-associated)",
+    "Hypopharyngeal carcinoma",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "colon": {
+   "label": "Colon",
+   "layer": "organ",
+   "conditions": [
+    "Adenocarcinoma",
+    "Mucinous adenocarcinoma",
+    "Signet-ring cell carcinoma",
+    "Adenoma with high-grade dysplasia",
+    "Neuroendocrine tumour",
+    "Obstructing carcinoma",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "spine": {
+   "label": "Spine",
+   "layer": "bone",
+   "conditions": [
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "gallbladder_bile_ducts": {
+   "label": "Gallbladder & bile ducts",
+   "layer": "organ",
+   "conditions": [
+    "Gallbladder carcinoma",
+    "Extrahepatic cholangiocarcinoma",
+    "Hilar (Klatskin) cholangiocarcinoma",
+    "Malignant biliary obstruction",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "rib_cage": {
+   "label": "Rib cage",
+   "layer": "bone",
+   "conditions": [
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "lower_limb_bones": {
+   "label": "Lower limb bones",
+   "layer": "bone",
+   "conditions": [
+    "Conventional osteosarcoma",
+    "Ewing sarcoma",
+    "Chondrosarcoma",
+    "Giant cell tumour of bone",
+    "Soft-tissue sarcoma",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "upper_limb_bones": {
+   "label": "Upper limb bones",
+   "layer": "bone",
+   "conditions": [
+    "Osteosarcoma",
+    "Ewing sarcoma",
+    "Chondrosarcoma",
+    "Bone metastasis",
+    "Pathological fracture",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "testes_penis": {
+   "label": "Testes & penis",
+   "layer": "organ",
+   "conditions": [
+    "Seminoma",
+    "Embryonal carcinoma",
+    "Yolk sac tumour",
+    "Teratoma",
+    "Mixed germ cell tumour",
+    "Leydig cell tumour",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ],
+   "sex": "male"
+  },
+  "small_intestine": {
+   "label": "Small intestine",
+   "layer": "organ",
+   "conditions": [
+    "Small bowel adenocarcinoma",
+    "Neuroendocrine tumour",
+    "GIST",
+    "Small bowel lymphoma",
+    "Malignant bowel obstruction",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "skull": {
+   "label": "Skull",
+   "layer": "bone",
+   "conditions": [
+    "Skull metastasis",
+    "Skull base chordoma",
+    "Meningioma with hyperostosis",
+    "Multiple myeloma lesion",
+    "Mandibular invasion by oral carcinoma",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "pelvis": {
+   "label": "Pelvis",
+   "layer": "bone",
+   "conditions": [
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "lungs": {
+   "label": "Lungs",
+   "layer": "organ",
+   "conditions": [
+    "Adenocarcinoma",
+    "Squamous cell carcinoma",
+    "Small cell lung carcinoma",
+    "Large cell neuroendocrine carcinoma",
+    "Carcinoid tumour",
+    "Mesothelioma (pleura)",
+    "Metastasis: colorectal primary",
+    "Metastasis: breast primary",
+    "Metastasis: renal primary",
+    "Metastasis: sarcoma / germ cell",
+    "Metastasis: unknown primary",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "kidneys_ureters": {
+   "label": "Kidneys & ureters",
+   "layer": "organ",
+   "conditions": [
+    "Clear cell renal cell carcinoma",
+    "Papillary renal cell carcinoma",
+    "Chromophobe renal cell carcinoma",
+    "Urothelial carcinoma of the renal pelvis",
+    "Wilms tumour (nephroblastoma)",
+    "Oncocytoma",
+    "Angiomyolipoma",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "heart": {
+   "label": "Heart",
+   "layer": "vessel",
+   "conditions": [
+    "Cardiac metastasis",
+    "Atrial myxoma",
+    "Cardiac angiosarcoma",
+    "Malignant pericardial effusion",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "thymus": {
+   "label": "Thymus",
+   "layer": "organ",
+   "conditions": [
+    "Thymoma",
+    "Thymic carcinoma",
+    "Mediastinal germ cell tumour",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "brainstem_cord": {
+   "label": "Brainstem & cord",
+   "layer": "nerve",
+   "conditions": [
+    "Diffuse midline glioma, H3 K27-altered",
+    "Ependymoma",
+    "Spinal cord astrocytoma",
+    "Malignant cord compression",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "oesophagus": {
+   "label": "Oesophagus",
+   "layer": "organ",
+   "conditions": [
+    "Squamous cell carcinoma",
+    "Adenocarcinoma (Barrett-associated)",
+    "Barrett oesophagus with high-grade dysplasia",
+    "Gastro-oesophageal junction carcinoma",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "prostate_seminal_vesicles": {
+   "label": "Prostate & seminal vesicles",
+   "layer": "organ",
+   "conditions": [
+    "Acinar adenocarcinoma, Grade Group 1",
+    "Acinar adenocarcinoma, Grade Group 2-3",
+    "Acinar adenocarcinoma, Grade Group 4-5",
+    "Ductal adenocarcinoma",
+    "Neuroendocrine / small cell carcinoma",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ],
+   "sex": "male"
+  },
+  "spleen": {
+   "label": "Spleen",
+   "layer": "organ",
+   "conditions": [
+    "Splenic lymphoma",
+    "Splenic metastasis",
+    "Splenic angiosarcoma",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "stomach": {
+   "label": "Stomach",
+   "layer": "organ",
+   "conditions": [
+    "Adenocarcinoma, intestinal type",
+    "Adenocarcinoma, diffuse / signet-ring",
+    "Gastrointestinal stromal tumour (GIST)",
+    "MALT lymphoma",
+    "Neuroendocrine tumour",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "adrenal_glands": {
+   "label": "Adrenal glands",
+   "layer": "organ",
+   "conditions": [
+    "Adrenocortical carcinoma",
+    "Phaeochromocytoma",
+    "Neuroblastoma",
+    "Adrenal metastasis",
+    "Adrenal incidentaloma",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "thyroid": {
+   "label": "Thyroid",
+   "layer": "organ",
+   "conditions": [
+    "Papillary thyroid carcinoma",
+    "Follicular thyroid carcinoma",
+    "Medullary thyroid carcinoma",
+    "Anaplastic thyroid carcinoma",
+    "Oncocytic carcinoma",
+    "Indeterminate nodule (Bethesda III / IV)",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "urinary_bladder": {
+   "label": "Urinary bladder",
+   "layer": "organ",
+   "conditions": [
+    "Non-invasive papillary urothelial carcinoma",
+    "Carcinoma in situ (Tis)",
+    "Muscle-invasive urothelial carcinoma",
+    "Squamous cell carcinoma",
+    "Adenocarcinoma (urachal)",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "uterus_cervix": {
+   "label": "Uterus & cervix",
+   "layer": "organ",
+   "conditions": [
+    "Squamous cell carcinoma, HPV-associated",
+    "Adenocarcinoma, HPV-associated",
+    "Adenosquamous carcinoma",
+    "CIN 3 / carcinoma in situ",
+    "Small cell neuroendocrine carcinoma",
+    "Endometrioid carcinoma, low grade",
+    "Endometrioid carcinoma, high grade",
+    "Serous carcinoma",
+    "Clear cell carcinoma",
+    "Carcinosarcoma",
+    "Uterine leiomyosarcoma",
+    "Atypical hyperplasia / EIN",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ],
+   "sex": "female"
+  },
+  "ovaries_tubes": {
+   "label": "Ovaries & tubes",
+   "layer": "organ",
+   "conditions": [
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ],
+   "sex": "female"
+  },
+  "breasts": {
+   "label": "Breasts",
+   "layer": "organ",
+   "conditions": [
+    "Invasive carcinoma of no special type (ductal)",
+    "Invasive lobular carcinoma",
+    "Ductal carcinoma in situ (DCIS)",
+    "Triple-negative breast carcinoma",
+    "HER2-positive breast carcinoma",
+    "Inflammatory breast carcinoma",
+    "Paget disease of the nipple",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ],
+   "sex": "female"
+  },
+  "rectum": {
+   "label": "Rectum",
+   "layer": "organ",
+   "conditions": [
+    "Rectal adenocarcinoma",
+    "Mucinous adenocarcinoma",
+    "Anal squamous cell carcinoma",
+    "Neuroendocrine tumour",
+    "Local recurrence",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_glioblastoma": {
+   "label": "Brain: glioblastoma",
+   "layer": "disease",
+   "conditions": [
+    "Glioblastoma, IDH-wildtype (WHO grade 4)",
+    "Astrocytoma, IDH-mutant (grade 2-4)",
+    "Oligodendroglioma, IDH-mutant & 1p/19q-codeleted",
+    "Brain metastasis",
+    "Primary CNS lymphoma",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_tongue": {
+   "label": "Oral cavity: tongue carcinoma",
+   "layer": "disease",
+   "conditions": [
+    "Squamous cell carcinoma, HPV-independent",
+    "Squamous cell carcinoma, HPV-associated (tongue base)",
+    "Verrucous carcinoma",
+    "Minor salivary gland carcinoma",
+    "Leukoplakia with dysplasia",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_thyroid": {
+   "label": "Thyroid: papillary carcinoma",
+   "layer": "disease",
+   "conditions": [
+    "Papillary thyroid carcinoma",
+    "Follicular thyroid carcinoma",
+    "Medullary thyroid carcinoma",
+    "Anaplastic thyroid carcinoma",
+    "Oncocytic carcinoma",
+    "Indeterminate nodule (Bethesda III / IV)",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_lung": {
+   "label": "Lung: primary carcinoma",
+   "layer": "disease",
+   "conditions": [
+    "Adenocarcinoma",
+    "Squamous cell carcinoma",
+    "Small cell lung carcinoma",
+    "Large cell neuroendocrine carcinoma",
+    "Carcinoid tumour",
+    "Mesothelioma (pleura)",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_lungmets": {
+   "label": "Lung: metastases",
+   "layer": "disease",
+   "conditions": [
+    "Metastasis: colorectal primary",
+    "Metastasis: breast primary",
+    "Metastasis: renal primary",
+    "Metastasis: sarcoma / germ cell",
+    "Metastasis: unknown primary",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_breast": {
+   "label": "Breast: invasive ductal carcinoma",
+   "layer": "disease",
+   "conditions": [
+    "Invasive carcinoma of no special type (ductal)",
+    "Invasive lobular carcinoma",
+    "Ductal carcinoma in situ (DCIS)",
+    "Triple-negative breast carcinoma",
+    "HER2-positive breast carcinoma",
+    "Inflammatory breast carcinoma",
+    "Paget disease of the nipple",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_oesophagus": {
+   "label": "Oesophagus: carcinoma",
+   "layer": "disease",
+   "conditions": [
+    "Squamous cell carcinoma",
+    "Adenocarcinoma (Barrett-associated)",
+    "Barrett oesophagus with high-grade dysplasia",
+    "Gastro-oesophageal junction carcinoma",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_stomach": {
+   "label": "Stomach: carcinoma",
+   "layer": "disease",
+   "conditions": [
+    "Adenocarcinoma, intestinal type",
+    "Adenocarcinoma, diffuse / signet-ring",
+    "Gastrointestinal stromal tumour (GIST)",
+    "MALT lymphoma",
+    "Neuroendocrine tumour",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_hcc": {
+   "label": "Liver: hepatocellular carcinoma",
+   "layer": "disease",
+   "conditions": [
+    "Hepatocellular carcinoma",
+    "Intrahepatic cholangiocarcinoma",
+    "Combined HCC-cholangiocarcinoma",
+    "Fibrolamellar carcinoma",
+    "Hepatoblastoma",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_livermets": {
+   "label": "Liver: metastases",
+   "layer": "disease",
+   "conditions": [
+    "Metastasis: colorectal primary",
+    "Metastasis: pancreatic primary",
+    "Metastasis: breast primary",
+    "Metastasis: neuroendocrine tumour",
+    "Metastasis: unknown primary",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_pancreas": {
+   "label": "Pancreas: ductal adenocarcinoma",
+   "layer": "disease",
+   "conditions": [
+    "Pancreatic ductal adenocarcinoma",
+    "Pancreatic neuroendocrine tumour",
+    "Intraductal papillary mucinous neoplasm (IPMN)",
+    "Mucinous cystic neoplasm",
+    "Ampullary carcinoma",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_kidney": {
+   "label": "Kidney: renal cell carcinoma",
+   "layer": "disease",
+   "conditions": [
+    "Clear cell renal cell carcinoma",
+    "Papillary renal cell carcinoma",
+    "Chromophobe renal cell carcinoma",
+    "Urothelial carcinoma of the renal pelvis",
+    "Wilms tumour (nephroblastoma)",
+    "Oncocytoma",
+    "Angiomyolipoma",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_colon": {
+   "label": "Colon: adenocarcinoma",
+   "layer": "disease",
+   "conditions": [
+    "Adenocarcinoma",
+    "Mucinous adenocarcinoma",
+    "Signet-ring cell carcinoma",
+    "Adenoma with high-grade dysplasia",
+    "Neuroendocrine tumour",
+    "Obstructing carcinoma",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_rectum": {
+   "label": "Rectum: adenocarcinoma",
+   "layer": "disease",
+   "conditions": [
+    "Rectal adenocarcinoma",
+    "Mucinous adenocarcinoma",
+    "Anal squamous cell carcinoma",
+    "Neuroendocrine tumour",
+    "Local recurrence",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_bladder": {
+   "label": "Bladder: urothelial carcinoma",
+   "layer": "disease",
+   "conditions": [
+    "Non-invasive papillary urothelial carcinoma",
+    "Carcinoma in situ (Tis)",
+    "Muscle-invasive urothelial carcinoma",
+    "Squamous cell carcinoma",
+    "Adenocarcinoma (urachal)",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_prostate": {
+   "label": "Prostate: adenocarcinoma",
+   "layer": "disease",
+   "conditions": [
+    "Acinar adenocarcinoma, Grade Group 1",
+    "Acinar adenocarcinoma, Grade Group 2-3",
+    "Acinar adenocarcinoma, Grade Group 4-5",
+    "Ductal adenocarcinoma",
+    "Neuroendocrine / small cell carcinoma",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_testis": {
+   "label": "Testis: germ cell tumour",
+   "layer": "disease",
+   "conditions": [
+    "Seminoma",
+    "Embryonal carcinoma",
+    "Yolk sac tumour",
+    "Teratoma",
+    "Mixed germ cell tumour",
+    "Leydig cell tumour",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_cervix": {
+   "label": "Cervix: carcinoma",
+   "layer": "disease",
+   "conditions": [
+    "Squamous cell carcinoma, HPV-associated",
+    "Adenocarcinoma, HPV-associated",
+    "Adenosquamous carcinoma",
+    "CIN 3 / carcinoma in situ",
+    "Small cell neuroendocrine carcinoma",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_endometrium": {
+   "label": "Uterus: endometrial carcinoma",
+   "layer": "disease",
+   "conditions": [
+    "Endometrioid carcinoma, low grade",
+    "Endometrioid carcinoma, high grade",
+    "Serous carcinoma",
+    "Clear cell carcinoma",
+    "Carcinosarcoma",
+    "Uterine leiomyosarcoma",
+    "Atypical hyperplasia / EIN",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_ovary": {
+   "label": "Ovary: cystic carcinoma",
+   "layer": "disease",
+   "conditions": [
+    "High-grade serous carcinoma",
+    "Low-grade serous carcinoma",
+    "Mucinous carcinoma",
+    "Endometrioid carcinoma",
+    "Clear cell carcinoma",
+    "Germ cell tumour",
+    "Granulosa cell tumour",
+    "Borderline tumour",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_lymphoma": {
+   "label": "Lymphoma: nodal disease",
+   "layer": "disease",
+   "conditions": [
+    "Classic Hodgkin lymphoma",
+    "Diffuse large B-cell lymphoma",
+    "Follicular lymphoma",
+    "Mantle cell lymphoma",
+    "Burkitt lymphoma",
+    "T-cell lymphoma",
+    "Chronic lymphocytic leukaemia / SLL",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_bonemets": {
+   "label": "Bone: metastases",
+   "layer": "disease",
+   "conditions": [
+    "Metastasis: prostate primary (sclerotic)",
+    "Metastasis: breast primary",
+    "Metastasis: lung primary",
+    "Metastasis: renal / thyroid primary (lytic)",
+    "Multiple myeloma",
+    "Pathological fracture",
+    "Spinal cord compression (malignant)",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_osteosarcoma": {
+   "label": "Bone: osteosarcoma (femur)",
+   "layer": "disease",
+   "conditions": [
+    "Conventional osteosarcoma",
+    "Ewing sarcoma",
+    "Chondrosarcoma",
+    "Giant cell tumour of bone",
+    "Soft-tissue sarcoma",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  },
+  "disease_melanoma": {
+   "label": "Skin: melanoma (back)",
+   "layer": "disease",
+   "conditions": [
+    "Superficial spreading melanoma",
+    "Nodular melanoma",
+    "Lentigo maligna melanoma",
+    "Acral lentiginous melanoma",
+    "Basal cell carcinoma",
+    "Cutaneous squamous cell carcinoma",
+    "Merkel cell carcinoma",
+    "Dysplastic naevus",
+    "Suspicious lesion: biopsy needed",
+    "Biopsy-proven malignancy (specify in notes)",
+    "Local recurrence",
+    "Metastatic deposit",
+    "Post-surgical bed / margin",
+    "Radiotherapy target",
+    "Benign lesion under surveillance",
+    "Other (specify in notes)"
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "key": "glioblastoma",
+   "name": "Brain: glioblastoma",
+   "group": "Head & neck",
+   "about": "Growth pattern: infiltrative, ring-enhancing.",
+   "note": "Graded by WHO CNS grade, not TNM",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Glioblastoma, IDH-wildtype (WHO grade 4)",
+    "Astrocytoma, IDH-mutant (grade 2-4)",
+    "Oligodendroglioma, IDH-mutant & 1p/19q-codeleted",
+    "Brain metastasis",
+    "Primary CNS lymphoma"
+   ],
+   "plain": [
+    "Brain tumour",
+    "The brain controls how we think, feel and move. This picture shows a tumour growing inside the brain. The area around it can swell, and that swelling can cause headaches, seizures or weakness."
+   ],
+   "stages": [
+    {
+     "label": "Focal, about 2 cm",
+     "view": {
+      "at": [
+       12.1,
+       1641.6,
+       22.3
+      ],
+      "size": [
+       121.6,
+       124,
+       126.5
+      ],
+      "dir": [
+       0.8,
+       0.35,
+       1
+      ]
+     },
+     "cut": {
+      "z": 35.8
+     }
+    },
+    {
+     "label": "Lobar, about 4.5 cm",
+     "view": {
+      "at": [
+       9.3,
+       1640.7,
+       14.7
+      ],
+      "size": [
+       127.1,
+       125.8,
+       141.7
+      ],
+      "dir": [
+       0.8,
+       0.35,
+       1
+      ]
+     },
+     "cut": {
+      "z": 34.5
+     }
+    },
+    {
+     "label": "Large, about 5 cm",
+     "view": {
+      "at": [
+       9.3,
+       1640.7,
+       11.5
+      ],
+      "size": [
+       127.2,
+       125.8,
+       148
+      ],
+      "dir": [
+       0.8,
+       0.35,
+       1
+      ]
+     },
+     "cut": {
+      "z": 37.1
+     }
+    },
+    {
+     "label": "Butterfly: crosses the corpus callosum",
+     "view": {
+      "at": [
+       0,
+       1640.7,
+       5.6
+      ],
+      "size": [
+       145.8,
+       125.8,
+       160
+      ],
+      "dir": [
+       0.8,
+       0.35,
+       1
+      ]
+     },
+     "cut": {
+      "z": 34
+     }
+    }
+   ]
+  },
+  {
+   "key": "tongue",
+   "name": "Oral cavity: tongue carcinoma",
+   "group": "Head & neck",
+   "about": "Growth pattern: ulcero-infiltrative (surface).",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Squamous cell carcinoma, HPV-independent",
+    "Squamous cell carcinoma, HPV-associated (tongue base)",
+    "Verrucous carcinoma",
+    "Minor salivary gland carcinoma",
+    "Leukoplakia with dysplasia"
+   ],
+   "plain": [
+    "Tongue cancer",
+    "The tongue helps us speak, taste and swallow. This picture shows a growth on the side of the tongue that has formed a sore. It can grow deeper into the tongue over time."
+   ],
+   "stages": [
+    {
+     "label": "T1: up to 2 cm",
+     "view": {
+      "at": [
+       14.6,
+       1531.7,
+       51.2
+      ],
+      "size": [
+       88,
+       77.6,
+       88.5
+      ],
+      "dir": [
+       1,
+       0.5,
+       0.9
+      ]
+     },
+     "cut": {
+      "z": 54
+     }
+    },
+    {
+     "label": "T2: 2-4 cm",
+     "view": {
+      "at": [
+       13,
+       1538.2,
+       45.2
+      ],
+      "size": [
+       105.6,
+       90.5,
+       100.6
+      ],
+      "dir": [
+       1,
+       0.5,
+       0.9
+      ]
+     },
+     "cut": {
+      "z": 54
+     }
+    },
+    {
+     "label": "T3: over 4 cm or deep invasion",
+     "view": {
+      "at": [
+       10.7,
+       1539,
+       40.5
+      ],
+      "size": [
+       112.4,
+       92.1,
+       110
+      ],
+      "dir": [
+       1,
+       0.5,
+       0.9
+      ]
+     },
+     "cut": {
+      "z": 52
+     }
+    },
+    {
+     "label": "T4a: invades adjacent structures",
+     "view": {
+      "at": [
+       6.9,
+       1540.2,
+       40.1
+      ],
+      "size": [
+       120.5,
+       94.6,
+       110.7
+      ],
+      "dir": [
+       1,
+       0.5,
+       0.9
+      ]
+     },
+     "cut": {
+      "z": 53.3
+     }
+    }
+   ]
+  },
+  {
+   "key": "thyroid",
+   "name": "Thyroid: papillary carcinoma",
+   "group": "Head & neck",
+   "about": "Growth pattern: expansile nodule.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Papillary thyroid carcinoma",
+    "Follicular thyroid carcinoma",
+    "Medullary thyroid carcinoma",
+    "Anaplastic thyroid carcinoma",
+    "Oncocytic carcinoma",
+    "Indeterminate nodule (Bethesda III / IV)"
+   ],
+   "plain": [
+    "Thyroid cancer",
+    "The thyroid is a small gland at the front of the neck. It makes hormones that control how the body uses energy. This picture shows a lump growing in one side of the gland."
+   ],
+   "stages": [
+    {
+     "label": "T1a: up to 1 cm",
+     "view": {
+      "at": [
+       9.5,
+       1472.8,
+       16.3
+      ],
+      "size": [
+       37.7,
+       39.5,
+       39.7
+      ],
+      "dir": [
+       0.45,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 16.3
+     }
+    },
+    {
+     "label": "T1b: 1-2 cm",
+     "view": {
+      "at": [
+       7.6,
+       1471.7,
+       16.6
+      ],
+      "size": [
+       41.5,
+       42.1,
+       48.8
+      ],
+      "dir": [
+       0.45,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 16.7
+     }
+    },
+    {
+     "label": "T2: 2-4 cm",
+     "view": {
+      "at": [
+       6.4,
+       1471.7,
+       16.2
+      ],
+      "size": [
+       46.9,
+       42.1,
+       49.6
+      ],
+      "dir": [
+       0.45,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 17.1
+     }
+    },
+    {
+     "label": "T3a: over 4 cm, within thyroid",
+     "view": {
+      "at": [
+       7.4,
+       1470.9,
+       17
+      ],
+      "size": [
+       59.5,
+       50.3,
+       51
+      ],
+      "dir": [
+       0.45,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 18.1
+     }
+    }
+   ]
+  },
+  {
+   "key": "lung",
+   "name": "Lung: primary carcinoma",
+   "group": "Chest & breast",
+   "about": "Growth pattern: spiculated.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Adenocarcinoma",
+    "Squamous cell carcinoma",
+    "Small cell lung carcinoma",
+    "Large cell neuroendocrine carcinoma",
+    "Carcinoid tumour",
+    "Mesothelioma (pleura)"
+   ],
+   "plain": [
+    "Lung cancer",
+    "The lungs bring oxygen into the body. This picture shows a tumour growing in the upper part of one lung. Its uneven edges show how it reaches into the lung around it."
+   ],
+   "stages": [
+    {
+     "label": "T1b: 1-2 cm",
+     "view": {
+      "at": [
+       -68.2,
+       1352.8,
+       8.2
+      ],
+      "size": [
+       113.9,
+       116.6,
+       113
+      ],
+      "dir": [
+       -0.45,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 8.2
+     }
+    },
+    {
+     "label": "T1c: 2-3 cm",
+     "view": {
+      "at": [
+       -47,
+       1337.6,
+       9.6
+      ],
+      "size": [
+       176.3,
+       194.7,
+       193.7
+      ],
+      "dir": [
+       -0.45,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 8.1
+     }
+    },
+    {
+     "label": "T2b: 4-5 cm",
+     "view": {
+      "at": [
+       -41.5,
+       1331.4,
+       9.6
+      ],
+      "size": [
+       187.3,
+       207.2,
+       193.7
+      ],
+      "dir": [
+       -0.45,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 7.6
+     }
+    },
+    {
+     "label": "T3: 5-7 cm, reaches chest wall",
+     "view": {
+      "at": [
+       -34.2,
+       1323,
+       9.6
+      ],
+      "size": [
+       201.8,
+       224.1,
+       193.7
+      ],
+      "dir": [
+       -0.45,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": 7.1
+     }
+    }
+   ]
+  },
+  {
+   "key": "lungmets",
+   "name": "Lung: metastases",
+   "group": "Chest & breast",
+   "about": "Growth pattern: multifocal seeding.",
+   "note": "M1 disease; stage follows the primary",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Metastasis: colorectal primary",
+    "Metastasis: breast primary",
+    "Metastasis: renal primary",
+    "Metastasis: sarcoma / germ cell",
+    "Metastasis: unknown primary"
+   ],
+   "plain": [
+    "Cancer that has spread to the lungs",
+    "The lungs bring oxygen into the body. This picture shows several small tumours in the lungs. They come from a cancer that started in another part of the body."
+   ],
+   "stages": [
+    {
+     "label": "Oligometastatic: about 3 deposits",
+     "view": {
+      "at": [
+       -0.6,
+       1299,
+       9.6
+      ],
+      "size": [
+       269,
+       272,
+       193.7
+      ],
+      "dir": [
+       0,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": -12.8
+     }
+    },
+    {
+     "label": "About 10 deposits",
+     "view": {
+      "at": [
+       -0.6,
+       1299,
+       9.6
+      ],
+      "size": [
+       269,
+       272,
+       193.7
+      ],
+      "dir": [
+       0,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": -11.4
+     }
+    },
+    {
+     "label": "About 25 deposits",
+     "view": {
+      "at": [
+       -0.6,
+       1299,
+       9.6
+      ],
+      "size": [
+       269,
+       272,
+       193.7
+      ],
+      "dir": [
+       0,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": -12.3
+     }
+    },
+    {
+     "label": "Diffuse \"cannonball\" pattern",
+     "view": {
+      "at": [
+       -0.6,
+       1299,
+       14
+      ],
+      "size": [
+       269,
+       272,
+       202.6
+      ],
+      "dir": [
+       0,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 17.5
+     }
+    }
+   ]
+  },
+  {
+   "key": "breast",
+   "name": "Breast: invasive ductal carcinoma",
+   "group": "Chest & breast",
+   "about": "Growth pattern: spiculated.",
+   "word": "Stage",
+   "start": 2,
+   "sex": "female",
+   "conditions": [
+    "Invasive carcinoma of no special type (ductal)",
+    "Invasive lobular carcinoma",
+    "Ductal carcinoma in situ (DCIS)",
+    "Triple-negative breast carcinoma",
+    "HER2-positive breast carcinoma",
+    "Inflammatory breast carcinoma",
+    "Paget disease of the nipple"
+   ],
+   "plain": [
+    "Breast cancer",
+    "This picture shows a tumour growing inside the breast. The milk ducts lead to the nipple, and this type of cancer starts in those ducts. It can grow into the breast tissue around it."
+   ],
+   "stages": [
+    {
+     "label": "T1c: 1-2 cm",
+     "view": {
+      "at": [
+       112.7,
+       1295.6,
+       129.2
+      ],
+      "size": [
+       101.6,
+       108.8,
+       112.4
+      ],
+      "dir": [
+       0.55,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 129.2
+     }
+    },
+    {
+     "label": "T2: 2-5 cm",
+     "view": {
+      "at": [
+       91.3,
+       1285.1,
+       107.3
+      ],
+      "size": [
+       144.4,
+       129.9,
+       156.3
+      ],
+      "dir": [
+       0.55,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 128.4
+     }
+    },
+    {
+     "label": "T3: over 5 cm",
+     "view": {
+      "at": [
+       82.9,
+       1285.1,
+       105.6
+      ],
+      "size": [
+       161.1,
+       129.9,
+       159.6
+      ],
+      "dir": [
+       0.55,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 126.8
+     }
+    },
+    {
+     "label": "T4b: skin involvement",
+     "view": {
+      "at": [
+       82.8,
+       1285.1,
+       105.6
+      ],
+      "size": [
+       161.3,
+       129.9,
+       159.6
+      ],
+      "dir": [
+       0.55,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 128.4
+     }
+    }
+   ]
+  },
+  {
+   "key": "oesophagus",
+   "name": "Oesophagus: carcinoma",
+   "group": "Digestive system",
+   "about": "Growth pattern: annular mural.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Squamous cell carcinoma",
+    "Adenocarcinoma (Barrett-associated)",
+    "Barrett oesophagus with high-grade dysplasia",
+    "Gastro-oesophageal junction carcinoma"
+   ],
+   "plain": [
+    "Food pipe cancer",
+    "The food pipe carries food from the mouth to the stomach. This picture shows a tumour growing in its wall. As it grows it can narrow the pipe and make swallowing harder."
+   ],
+   "stages": [
+    {
+     "label": "T1b: submucosa",
+     "view": {
+      "at": [
+       4.7,
+       1254.9,
+       -7.7
+      ],
+      "size": [
+       35.3,
+       98.2,
+       60.1
+      ],
+      "dir": [
+       0.8,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": -12.9
+     }
+    },
+    {
+     "label": "T2: muscularis propria",
+     "view": {
+      "at": [
+       4.7,
+       1262.1,
+       -7.7
+      ],
+      "size": [
+       35.3,
+       144.1,
+       60.1
+      ],
+      "dir": [
+       0.8,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": -11.8
+     }
+    },
+    {
+     "label": "T3: adventitia",
+     "view": {
+      "at": [
+       3.9,
+       1265.6,
+       -7.7
+      ],
+      "size": [
+       36.8,
+       151.1,
+       60.1
+      ],
+      "dir": [
+       0.8,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": -10.9
+     }
+    },
+    {
+     "label": "T4a: pleura / pericardium / diaphragm",
+     "view": {
+      "at": [
+       2.2,
+       1271.4,
+       -7.7
+      ],
+      "size": [
+       40.2,
+       162.7,
+       60.1
+      ],
+      "dir": [
+       0.8,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": -11.5
+     }
+    }
+   ]
+  },
+  {
+   "key": "stomach",
+   "name": "Stomach: carcinoma",
+   "group": "Digestive system",
+   "about": "Growth pattern: ulcerative mural.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Adenocarcinoma, intestinal type",
+    "Adenocarcinoma, diffuse / signet-ring",
+    "Gastrointestinal stromal tumour (GIST)",
+    "MALT lymphoma",
+    "Neuroendocrine tumour"
+   ],
+   "plain": [
+    "Stomach cancer",
+    "The stomach stores food and starts to digest it. This picture shows a tumour in the stomach wall that has formed an ulcer, which is an open sore. It can grow deeper through the wall."
+   ],
+   "stages": [
+    {
+     "label": "T1b: submucosa",
+     "view": {
+      "at": [
+       12.5,
+       1146.9,
+       50.8
+      ],
+      "size": [
+       90.6,
+       94.5,
+       84.1
+      ],
+      "dir": [
+       -0.25,
+       0.25,
+       1
+      ]
+     },
+     "cut": {
+      "z": 63
+     }
+    },
+    {
+     "label": "T2: muscularis propria",
+     "view": {
+      "at": [
+       15.8,
+       1147.5,
+       47.5
+      ],
+      "size": [
+       97,
+       95.6,
+       90.7
+      ],
+      "dir": [
+       -0.25,
+       0.25,
+       1
+      ]
+     },
+     "cut": {
+      "z": 63.3
+     }
+    },
+    {
+     "label": "T3: subserosa",
+     "view": {
+      "at": [
+       19.6,
+       1151.2,
+       43.6
+      ],
+      "size": [
+       104.7,
+       103.1,
+       98.4
+      ],
+      "dir": [
+       -0.25,
+       0.25,
+       1
+      ]
+     },
+     "cut": {
+      "z": 63.3
+     }
+    },
+    {
+     "label": "T4a: through the serosa",
+     "view": {
+      "at": [
+       20.1,
+       1158.2,
+       42
+      ],
+      "size": [
+       116,
+       117.1,
+       109.1
+      ],
+      "dir": [
+       -0.25,
+       0.25,
+       1
+      ]
+     },
+     "cut": {
+      "z": 63.2
+     }
+    }
+   ]
+  },
+  {
+   "key": "hcc",
+   "name": "Liver: hepatocellular carcinoma",
+   "group": "Digestive system",
+   "about": "Growth pattern: encapsulated expansile.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Hepatocellular carcinoma",
+    "Intrahepatic cholangiocarcinoma",
+    "Combined HCC-cholangiocarcinoma",
+    "Fibrolamellar carcinoma",
+    "Hepatoblastoma"
+   ],
+   "plain": [
+    "Liver cancer",
+    "The liver cleans the blood and helps digest food. This picture shows a tumour that started in the liver. In later pictures there is more than one."
+   ],
+   "stages": [
+    {
+     "label": "T1a: solitary, up to 2 cm",
+     "view": {
+      "at": [
+       -78.1,
+       1149.6,
+       32.9
+      ],
+      "size": [
+       80.4,
+       123.7,
+       126.6
+      ],
+      "dir": [
+       -0.7,
+       0.2,
+       1
+      ]
+     },
+     "cut": {
+      "z": 33
+     }
+    },
+    {
+     "label": "T1b: solitary, over 2 cm",
+     "view": {
+      "at": [
+       -69.8,
+       1161.4,
+       23.9
+      ],
+      "size": [
+       113.4,
+       147.2,
+       157.7
+      ],
+      "dir": [
+       -0.7,
+       0.2,
+       1
+      ]
+     },
+     "cut": {
+      "z": 32
+     }
+    },
+    {
+     "label": "T2: multiple, none over 5 cm",
+     "view": {
+      "at": [
+       -68.1,
+       1163.4,
+       22.6
+      ],
+      "size": [
+       123.4,
+       151.2,
+       160.3
+      ],
+      "dir": [
+       -0.7,
+       0.2,
+       1
+      ]
+     },
+     "cut": {
+      "z": 31.7
+     }
+    },
+    {
+     "label": "T3: multiple, at least one over 5 cm",
+     "view": {
+      "at": [
+       -68.1,
+       1167.8,
+       22.6
+      ],
+      "size": [
+       139.6,
+       160.1,
+       160.3
+      ],
+      "dir": [
+       -0.7,
+       0.2,
+       1
+      ]
+     },
+     "cut": {
+      "z": 30.8
+     }
+    }
+   ]
+  },
+  {
+   "key": "livermets",
+   "name": "Liver: metastases",
+   "group": "Digestive system",
+   "about": "Growth pattern: multifocal seeding.",
+   "note": "M1 disease; stage follows the primary",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Metastasis: colorectal primary",
+    "Metastasis: pancreatic primary",
+    "Metastasis: breast primary",
+    "Metastasis: neuroendocrine tumour",
+    "Metastasis: unknown primary"
+   ],
+   "plain": [
+    "Cancer that has spread to the liver",
+    "The liver cleans the blood and helps digest food. This picture shows tumours in the liver. They come from a cancer that started in another part of the body."
+   ],
+   "stages": [
+    {
+     "label": "Oligometastatic: 1-2 deposits",
+     "view": {
+      "at": [
+       -49.6,
+       1160.4,
+       12.5
+      ],
+      "size": [
+       137.5,
+       145.3,
+       140.1
+      ],
+      "dir": [
+       -0.3,
+       0.2,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0.6
+     }
+    },
+    {
+     "label": "About 6 deposits",
+     "view": {
+      "at": [
+       -11.6,
+       1174.4,
+       22.6
+      ],
+      "size": [
+       213.4,
+       173.3,
+       160.3
+      ],
+      "dir": [
+       -0.3,
+       0.2,
+       1
+      ]
+     },
+     "cut": {
+      "z": 26
+     }
+    },
+    {
+     "label": "Bilobar: about 16 deposits",
+     "view": {
+      "at": [
+       -11.6,
+       1174.4,
+       22.6
+      ],
+      "size": [
+       213.4,
+       173.3,
+       160.3
+      ],
+      "dir": [
+       -0.3,
+       0.2,
+       1
+      ]
+     },
+     "cut": {
+      "z": 27.1
+     }
+    },
+    {
+     "label": "Diffuse replacement",
+     "view": {
+      "at": [
+       -11.6,
+       1174.4,
+       22.6
+      ],
+      "size": [
+       213.4,
+       173.3,
+       160.3
+      ],
+      "dir": [
+       -0.3,
+       0.2,
+       1
+      ]
+     },
+     "cut": {
+      "z": 29.4
+     }
+    }
+   ]
+  },
+  {
+   "key": "pancreas",
+   "name": "Pancreas: ductal adenocarcinoma",
+   "group": "Digestive system",
+   "about": "Growth pattern: ill-defined infiltrative.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Pancreatic ductal adenocarcinoma",
+    "Pancreatic neuroendocrine tumour",
+    "Intraductal papillary mucinous neoplasm (IPMN)",
+    "Mucinous cystic neoplasm",
+    "Ampullary carcinoma"
+   ],
+   "plain": [
+    "Pancreatic cancer",
+    "The pancreas sits behind the stomach. It makes digestive juices and insulin. This picture shows a tumour at one end of it, which can block the small tube that carries those juices."
+   ],
+   "stages": [
+    {
+     "label": "T1c: 1-2 cm",
+     "view": {
+      "at": [
+       9.6,
+       1116,
+       21.6
+      ],
+      "size": [
+       134.1,
+       81.7,
+       61.4
+      ],
+      "dir": [
+       -0.2,
+       0.2,
+       1
+      ]
+     },
+     "cut": {
+      "z": 31.6
+     }
+    },
+    {
+     "label": "T2: 2-4 cm",
+     "view": {
+      "at": [
+       9.6,
+       1116,
+       21.6
+      ],
+      "size": [
+       134.1,
+       81.7,
+       61.4
+      ],
+      "dir": [
+       -0.2,
+       0.2,
+       1
+      ]
+     },
+     "cut": {
+      "z": 29.6
+     }
+    },
+    {
+     "label": "T3: over 4 cm",
+     "view": {
+      "at": [
+       9.6,
+       1114.6,
+       22.6
+      ],
+      "size": [
+       134.1,
+       84.5,
+       63.5
+      ],
+      "dir": [
+       -0.2,
+       0.2,
+       1
+      ]
+     },
+     "cut": {
+      "z": 30
+     }
+    },
+    {
+     "label": "T4: involves major arteries",
+     "view": {
+      "at": [
+       9,
+       1112.1,
+       25
+      ],
+      "size": [
+       135.3,
+       89.6,
+       68.3
+      ],
+      "dir": [
+       -0.2,
+       0.2,
+       1
+      ]
+     },
+     "cut": {
+      "z": 29
+     }
+    }
+   ]
+  },
+  {
+   "key": "kidney",
+   "name": "Kidney: renal cell carcinoma",
+   "group": "Urinary & male",
+   "about": "Growth pattern: encapsulated exophytic.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Clear cell renal cell carcinoma",
+    "Papillary renal cell carcinoma",
+    "Chromophobe renal cell carcinoma",
+    "Urothelial carcinoma of the renal pelvis",
+    "Wilms tumour (nephroblastoma)",
+    "Oncocytoma",
+    "Angiomyolipoma"
+   ],
+   "plain": [
+    "Kidney cancer",
+    "The kidneys clean the blood and make urine. This picture shows a tumour growing from the top of one kidney."
+   ],
+   "stages": [
+    {
+     "label": "T1a: up to 4 cm",
+     "view": {
+      "at": [
+       44.9,
+       1106.6,
+       -8.6
+      ],
+      "size": [
+       109.3,
+       125.3,
+       68
+      ],
+      "dir": [
+       0.55,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": -14.5
+     }
+    },
+    {
+     "label": "T1b: 4-7 cm",
+     "view": {
+      "at": [
+       47.8,
+       1101.2,
+       -8.6
+      ],
+      "size": [
+       133.1,
+       136.1,
+       68
+      ],
+      "dir": [
+       0.55,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": -11.2
+     }
+    },
+    {
+     "label": "T2a: 7-10 cm",
+     "view": {
+      "at": [
+       49.9,
+       1101.8,
+       -7.9
+      ],
+      "size": [
+       155.1,
+       156.8,
+       75.9
+      ],
+      "dir": [
+       0.55,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": -7.6
+     }
+    },
+    {
+     "label": "T3a: extends into the renal vein",
+     "view": {
+      "at": [
+       21.6,
+       1102.9,
+       -4.7
+      ],
+      "size": [
+       226.4,
+       168.6,
+       90.8
+      ],
+      "dir": [
+       0.55,
+       0.15,
+       1
+      ]
+     },
+     "cut": {
+      "z": -6.3
+     }
+    }
+   ]
+  },
+  {
+   "key": "colon",
+   "name": "Colon: adenocarcinoma",
+   "group": "Digestive system",
+   "about": "Growth pattern: annular mural (apple-core).",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Adenocarcinoma",
+    "Mucinous adenocarcinoma",
+    "Signet-ring cell carcinoma",
+    "Adenoma with high-grade dysplasia",
+    "Neuroendocrine tumour",
+    "Obstructing carcinoma"
+   ],
+   "plain": [
+    "Bowel cancer",
+    "The large bowel absorbs water and carries waste. This picture shows a tumour growing around the inside of the bowel. As it grows it can narrow the space that waste passes through."
+   ],
+   "stages": [
+    {
+     "label": "T1: submucosa",
+     "view": {
+      "at": [
+       73,
+       986.7,
+       0.4
+      ],
+      "size": [
+       90.5,
+       111.4,
+       95.7
+      ],
+      "dir": [
+       0.75,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 0.4
+     }
+    },
+    {
+     "label": "T2: muscularis propria",
+     "view": {
+      "at": [
+       57.2,
+       986.3,
+       5.6
+      ],
+      "size": [
+       122.1,
+       178.4,
+       161.4
+      ],
+      "dir": [
+       0.75,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 4.2
+     }
+    },
+    {
+     "label": "T3: pericolic fat",
+     "view": {
+      "at": [
+       49,
+       986.2,
+       5.6
+      ],
+      "size": [
+       138.5,
+       217.8,
+       161.4
+      ],
+      "dir": [
+       0.75,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 9.2
+     }
+    },
+    {
+     "label": "T4a: through the visceral peritoneum",
+     "view": {
+      "at": [
+       44.6,
+       986.1,
+       5.6
+      ],
+      "size": [
+       151.8,
+       235.8,
+       161.4
+      ],
+      "dir": [
+       0.75,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 7.5
+     }
+    }
+   ]
+  },
+  {
+   "key": "rectum",
+   "name": "Rectum: adenocarcinoma",
+   "group": "Digestive system",
+   "about": "Growth pattern: ulcerative mural.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Rectal adenocarcinoma",
+    "Mucinous adenocarcinoma",
+    "Anal squamous cell carcinoma",
+    "Neuroendocrine tumour",
+    "Local recurrence"
+   ],
+   "plain": [
+    "Rectal cancer",
+    "The rectum is the last part of the bowel. This picture shows a tumour in its wall. It can grow deeper through the wall over time."
+   ],
+   "stages": [
+    {
+     "label": "T1: submucosa",
+     "view": {
+      "at": [
+       2.6,
+       853.7,
+       -56.6
+      ],
+      "size": [
+       62.5,
+       68.5,
+       38.2
+      ],
+      "dir": [
+       1,
+       0.15,
+       -0.5
+      ]
+     },
+     "cut": {
+      "z": -66.8
+     }
+    },
+    {
+     "label": "T2: muscularis propria",
+     "view": {
+      "at": [
+       2.6,
+       854.4,
+       -54.4
+      ],
+      "size": [
+       62.5,
+       78.7,
+       43
+      ],
+      "dir": [
+       1,
+       0.15,
+       -0.5
+      ]
+     },
+     "cut": {
+      "z": -65.1
+     }
+    },
+    {
+     "label": "T3: mesorectal fat",
+     "view": {
+      "at": [
+       2.6,
+       850.5,
+       -51.4
+      ],
+      "size": [
+       62.5,
+       92.8,
+       56.5
+      ],
+      "dir": [
+       1,
+       0.15,
+       -0.5
+      ]
+     },
+     "cut": {
+      "z": -62
+     }
+    },
+    {
+     "label": "T4a: through the peritoneum",
+     "view": {
+      "at": [
+       2.1,
+       848.4,
+       -50.3
+      ],
+      "size": [
+       63.4,
+       97.2,
+       63.7
+      ],
+      "dir": [
+       1,
+       0.15,
+       -0.5
+      ]
+     },
+     "cut": {
+      "z": -58
+     }
+    }
+   ]
+  },
+  {
+   "key": "bladder",
+   "name": "Bladder: urothelial carcinoma",
+   "group": "Urinary & male",
+   "about": "Growth pattern: papillary / frond-like.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Non-invasive papillary urothelial carcinoma",
+    "Carcinoma in situ (Tis)",
+    "Muscle-invasive urothelial carcinoma",
+    "Squamous cell carcinoma",
+    "Adenocarcinoma (urachal)"
+   ],
+   "plain": [
+    "Bladder cancer",
+    "The bladder stores urine. This picture shows a tumour growing from the bladder's inner lining. In later pictures it grows into the bladder wall."
+   ],
+   "stages": [
+    {
+     "label": "Ta: non-invasive papillary",
+     "view": {
+      "at": [
+       11.2,
+       846.3,
+       -4.6
+      ],
+      "size": [
+       60.9,
+       76.5,
+       81.8
+      ],
+      "dir": [
+       0.6,
+       0.55,
+       1
+      ]
+     },
+     "cut": {
+      "z": -10.9
+     }
+    },
+    {
+     "label": "T1: lamina propria",
+     "view": {
+      "at": [
+       6,
+       842.2,
+       0.5
+      ],
+      "size": [
+       71.3,
+       84.8,
+       91.9
+      ],
+      "dir": [
+       0.6,
+       0.55,
+       1
+      ]
+     },
+     "cut": {
+      "z": -10.2
+     }
+    },
+    {
+     "label": "T2: muscularis propria",
+     "view": {
+      "at": [
+       2.3,
+       841.8,
+       1.6
+      ],
+      "size": [
+       78.7,
+       85.7,
+       94.2
+      ],
+      "dir": [
+       0.6,
+       0.55,
+       1
+      ]
+     },
+     "cut": {
+      "z": -10.9
+     }
+    },
+    {
+     "label": "T3: perivesical tissue",
+     "view": {
+      "at": [
+       1.7,
+       839.1,
+       3.9
+      ],
+      "size": [
+       85,
+       90.9,
+       98.9
+      ],
+      "dir": [
+       0.6,
+       0.55,
+       1
+      ]
+     },
+     "cut": {
+      "z": -10.5
+     }
+    }
+   ]
+  },
+  {
+   "key": "prostate",
+   "name": "Prostate: adenocarcinoma",
+   "group": "Urinary & male",
+   "about": "Growth pattern: ill-defined infiltrative, zonal.",
+   "word": "Stage",
+   "start": 2,
+   "sex": "male",
+   "conditions": [
+    "Acinar adenocarcinoma, Grade Group 1",
+    "Acinar adenocarcinoma, Grade Group 2-3",
+    "Acinar adenocarcinoma, Grade Group 4-5",
+    "Ductal adenocarcinoma",
+    "Neuroendocrine / small cell carcinoma"
+   ],
+   "plain": [
+    "Prostate cancer",
+    "The prostate is a small gland below the bladder. This picture shows a tumour towards the back of the gland. In later pictures it spreads to both sides and then just outside the gland."
+   ],
+   "stages": [
+    {
+     "label": "T2a: up to half of one side",
+     "view": {
+      "at": [
+       8.1,
+       826.6,
+       -24.3
+      ],
+      "size": [
+       54.7,
+       43.1,
+       48.4
+      ],
+      "dir": [
+       0.7,
+       0.3,
+       -1
+      ]
+     },
+     "cut": {
+      "z": -25.6
+     }
+    },
+    {
+     "label": "T2b: over half of one side",
+     "view": {
+      "at": [
+       7,
+       827.8,
+       -23
+      ],
+      "size": [
+       63.5,
+       45.6,
+       51
+      ],
+      "dir": [
+       0.7,
+       0.3,
+       -1
+      ]
+     },
+     "cut": {
+      "z": -25.5
+     }
+    },
+    {
+     "label": "T2c: both sides",
+     "view": {
+      "at": [
+       0.2,
+       829.2,
+       -21.7
+      ],
+      "size": [
+       77.3,
+       48.4,
+       53.6
+      ],
+      "dir": [
+       0.7,
+       0.3,
+       -1
+      ]
+     },
+     "cut": {
+      "z": -23.3
+     }
+    },
+    {
+     "label": "T3b: seminal vesicle invasion",
+     "view": {
+      "at": [
+       0,
+       832.9,
+       -21.7
+      ],
+      "size": [
+       79.9,
+       59.9,
+       53.6
+      ],
+      "dir": [
+       0.7,
+       0.3,
+       -1
+      ]
+     },
+     "cut": {
+      "z": -28.4
+     }
+    }
+   ]
+  },
+  {
+   "key": "testis",
+   "name": "Testis: germ cell tumour",
+   "group": "Urinary & male",
+   "about": "Growth pattern: expansile, homogeneous.",
+   "word": "Stage",
+   "start": 2,
+   "sex": "male",
+   "conditions": [
+    "Seminoma",
+    "Embryonal carcinoma",
+    "Yolk sac tumour",
+    "Teratoma",
+    "Mixed germ cell tumour",
+    "Leydig cell tumour"
+   ],
+   "plain": [
+    "Testicular cancer",
+    "The testicles make sperm and hormones. This picture shows a tumour growing inside one testicle."
+   ],
+   "stages": [
+    {
+     "label": "pT1: about 1 cm",
+     "view": {
+      "at": [
+       -18.1,
+       752.8,
+       55.9
+      ],
+      "size": [
+       84.2,
+       60.3,
+       88.8
+      ],
+      "dir": [
+       -0.5,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 56
+     }
+    },
+    {
+     "label": "pT1: about 2 cm",
+     "view": {
+      "at": [
+       -13.5,
+       757.3,
+       55.7
+      ],
+      "size": [
+       93.2,
+       69.3,
+       107.2
+      ],
+      "dir": [
+       -0.5,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 55.7
+     }
+    },
+    {
+     "label": "pT2: breaches the tunica vaginalis",
+     "view": {
+      "at": [
+       -7.6,
+       763.3,
+       50.2
+      ],
+      "size": [
+       105.1,
+       81.4,
+       120.5
+      ],
+      "dir": [
+       -0.5,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 55.4
+     }
+    },
+    {
+     "label": "pT2: bulky, breaches the tunica vaginalis",
+     "view": {
+      "at": [
+       -5,
+       763.7,
+       47.4
+      ],
+      "size": [
+       110.3,
+       90.6,
+       126
+      ],
+      "dir": [
+       -0.5,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 54.8
+     }
+    }
+   ]
+  },
+  {
+   "key": "cervix",
+   "name": "Cervix: carcinoma",
+   "group": "Female pelvis",
+   "about": "Growth pattern: exophytic / fungating.",
+   "word": "Stage",
+   "start": 2,
+   "sex": "female",
+   "conditions": [
+    "Squamous cell carcinoma, HPV-associated",
+    "Adenocarcinoma, HPV-associated",
+    "Adenosquamous carcinoma",
+    "CIN 3 / carcinoma in situ",
+    "Small cell neuroendocrine carcinoma"
+   ],
+   "plain": [
+    "Cervical cancer",
+    "The cervix is the lower part of the womb, where it meets the vagina. This picture shows a tumour growing on the cervix. In later pictures it spreads into the tissue beside it."
+   ],
+   "stages": [
+    {
+     "label": "FIGO IB1: under 2 cm",
+     "view": {
+      "at": [
+       0,
+       842.8,
+       -19.6
+      ],
+      "size": [
+       62.3,
+       91.5,
+       62.3
+      ],
+      "dir": [
+       0.9,
+       0.1,
+       0.8
+      ]
+     },
+     "cut": {
+      "z": -33.9
+     }
+    },
+    {
+     "label": "FIGO IB2: 2-4 cm",
+     "view": {
+      "at": [
+       0,
+       842.8,
+       -16.4
+      ],
+      "size": [
+       62.3,
+       104.6,
+       69.1
+      ],
+      "dir": [
+       0.9,
+       0.1,
+       0.8
+      ]
+     },
+     "cut": {
+      "z": -33.7
+     }
+    },
+    {
+     "label": "FIGO IB3: 4 cm or more",
+     "view": {
+      "at": [
+       0,
+       842.9,
+       -17
+      ],
+      "size": [
+       62.3,
+       115.9,
+       79.5
+      ],
+      "dir": [
+       0.9,
+       0.1,
+       0.8
+      ]
+     },
+     "cut": {
+      "z": -34
+     }
+    },
+    {
+     "label": "FIGO IIB: parametrial invasion",
+     "view": {
+      "at": [
+       -1.6,
+       843,
+       -19.4
+      ],
+      "size": [
+       87.8,
+       127.2,
+       84.2
+      ],
+      "dir": [
+       0.9,
+       0.1,
+       0.8
+      ]
+     },
+     "cut": {
+      "z": -33.5
+     }
+    }
+   ]
+  },
+  {
+   "key": "endometrium",
+   "name": "Uterus: endometrial carcinoma",
+   "group": "Female pelvis",
+   "about": "Growth pattern: cavity-filling, myoinvasive.",
+   "note": "FIGO 2009 staging",
+   "word": "Stage",
+   "start": 2,
+   "sex": "female",
+   "conditions": [
+    "Endometrioid carcinoma, low grade",
+    "Endometrioid carcinoma, high grade",
+    "Serous carcinoma",
+    "Clear cell carcinoma",
+    "Carcinosarcoma",
+    "Uterine leiomyosarcoma",
+    "Atypical hyperplasia / EIN"
+   ],
+   "plain": [
+    "Womb cancer",
+    "This picture shows a tumour that started in the inner lining of the womb. In later pictures it grows deeper into the muscle of the womb."
+   ],
+   "stages": [
+    {
+     "label": "FIGO IA: inner half of myometrium",
+     "view": {
+      "at": [
+       0,
+       884,
+       -13.6
+      ],
+      "size": [
+       62.3,
+       73.7,
+       72.6
+      ],
+      "dir": [
+       0.9,
+       0.3,
+       0.8
+      ]
+     },
+     "cut": {
+      "z": -1.6
+     }
+    },
+    {
+     "label": "FIGO IB: outer half",
+     "view": {
+      "at": [
+       0,
+       879.2,
+       -14
+      ],
+      "size": [
+       62.3,
+       83.3,
+       73.4
+      ],
+      "dir": [
+       0.9,
+       0.3,
+       0.8
+      ]
+     },
+     "cut": {
+      "z": -2.2
+     }
+    },
+    {
+     "label": "FIGO II: cervical stroma",
+     "view": {
+      "at": [
+       0,
+       864.6,
+       -14
+      ],
+      "size": [
+       62.3,
+       112.7,
+       73.4
+      ],
+      "dir": [
+       0.9,
+       0.3,
+       0.8
+      ]
+     },
+     "cut": {
+      "z": -10.9
+     }
+    },
+    {
+     "label": "FIGO IIIA: serosa / adnexa",
+     "view": {
+      "at": [
+       0.1,
+       866.3,
+       -12.6
+      ],
+      "size": [
+       68.6,
+       116.2,
+       76.4
+      ],
+      "dir": [
+       0.9,
+       0.3,
+       0.8
+      ]
+     },
+     "cut": {
+      "z": -8.9
+     }
+    }
+   ]
+  },
+  {
+   "key": "ovary",
+   "name": "Ovary: cystic carcinoma",
+   "group": "Female pelvis",
+   "about": "Growth pattern: cystic-solid with peritoneal seeding.",
+   "word": "Stage",
+   "start": 2,
+   "sex": "female",
+   "conditions": [
+    "High-grade serous carcinoma",
+    "Low-grade serous carcinoma",
+    "Mucinous carcinoma",
+    "Endometrioid carcinoma",
+    "Clear cell carcinoma",
+    "Germ cell tumour",
+    "Granulosa cell tumour",
+    "Borderline tumour"
+   ],
+   "plain": [
+    "Ovarian cancer",
+    "The ovaries make eggs and hormones. This picture shows a tumour with fluid inside it growing on one ovary. In later pictures small deposits appear on nearby surfaces in the belly."
+   ],
+   "stages": [
+    {
+     "label": "FIGO IA: one ovary",
+     "view": {
+      "at": [
+       35.1,
+       897,
+       -11
+      ],
+      "size": [
+       67.3,
+       50.6,
+       46
+      ],
+      "dir": [
+       0.35,
+       0.35,
+       1
+      ]
+     },
+     "cut": {
+      "z": -14.3
+     }
+    },
+    {
+     "label": "FIGO IA: larger, one ovary",
+     "view": {
+      "at": [
+       36.9,
+       904.1,
+       -10.4
+      ],
+      "size": [
+       88,
+       64.8,
+       61.5
+      ],
+      "dir": [
+       0.35,
+       0.35,
+       1
+      ]
+     },
+     "cut": {
+      "z": -10.5
+     }
+    },
+    {
+     "label": "FIGO IIIB: peritoneal deposits up to 2 cm",
+     "view": {
+      "at": [
+       4.4,
+       918.9,
+       13.7
+      ],
+      "size": [
+       169.9,
+       94.3,
+       117.2
+      ],
+      "dir": [
+       0.35,
+       0.35,
+       1
+      ]
+     },
+     "cut": {
+      "z": 48.3
+     }
+    },
+    {
+     "label": "FIGO IIIC: deposits over 2 cm",
+     "view": {
+      "at": [
+       8.3,
+       969.1,
+       19.8
+      ],
+      "size": [
+       190.7,
+       194.7,
+       136.4
+      ],
+      "dir": [
+       0.35,
+       0.35,
+       1
+      ]
+     },
+     "cut": {
+      "z": 55.3
+     }
+    }
+   ]
+  },
+  {
+   "key": "lymphoma",
+   "name": "Lymphoma: nodal disease",
+   "group": "Blood, bone & skin",
+   "about": "Growth pattern: matted nodal.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Classic Hodgkin lymphoma",
+    "Diffuse large B-cell lymphoma",
+    "Follicular lymphoma",
+    "Mantle cell lymphoma",
+    "Burkitt lymphoma",
+    "T-cell lymphoma",
+    "Chronic lymphocytic leukaemia / SLL"
+   ],
+   "plain": [
+    "Lymphoma",
+    "Lymph nodes are small glands that help fight infection. Lymphoma is a cancer of this system. This picture shows groups of nodes that have become swollen and joined together."
+   ],
+   "stages": [
+    {
+     "label": "Ann Arbor I: one region",
+     "view": {
+      "at": [
+       31.2,
+       1469.4,
+       11.3
+      ],
+      "size": [
+       20.9,
+       133.9,
+       35.6
+      ],
+      "dir": [
+       0.25,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 11.3
+     }
+    },
+    {
+     "label": "Ann Arbor II: same side of diaphragm",
+     "view": {
+      "at": [
+       -1.5,
+       1441.8,
+       9.2
+      ],
+      "size": [
+       86.6,
+       192.5,
+       66.8
+      ],
+      "dir": [
+       0.25,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 11.8
+     }
+    },
+    {
+     "label": "Ann Arbor III: both sides",
+     "view": {
+      "at": [
+       -1.6,
+       1257.8,
+       10.5
+      ],
+      "size": [
+       88.3,
+       562.1,
+       70.9
+      ],
+      "dir": [
+       0.25,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 17
+     }
+    },
+    {
+     "label": "Ann Arbor IV: spread to the liver",
+     "view": {
+      "at": [
+       6,
+       1160.2,
+       26
+      ],
+      "size": [
+       203.7,
+       759.4,
+       123
+      ],
+      "dir": [
+       0.25,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 17
+     }
+    }
+   ]
+  },
+  {
+   "key": "bonemets",
+   "name": "Bone: metastases",
+   "group": "Blood, bone & skin",
+   "about": "Growth pattern: lytic, multifocal.",
+   "note": "M1 disease; stage follows the primary",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Metastasis: prostate primary (sclerotic)",
+    "Metastasis: breast primary",
+    "Metastasis: lung primary",
+    "Metastasis: renal / thyroid primary (lytic)",
+    "Multiple myeloma",
+    "Pathological fracture",
+    "Spinal cord compression (malignant)"
+   ],
+   "plain": [
+    "Cancer that has spread to the bones",
+    "This picture shows tumours inside the bones. They come from a cancer that started in another part of the body. They can weaken the bone and cause pain."
+   ],
+   "stages": [
+    {
+     "label": "Solitary: L3",
+     "view": {
+      "at": [
+       11,
+       1048.9,
+       1.3
+      ],
+      "size": [
+       196.8,
+       201.6,
+       198.7
+      ],
+      "dir": [
+       0.6,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 1.3
+     }
+    },
+    {
+     "label": "Three vertebrae",
+     "view": {
+      "at": [
+       6.3,
+       1154.9,
+       -23.9
+      ],
+      "size": [
+       37.5,
+       248.8,
+       72.3
+      ],
+      "dir": [
+       0.6,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": -23.9
+     }
+    },
+    {
+     "label": "Spine and pelvis",
+     "view": {
+      "at": [
+       40.2,
+       1098.8,
+       -19.8
+      ],
+      "size": [
+       109.6,
+       364.7,
+       80.1
+      ],
+      "dir": [
+       0.6,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": -20.2
+     }
+    },
+    {
+     "label": "Widespread axial",
+     "view": {
+      "at": [
+       13.9,
+       1136.9,
+       15.7
+      ],
+      "size": [
+       211.9,
+       447,
+       175.1
+      ],
+      "dir": [
+       0.6,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": 15.7
+     }
+    }
+   ]
+  },
+  {
+   "key": "osteosarcoma",
+   "name": "Bone: osteosarcoma (femur)",
+   "group": "Blood, bone & skin",
+   "about": "Growth pattern: bone-forming, sunburst.",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Conventional osteosarcoma",
+    "Ewing sarcoma",
+    "Chondrosarcoma",
+    "Giant cell tumour of bone",
+    "Soft-tissue sarcoma"
+   ],
+   "plain": [
+    "Bone cancer",
+    "This picture shows a tumour that started in the thigh bone, just above the knee. In later pictures it grows out of the bone into the tissue around it."
+   ],
+   "stages": [
+    {
+     "label": "T1: within the bone",
+     "view": {
+      "at": [
+       55.2,
+       509.6,
+       9.1
+      ],
+      "size": [
+       194.6,
+       281.1,
+       209.4
+      ],
+      "dir": [
+       0.8,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": -12.3
+     }
+    },
+    {
+     "label": "T1: soft-tissue extension",
+     "view": {
+      "at": [
+       22.4,
+       506.7,
+       22.9
+      ],
+      "size": [
+       260.3,
+       407.4,
+       236.9
+      ],
+      "dir": [
+       0.8,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": -12.7
+     }
+    },
+    {
+     "label": "T2: over 8 cm",
+     "view": {
+      "at": [
+       0,
+       507.9,
+       22.9
+      ],
+      "size": [
+       305.1,
+       522.7,
+       236.9
+      ],
+      "dir": [
+       0.8,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": -10.2
+     }
+    },
+    {
+     "label": "T2: bulky",
+     "view": {
+      "at": [
+       0,
+       507.3,
+       22.9
+      ],
+      "size": [
+       305.1,
+       544.7,
+       236.9
+      ],
+      "dir": [
+       0.8,
+       0.1,
+       1
+      ]
+     },
+     "cut": {
+      "z": -10.1
+     }
+    }
+   ]
+  },
+  {
+   "key": "melanoma",
+   "name": "Skin: melanoma (back)",
+   "group": "Blood, bone & skin",
+   "about": "Growth pattern: radial then vertical.",
+   "note": "Depths follow Breslow thickness",
+   "word": "Stage",
+   "start": 2,
+   "conditions": [
+    "Superficial spreading melanoma",
+    "Nodular melanoma",
+    "Lentigo maligna melanoma",
+    "Acral lentiginous melanoma",
+    "Basal cell carcinoma",
+    "Cutaneous squamous cell carcinoma",
+    "Merkel cell carcinoma",
+    "Dysplastic naevus"
+   ],
+   "plain": [
+    "Melanoma skin cancer",
+    "This picture shows a dark, uneven patch on the skin of the back. Melanoma starts in the cells that give skin its colour. How deep it has grown matters more than how wide it is."
+   ],
+   "stages": [
+    {
+     "label": "T1: up to 1 mm deep",
+     "view": {
+      "at": [
+       -83.3,
+       1193.5,
+       -87.2
+      ],
+      "size": [
+       198.3,
+       198.3,
+       130.4
+      ],
+      "dir": [
+       -0.35,
+       0.15,
+       -1
+      ]
+     },
+     "cut": {
+      "z": -119.8
+     }
+    },
+    {
+     "label": "T2: 1-2 mm deep",
+     "view": {
+      "at": [
+       -84.4,
+       1193.8,
+       -86.3
+      ],
+      "size": [
+       203.3,
+       202,
+       132.2
+      ],
+      "dir": [
+       -0.35,
+       0.15,
+       -1
+      ]
+     },
+     "cut": {
+      "z": -119.3
+     }
+    },
+    {
+     "label": "T3: 2-4 mm deep",
+     "view": {
+      "at": [
+       -83.8,
+       1193.2,
+       -85.8
+      ],
+      "size": [
+       206.3,
+       207.8,
+       133
+      ],
+      "dir": [
+       -0.35,
+       0.15,
+       -1
+      ]
+     },
+     "cut": {
+      "z": -119.7
+     }
+    },
+    {
+     "label": "T4: over 4 mm deep",
+     "view": {
+      "at": [
+       -82.9,
+       1192.7,
+       -84.6
+      ],
+      "size": [
+       215,
+       213.9,
+       135.4
+      ],
+      "dir": [
+       -0.35,
+       0.15,
+       -1
+      ]
+     },
+     "cut": {
+      "z": -119.8
+     }
+    }
+   ]
+  }
+ ]
+}

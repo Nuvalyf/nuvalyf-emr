@@ -1,0 +1,17 @@
+Oncology - reference anatomy model with conditions for the 3D chart.
+
+Healthy anatomy: Z-Anatomy (https://github.com/Z-Anatomy/Models-of-human-anatomy),
+from BodyParts3D, CC BY-SA 4.0. Breasts and tumours are drawn.
+
+The file holds the healthy body and 24 cancers with 4 stages each. Every stage is
+illustrative: a typical picture, not made from a patient's scan and not yet
+reviewed by a clinician.
+
+Units: metres. Origin: body midline at sole level (same frame as the
+musculoskeletal model). Axes: +X patient left, +Y superior, +Z anterior.
+glTF extras per mesh: structure, side (L / R / M), layer, part, cap (colour of the
+cut face; none for tubes and sacs), lesion (belongs to a disease), and in: the
+pictures it is shown in with its opacity in percent ("hcc" for every stage of a
+condition, "hcc/3" for one stage, which wins).
+Draco-compressed. Built together with features/models3d/condition-models/oncology.json
+by scripts/models3d/build-condition-model.mjs; replace both together.

@@ -5,10 +5,10 @@ import { cn } from "@/lib/utils";
 
 export type TabItem = { key: string; label: string; href: string; badge?: React.ReactNode };
 
-export function TabNav({ tabs, active, label }: { tabs: TabItem[]; active: string; label: string }) {
+export function TabNav({ tabs, active, label, wrap }: { tabs: TabItem[]; active: string; label: string; /** Many tabs: continue on a second line instead of scrolling sideways. */ wrap?: boolean }) {
   return (
     <nav aria-label={label} className="-mx-1 overflow-x-auto">
-      <ul className="flex min-w-max gap-1 rounded-2xl border border-zinc-200/70 bg-white/80 p-1 shadow-sm backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-900/70">
+      <ul className={cn("flex gap-1 rounded-2xl border border-zinc-200/70 bg-white/80 p-1 shadow-sm backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-900/70", wrap ? "min-w-max sm:min-w-0 sm:flex-wrap" : "min-w-max")}>
         {tabs.map((tab) => {
           const current = tab.key === active;
           return (

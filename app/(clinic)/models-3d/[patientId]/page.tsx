@@ -111,6 +111,7 @@ export default async function PatientModelPage({
 
       <TabNav
         label="Organ model"
+        wrap
         active={organKey}
         tabs={SHOWN_ORGAN_KEYS.map((key) => ({
           key,

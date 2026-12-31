@@ -26,6 +26,7 @@ import {
   RotateCcw,
   Rotate3d,
   Scissors,
+  Shapes,
   Smile,
   Stethoscope,
   Trash2,
@@ -42,6 +43,8 @@ import { addModelPointAction, deleteModelPointAction, setModelPointStatusAction,
 import type { PointAnatomy } from "@/features/models3d/point-rules";
 import { DENTITIONS, dentalPartKey, dentitionWith, toothOfPart, type Dentition } from "@/features/models3d/dental-anatomy";
 import { hasDentalData, toothStates, type DentalChart, type ToothState } from "@/features/models3d/dental-rules";
+import { ageText, childShape } from "@/features/models3d/child-shape";
+import { ConditionsPanel } from "./ConditionsPanel";
 import { DentalPanel } from "./DentalPanels";
 import type { AnatomyEngine, Axis, EngineMarker, EngineState, PickHit, Tool } from "./anatomy-engine";
 
@@ -62,7 +65,7 @@ export type AnatomyPoint = {
 type Severity = AnatomyPoint["severity"];
 type Status = AnatomyPoint["status"];
 
-type PanelKey = "findings" | "layers" | "sections" | "dental";
+type PanelKey = "findings" | "layers" | "sections" | "dental" | "conditions";
 
 const SEVERITIES: Severity[] = ["Low", "Moderate", "High"];
 const SEVERITY_TONE: Record<Severity, BadgeTone> = { Low: "info", Moderate: "warning", High: "danger" };
@@ -113,7 +116,7 @@ export function AnatomyWorkspace({
 
   const [load, setLoad] = useState<{ text: string; fraction: number; error?: string; missing?: boolean } | null>({ text: "Loading anatomy model…", fraction: 0 });
   const [engineState, setEngineState] = useState<EngineState | null>(null);
-  const [tab, setTab] = useState<PanelKey>("findings");
+  const [tab, setTab] = useState<PanelKey>(profile.scenes && points.length === 0 ? "conditions" : "findings");
   const [pending, setPending] = useState<PickHit | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [filter, setFilter] = useState<"all" | Status>("all");
@@ -149,7 +152,7 @@ export function AnatomyWorkspace({
     setSelectedId(id);
     setTab("findings");
     setTooth(toothOfPart(p.anatomy?.partKey));
-    engine.focusPoint(p.position, p.anatomy?.normal ?? null, p.meshName);
+    engine.focusPoint(p.position, p.anatomy?.normal ?? null, p.meshName, p.anatomy?.regionKey);
     requestAnimationFrame(() => listRef.current?.querySelector(`[data-point="${id}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
   }, []);
 
@@ -188,7 +191,7 @@ export function AnatomyWorkspace({
         onPartClick: (partKey) => chooseTooth(toothOfPart(partKey)),
         onMarkerClick: (id) => focus(id),
         onNotice: (text) => toast.info(text.charAt(0).toUpperCase() + text.slice(1)),
-      });
+      }, { sex: patientSex, age: patientAge });
       engineRef.current = engine;
       engine.load(modelUrl, "/3d-models/draco/");
     });
@@ -244,6 +247,16 @@ export function AnatomyWorkspace({
     engineRef.current?.framePart(dentalPartKey(dentitionWith(t, dentition), t));
   };
 
+  const child = profile.childShape ? childShape(patientSex, patientAge) : null;
+  const bodyNote = !child
+    ? undefined
+    : patientAge === null
+      ? "The patient's age is not recorded: the body is shown at 5 years."
+      : patientAge > 18
+        ? `This patient is ${patientAge}: the body is shown at 18 years, the oldest shape of this model.`
+        : `The body has the shape of this patient's age: ${ageText(child.age)}, about ${Math.round(child.heightMm / 10)} cm.`;
+  const scene = st?.scene ? profile.scenes?.find((s) => s.key === st.scene!.key) : undefined;
+
   function setTool(t: Tool) {
     engineRef.current?.setTool(t);
     if (t !== "select") setPending(null);
@@ -263,7 +276,7 @@ export function AnatomyWorkspace({
       const res = await fetch(`/models-3d/${patientId}/pdf`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ organ: organKey, image }),
+        body: JSON.stringify({ organ: organKey, image, scene: st?.scene ? { key: st.scene.key, stage: st.scene.stage } : undefined }),
       });
       if (!res.ok) throw new Error(await res.text());
       const blob = await res.blob();
@@ -293,7 +306,7 @@ export function AnatomyWorkspace({
   }
 
   return (
-    <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_400px]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-5 xl:grid-cols-[minmax(0,1fr)_400px]">
       {/* ------------------------------------------------ viewer */}
       <div
         ref={stageRef}
@@ -322,7 +335,7 @@ export function AnatomyWorkspace({
         </div>
 
         {profile.variants && (
-          <div className="absolute right-3 top-3 z-10" title={`${profile.variants.title}: set from the patient's ${profile.variants.chosenFrom ?? "sex"}, change if needed`}>
+          <div className="absolute right-3 top-14 z-10 sm:top-3" title={`${profile.variants.title}: set from the patient's ${profile.variants.chosenFrom ?? "sex"}, change if needed`}>
             <Segmented>
               {profile.variants.options.map((o) => (
                 <ToolButton key={o.key} active={st?.variant === o.key} onClick={() => engineRef.current?.setVariant(o.key)} label={o.label} />
@@ -389,6 +402,14 @@ export function AnatomyWorkspace({
           )}
         </div>
 
+        {scene && st?.scene && (
+          <p className="pointer-events-none absolute left-3 top-24 z-10 max-w-[min(24rem,50%)] sm:top-14 rounded-xl bg-zinc-950/70 px-3 py-1.5 text-xs text-zinc-300">
+            <b className="font-semibold text-white">{scene.name}</b>
+            <br />
+            {scene.word} {st.scene.stage}: {scene.stages[st.scene.stage - 1].label}
+          </p>
+        )}
+
         {st?.tool === "select" && ready && (
           <div className={cn("pointer-events-none absolute left-1/2 z-10 -translate-x-1/2 rounded-full bg-amber-400 px-4 py-1.5 text-xs font-semibold text-zinc-950 shadow-lg", profile.opacity && (profile.presets.length || profile.variants) ? "top-28" : "top-16")}>
             Marking: click the exact problem site · right-drag to rotate
@@ -419,15 +440,34 @@ export function AnatomyWorkspace({
       {/* ------------------------------------------------ side panel */}
       <div className="flex min-h-0 flex-col rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900 xl:h-[calc(100vh-14rem)] xl:min-h-[560px]">
         <div className="flex gap-1 border-b border-zinc-100 p-2 dark:border-zinc-800">
-          <PanelTab fit={!!chart} active={tab === "findings"} onClick={() => setTab("findings")} icon={Stethoscope} label="Findings" badge={activeCount || undefined} />
-          <PanelTab fit={!!chart} active={tab === "layers"} onClick={() => setTab("layers")} icon={Layers} label="Layers" />
-          <PanelTab fit={!!chart} active={tab === "sections"} onClick={() => setTab("sections")} icon={Scissors} label="Sections" badge={st ? (["x", "y", "z"] as Axis[]).filter((a) => st.sections[a].on).length || undefined : undefined} />
-          {chart && <PanelTab fit={!!chart} active={tab === "dental"} onClick={() => setTab("dental")} icon={Smile} label="Dental" alert={chart.alerts.length > 0 || !!chart.alertNotes} />}
+          {profile.scenes && <PanelTab fit plain active={tab === "conditions"} onClick={() => setTab("conditions")} icon={Shapes} label="Conditions" />}
+          <PanelTab fit={!!chart || !!profile.scenes} plain={!!profile.scenes} active={tab === "findings"} onClick={() => setTab("findings")} icon={Stethoscope} label="Findings" badge={activeCount || undefined} />
+          <PanelTab fit={!!chart || !!profile.scenes} plain={!!profile.scenes} active={tab === "layers"} onClick={() => setTab("layers")} icon={Layers} label="Layers" />
+          <PanelTab fit={!!chart || !!profile.scenes} plain={!!profile.scenes} active={tab === "sections"} onClick={() => setTab("sections")} icon={Scissors} label="Sections" badge={st ? (["x", "y", "z"] as Axis[]).filter((a) => st.sections[a].on).length || undefined : undefined} />
+          {chart && <PanelTab fit={!!chart || !!profile.scenes} active={tab === "dental"} onClick={() => setTab("dental")} icon={Smile} label="Dental" alert={chart.alerts.length > 0 || !!chart.alertNotes} />}
         </div>
 
         <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto p-4">
           {chart && teeth && tab === "dental" && (
             <DentalPanel patientId={patientId} chart={chart} canWrite={canWrite} tooth={tooth} onTooth={goToTooth} dentition={dentition} states={teeth} />
+          )}
+          {profile.scenes && tab === "conditions" && (
+            <ConditionsPanel
+              scenes={profile.scenes}
+              scene={st?.scene ?? null}
+              ready={ready}
+              canWrite={canWrite}
+              marking={st?.tool === "select"}
+              note={bodyNote}
+              onShow={(key, stage) => {
+                setPending(null);
+                setSelectedId(null);
+                engineRef.current?.showScene(key, stage);
+              }}
+              onHealthy={() => engineRef.current?.clearScene()}
+              onCut={(on) => engineRef.current?.setSceneCut(on)}
+              onMark={() => setTool("select")}
+            />
           )}
           {tab === "findings" && (
             <div className="space-y-4">
@@ -1029,7 +1069,7 @@ function OverlayButton({ children, onClick, title, small }: { children: React.Re
   );
 }
 
-function PanelTab({ active, onClick, icon: Icon, label, badge, alert, fit }: { /** Four tabs: share the width by content, so no label or icon is squeezed. */ fit?: boolean; alert?: boolean; active: boolean; onClick: () => void; icon: React.ComponentType<{ className?: string }>; label: string; badge?: number }) {
+function PanelTab({ active, onClick, icon: Icon, label, badge, alert, fit, plain }: { /** No icon: long labels with badges need the room. */ plain?: boolean; /** Four tabs: share the width by content, so no label or icon is squeezed. */ fit?: boolean; alert?: boolean; active: boolean; onClick: () => void; icon: React.ComponentType<{ className?: string }>; label: string; badge?: number }) {
   return (
     <button
       type="button"
@@ -1040,7 +1080,7 @@ function PanelTab({ active, onClick, icon: Icon, label, badge, alert, fit }: { /
         active ? "bg-(--accent-soft) text-(--accent-text)" : "text-zinc-500 hover:bg-zinc-50 hover:text-zinc-800 dark:hover:bg-zinc-800",
       )}
     >
-      <Icon className="h-4 w-4 shrink-0" /> {label}
+      {!plain && <Icon className="h-4 w-4 shrink-0" />} {label}
       {badge ? <span className="rounded-full bg-(--accent-solid) px-1.5 text-[11px] text-white">{badge}</span> : null}
       {alert && (
         <span className="rounded-full bg-red-600 px-1.5 text-[11px] text-white" title="Medical alerts recorded" aria-label="medical alerts recorded">
