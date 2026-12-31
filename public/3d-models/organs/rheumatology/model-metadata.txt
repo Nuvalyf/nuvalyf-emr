@@ -1,0 +1,12 @@
+Rheumatology reference model (organ key: rheumatology), 890 parts.
+Source: approved viewer rheumatologyviewer.vercel.app; Z-Anatomy / BodyParts3D, CC BY-SA 4.0 (attribution required).
+
+Corrected: left and right lateral temporomandibular ligaments were swapped; two
+paired ligaments were labelled midline; inside-out surfaces were turned.
+Some structures were moved to the layer they belong to (see rheumLayer in the profile).
+
+Units: metres. Origin: body midline at sole level (same frame as the
+musculoskeletal model). Axes: +X patient left, +Y superior, +Z anterior.
+Mesh names: <Structure>_<L|R|M>. Each mesh keeps its original name and side in
+glTF extras, read by features/models3d/specialty-profiles.ts. Draco-compressed.
+Built by scripts/models3d/build-specialty-models.mjs.

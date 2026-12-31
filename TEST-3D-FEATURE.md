@@ -65,7 +65,11 @@ Open any patient → **Open 3D model** → **Musculoskeletal** tab.
 There is no patient picker: the chart always belongs to the patient whose page
 is open. Findings are saved per patient on the server and audited.
 
-## Heart, Kidney, Eye, ENT and Ear charts (same viewer)
+**Full screen** (button in the viewer's bottom right corner, every organ): only the
+model, its tabs and the patient's name and ID stay on screen. Mark and save there
+as usual; the same button or Esc goes back.
+
+## Heart, Respiratory system, Kidney, Eye, ENT and Ear charts (same viewer)
 
 The **Heart**, **Kidney & urinary tract**, **ENT (nose & throat)** and **Ear**
 tabs use exactly the same viewer,
@@ -85,8 +89,6 @@ the model-specific parts differ:
   the left kidney): kidneys, collecting system, ureters, adrenals, bladder and
   renal vessels; views Kidneys / Left kidney cut / Right kidney cut / Bladder; a Male/Female toggle set
   from the patient's sex (prostate or female urethra); Left/Right per finding.
-  The two cut views open a kidney along its calyces: cortex, pyramids, calyces,
-  sinus fat and vessels, each markable.
 - **Ear** (P-000002 Priya Sharma has a demo central perforation of the eardrum):
   right-ear coronal cutaway, middle and inner ear enlarged 1.5×; views Outer
   ear / Middle ear / Inner ear; Right ear / Left ear / Both ears per finding.
@@ -99,6 +101,11 @@ the model-specific parts differ:
   lids and what lies under them; **Right fundus** and **Left fundus** show disc,
   macula and vessels; **Right section** and **Left section** cut the eye down the
   middle. The side (OD / OS) comes from the eye you click.
+- Kidney: **Left kidney cut** and **Right kidney cut** open the kidney along its
+  calyces: cortex, pyramids, calyces, sinus fat and vessels, each markable.
+- **Respiratory system**: nose, pharynx, larynx, trachea, bronchi, lungs,
+  pleura, diaphragm and ribs. **Whole / Upper / Lungs / Airways / Rib cage**
+  choose what shows; **Throat cut** and **Lungs cut** open it.
 
 ## Dental chart (same viewer, one extra Dental tab)
 
@@ -143,3 +150,18 @@ Everything is stored in the patient's points file (images beside it in
 > Then open a patient's Musculoskeletal, Heart and ENT tabs and confirm they share one
 > viewer (`AnatomyWorkspace.tsx`, `anatomy-engine.ts`, `features/models3d/organ-profiles.ts`):
 > mark a finding, click it to zoom to the exact point, and download the PDF report.
+
+## Hematology, Rheumatology and Immunology (same viewer)
+
+Three more tabs with the same tools, findings, sections, PDF and JSON.
+- **Layers → search bar** (every organ): type a layer or structure, abbreviations
+  such as ACL or SVC work too. **Only these / Show / Hide** act on what was found.
+- **Invert** beside it swaps the whole view: what shows is hidden, the rest is shown.
+- Fasciae are off when Rheumatology opens, because they cover the joints.
+
+## Page layout and heart
+
+- On a desktop the 3D page fits the window: patient, organ tabs, viewer and panel show
+  together without scrolling. Full screen still works as before.
+- The heart is dark maroon with muscle fibres, fat along the grooves and a lighter
+  stage behind it. Structures, names and saved findings are unchanged.
