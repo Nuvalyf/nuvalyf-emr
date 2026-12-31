@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Box, Download } from "lucide-react";
+import { ArrowLeft, Download } from "lucide-react";
 import { inArray } from "drizzle-orm";
 import { z } from "zod";
-import { ButtonLink } from "@/components/app/buttons";
-import { PageHeader, PageShell } from "@/components/app/page";
+import { buttonClass } from "@/components/app/buttons";
 import { StatusBadge } from "@/components/app/status-badge";
 import { TabNav } from "@/components/app/tabs";
 import { AllergyBanner } from "@/components/clinical/allergy-banner";
@@ -88,29 +87,33 @@ export default async function PatientModelPage({
     }));
 
   return (
-    <PageShell width="wide">
-      <Link href="/models-3d" className="inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200">
-        <ArrowLeft className="h-4 w-4" /> 3D organ models
-      </Link>
-      <PageHeader
-        icon={Box}
-        eyebrow={`${patient.mrn} · ${patient.age ?? "—"} y · ${SEX_LABEL[patient.sex] ?? patient.sex}`}
-        title={patient.name}
-        description="Conditions marked on shared reference models. These are annotations, not the patient's own anatomy or imaging."
-        actions={
-          <>
-            <ButtonLink href={`/patients/${patientId}`} variant="secondary">
-              Patient record
-            </ButtonLink>
-            <a href={`/models-3d/${patientId}/json`} className="inline-flex h-11 items-center gap-2 rounded-xl border border-zinc-200 bg-white px-5 text-sm font-semibold text-zinc-800 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800">
-              <Download className="h-4 w-4" /> JSON
-            </a>
-          </>
-        }
-      />
+    // On a desktop the chart fills the window: patient, tabs, viewer and panel all
+    // show at once, without scrolling and without full screen.
+    <div className="accent-page flex min-h-full flex-col gap-3 p-4 lg:px-8 xl:h-full xl:min-h-[600px]">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <Link href="/models-3d" aria-label="Back to 3D organ models" title="3D organ models" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-500 hover:text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:text-white">
+          <ArrowLeft className="h-4 w-4" />
+        </Link>
+        <div className="min-w-0 flex-1 basis-60">
+          <div className="flex flex-wrap items-baseline gap-x-3">
+            <h1 className="truncate text-xl font-semibold tracking-tight text-zinc-900 dark:text-white">{patient.name}</h1>
+            <p className="text-xs font-semibold uppercase tracking-widest text-(--accent-text)">{`${patient.mrn} · ${patient.age ?? "—"} y · ${SEX_LABEL[patient.sex] ?? patient.sex}`}</p>
+          </div>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">Conditions marked on shared reference models. These are annotations, not the patient&apos;s own anatomy or imaging.</p>
+        </div>
+        <div className="flex shrink-0 gap-2">
+          <Link href={`/patients/${patientId}`} className={buttonClass("secondary", "sm")}>
+            Patient record
+          </Link>
+          <a href={`/models-3d/${patientId}/json`} className={buttonClass("secondary", "sm")}>
+            <Download className="h-4 w-4" /> JSON
+          </a>
+        </div>
+      </div>
 
       <TabNav
         label="Organ model"
+        compact
         active={organKey}
         tabs={SHOWN_ORGAN_KEYS.map((key) => ({
           key,
@@ -129,10 +132,12 @@ export default async function PatientModelPage({
         modelUrl={entry.modelFile}
         points={points}
         canWrite={can(ctx, "model3d:write")}
+        patientName={patient.name}
+        patientMrn={patient.mrn}
         patientSex={patient.sex}
         patientAge={patient.age}
         dental={organKey === "dentistry" ? (doc.dental ?? emptyChart()) : null}
       />
-    </PageShell>
+    </div>
   );
 }

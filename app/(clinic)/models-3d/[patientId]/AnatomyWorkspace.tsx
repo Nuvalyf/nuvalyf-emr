@@ -13,16 +13,15 @@ import {
   CheckCircle2,
   Crosshair,
   Download,
-  Eye,
   FileText,
   Focus,
   Hand,
   Layers,
-  ListTree,
   Loader2,
   LocateFixed,
   MapPin,
-  Move3d,
+  Maximize,
+  Minimize,
   RotateCcw,
   Rotate3d,
   Scissors,
@@ -37,12 +36,13 @@ import { StatusBadge, type BadgeTone } from "@/components/app/status-badge";
 import { inputClass } from "@/components/app/styles";
 import { cn } from "@/lib/utils";
 import { ORGAN_CATALOG, type OrganKey } from "@/features/models3d/organ-catalog";
-import { ORGAN_PROFILES, structureWithSide, sideText, type OrganProfile, type SideChoice } from "@/features/models3d/organ-profiles";
+import { ORGAN_PROFILES, STAGE_BACKDROP, structureWithSide, sideText, type OrganProfile, type SideChoice, type StructureDef } from "@/features/models3d/organ-profiles";
 import { addModelPointAction, deleteModelPointAction, setModelPointStatusAction, updateModelPointAction } from "@/features/models3d/models3d.actions";
 import type { PointAnatomy } from "@/features/models3d/point-rules";
 import { DENTITIONS, dentalPartKey, dentitionWith, toothOfPart, type Dentition } from "@/features/models3d/dental-anatomy";
 import { hasDentalData, toothStates, type DentalChart, type ToothState } from "@/features/models3d/dental-rules";
 import { DentalPanel } from "./DentalPanels";
+import { CheckRow, LayersPanel } from "./LayersPanel";
 import type { AnatomyEngine, Axis, EngineMarker, EngineState, PickHit, Tool } from "./anatomy-engine";
 
 export type AnatomyPoint = {
@@ -85,6 +85,8 @@ export function AnatomyWorkspace({
   modelUrl,
   points,
   canWrite,
+  patientName,
+  patientMrn,
   patientSex,
   patientAge,
   dental,
@@ -94,6 +96,10 @@ export function AnatomyWorkspace({
   modelUrl: string;
   points: AnatomyPoint[];
   canWrite: boolean;
+  /** Shown in the full screen view, where the page header is covered. */
+  patientName: string;
+  /** The clinic's patient ID, such as P-000001. */
+  patientMrn: string;
   /** Sex and age pick the model's variant when the chart opens (kidney: male / female, teeth: adult / mixed / primary). */
   patientSex: string;
   patientAge: number | null;
@@ -116,9 +122,48 @@ export function AnatomyWorkspace({
   const [tab, setTab] = useState<PanelKey>("findings");
   const [pending, setPending] = useState<PickHit | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  /** The Structures list, for models whose list is read from the file. */
+  const [modelItems, setModelItems] = useState<StructureDef[]>([]);
+  /** What is typed in the Layers search; kept while another tab is open. */
+  const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<"all" | Status>("all");
 
   const ready = load === null;
+  const [full, setFull] = useState(false);
+
+  // The organ tabs run wider than the page: bring the open one into view (sideways only, the page does not jump).
+  useEffect(() => {
+    const tab = document.querySelector<HTMLElement>('nav[aria-label="Organ model"] [aria-current="page"]');
+    const nav = tab?.closest("nav");
+    if (!tab || !nav) return;
+    const t = tab.getBoundingClientRect();
+    const n = nav.getBoundingClientRect();
+    if (t.left < n.left || t.right > n.right) nav.scrollLeft += t.left - n.left - (n.width - t.width) / 2;
+  }, []);
+
+  // Full screen: only the viewer and its tabs, over everything else. The whole
+  // document goes full screen, so dialogs and messages still show above it; where
+  // the browser refuses (iPhone), the view fills the page instead.
+  useEffect(() => {
+    if (!full) return;
+    const root = document.documentElement;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    root.requestFullscreen?.().catch(() => undefined);
+    const onChange = () => !document.fullscreenElement && setFull(false);
+    // In real full screen the browser handles Escape itself.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !e.defaultPrevented && !document.fullscreenElement && !document.querySelector("[role=alertdialog],[role=dialog]")) setFull(false);
+    };
+    document.addEventListener("fullscreenchange", onChange);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("fullscreenchange", onChange);
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = overflow;
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => undefined);
+    };
+  }, [full]);
   const [tooth, setTooth] = useState<number | null>(null);
   const shown = useMemo(
     () => points.filter((p) => filter === "all" || p.status === filter),
@@ -126,15 +171,17 @@ export function AnatomyWorkspace({
   );
   const selected = points.find((p) => p.id === selectedId) ?? null;
   const activeCount = points.filter((p) => p.status === "Active").length;
-  /** Findings per structure (part key), for the badges in the Structures list. */
+  /** Findings per structure, for the badges in the Structures list. */
   const countByPart = useMemo(() => {
     const m: Record<string, number> = {};
     for (const p of points) {
-      const k = p.anatomy?.partKey;
+      const a = p.anatomy;
+      if (!a?.partKey) continue;
+      const k = profile.listKey?.({ partKey: a.partKey, structure: a.structure }) ?? a.partKey;
       if (k) m[k] = (m[k] ?? 0) + 1;
     }
     return m;
-  }, [points]);
+  }, [points, profile]);
 
   const pointsRef = useRef(points);
   useEffect(() => {
@@ -179,6 +226,7 @@ export function AnatomyWorkspace({
               : { text: "The anatomy model could not be loaded.", fraction: 0, error: message },
           ),
         onState: setEngineState,
+        onStructures: setModelItems,
         onPick: (hit) => {
           setPending(hit);
           setSelectedId(null);
@@ -293,12 +341,12 @@ export function AnatomyWorkspace({
   }
 
   return (
-    <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_400px]">
+    <div className={full ? "fixed inset-0 z-[45] grid grid-rows-[minmax(0,3fr)_minmax(0,2fr)] bg-white dark:bg-zinc-900 lg:grid-cols-[minmax(0,1fr)_380px] lg:grid-rows-1" : "grid gap-4 xl:min-h-0 xl:flex-1 xl:grid-cols-[minmax(0,1fr)_360px] xl:grid-rows-1 2xl:grid-cols-[minmax(0,1fr)_400px]"}>
       {/* ------------------------------------------------ viewer */}
       <div
         ref={stageRef}
-        className="relative h-[calc(100vh-14rem)] min-h-[560px] overflow-hidden rounded-2xl border border-zinc-800 shadow-xl"
-        style={{ background: "radial-gradient(ellipse at 50% 38%, #2a3342 0%, #141a24 55%, #0a0d13 100%)" }}
+        className={cn("relative overflow-hidden", full ? "h-full min-h-0" : "h-[calc(100vh-14rem)] min-h-[560px] rounded-2xl border border-zinc-800 shadow-xl xl:h-auto xl:min-h-0")}
+        style={{ background: (([inner, middle, edge]) => `radial-gradient(ellipse at 50% 38%, ${inner} 0%, ${middle} 55%, ${edge} 100%)`)(profile.backdrop ?? STAGE_BACKDROP) }}
       >
         <canvas ref={canvasRef} tabIndex={0} className="absolute inset-0 block h-full w-full outline-none" />
         <div ref={labelsRef} className="pointer-events-none absolute inset-0 overflow-hidden" />
@@ -350,7 +398,7 @@ export function AnatomyWorkspace({
           </label>
         )}
 
-        <div className="absolute bottom-3 left-3 z-10 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-1.5 lg:max-w-[calc(100%-17rem)]">
+        <div className="absolute bottom-3 left-3 z-10 flex max-w-[calc(100%-4.5rem)] items-center gap-1.5 overflow-x-auto [scrollbar-width:none] *:shrink-0 sm:flex-wrap lg:max-w-[calc(100%-17rem)]">
           {profile.customViews?.map((v) => (
             <button
               key={v.key}
@@ -377,21 +425,41 @@ export function AnatomyWorkspace({
         </div>
 
         {/* The dental model is pale and reaches behind this text when zoomed in. */}
-        <div className={cn("pointer-events-none absolute bottom-3 right-3 z-10 hidden max-w-[16rem] text-right text-[11px] leading-4 text-zinc-400 lg:block", chart && "rounded-lg bg-zinc-950/70 px-2 py-1 text-zinc-300")}>
+        <div className={cn("pointer-events-none absolute bottom-14 right-3 z-10 hidden max-w-[16rem] text-right text-[11px] leading-4 text-zinc-400 lg:block", chart && "rounded-lg bg-zinc-950/70 px-2 py-1 text-zinc-300")}>
           Coordinates in mm · origin: {profile.coordinateNote}
           <br />
           +X patient left · +Y superior · +Z anterior
           {profile.credit && (
             <>
               <br />
-              <span className={chart ? "text-zinc-400" : "text-zinc-600"}>{profile.credit}</span>
+              <span className={chart ? "text-zinc-400" : profile.backdrop ? "text-zinc-300" : "text-zinc-600"}>{profile.credit}</span>
             </>
           )}
         </div>
 
+        {/* Above the loading cover, so full screen can always be left. */}
+        <button
+          type="button"
+          onClick={() => setFull(!full)}
+          aria-label={full ? "Exit full screen" : "Full screen"}
+          title={full ? "Exit full screen (Esc)" : "Full screen: only the 3D model, the tabs and the patient's name and ID"}
+          className="absolute bottom-3 right-3 z-40 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-zinc-900/80 text-zinc-100 backdrop-blur hover:bg-zinc-800"
+        >
+          {full ? <Minimize className="h-4 w-4" /> : <Maximize className="h-4 w-4" />}
+        </button>
+
         {st?.tool === "select" && ready && (
           <div className={cn("pointer-events-none absolute left-1/2 z-10 -translate-x-1/2 rounded-full bg-amber-400 px-4 py-1.5 text-xs font-semibold text-zinc-950 shadow-lg", profile.opacity && (profile.presets.length || profile.variants) ? "top-28" : "top-16")}>
             Marking: click the exact problem site · right-drag to rotate
+          </div>
+        )}
+
+        {ready && st?.shown === 0 && (
+          <div className="absolute left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-3 rounded-xl border border-white/15 bg-zinc-950/85 px-5 py-4 text-center text-sm text-zinc-200">
+            Every structure is hidden.
+            <OverlayButton small onClick={() => engineRef.current?.showDefault()}>
+              Show the model again
+            </OverlayButton>
           </div>
         )}
 
@@ -417,7 +485,16 @@ export function AnatomyWorkspace({
       </div>
 
       {/* ------------------------------------------------ side panel */}
-      <div className="flex min-h-0 flex-col rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900 xl:h-[calc(100vh-14rem)] xl:min-h-[560px]">
+      <div className={cn("flex min-h-0 flex-col border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900", full ? "border-t lg:border-l lg:border-t-0" : "rounded-2xl border shadow-sm")}>
+        {full && (
+          <div className="border-b border-zinc-100 px-4 py-3 dark:border-zinc-800">
+            <div className="flex items-baseline gap-2">
+              <p className="min-w-0 truncate text-base font-semibold text-zinc-900 dark:text-zinc-100" title={patientName}>{patientName}</p>
+              <p className="shrink-0 text-sm font-medium text-zinc-500" title="Patient ID">{patientMrn}</p>
+            </div>
+            <p className="text-xs text-zinc-500">{organName}</p>
+          </div>
+        )}
         <div className="flex gap-1 border-b border-zinc-100 p-2 dark:border-zinc-800">
           <PanelTab fit={!!chart} active={tab === "findings"} onClick={() => setTab("findings")} icon={Stethoscope} label="Findings" badge={activeCount || undefined} />
           <PanelTab fit={!!chart} active={tab === "layers"} onClick={() => setTab("layers")} icon={Layers} label="Layers" />
@@ -527,109 +604,7 @@ export function AnatomyWorkspace({
           )}
 
           {tab === "layers" && st && (
-            <div className="space-y-6">
-              <section>
-                <SectionTitle icon={Eye}>{profile.layersTitle}</SectionTitle>
-                <div className="space-y-1">
-                  {profile.layers.map((l) => (
-                    <CheckRow key={l.key} checked={st.layer[l.key] !== false} onChange={(v) => engineRef.current?.setLayer(l.key, v)}>
-                      <span className="h-3 w-3 rounded-sm border border-black/10" style={{ background: l.color }} /> {l.label}
-                    </CheckRow>
-                  ))}
-                </div>
-                {profile.opacity && (
-                  <div className="mt-3 flex items-center gap-3 text-sm">
-                    <span className="w-28 shrink-0 text-zinc-600 dark:text-zinc-400">{profile.opacity.label}</span>
-                    <input type="range" min={profile.opacity.min ?? 10} max={100} value={st.opacity} onChange={(e) => engineRef.current?.setOpacity(+e.target.value)} className="flex-1 accent-teal-600" />
-                    <span className="w-10 text-right font-mono text-xs text-zinc-500">{st.opacity}%</span>
-                  </div>
-                )}
-                {profile.opacity && <p className="mt-1 text-xs text-zinc-400">{profile.opacity.min === 0 ? "Below 60% you can mark structures inside. Raise it to 60% or more to mark the layer itself." : "Below 60% you can mark structures inside."}</p>}
-              </section>
-              {(profile.regions.length > 0 || profile.sides) && (
-                <section>
-                  <SectionTitle icon={Move3d}>{profile.regions.length > 0 ? profile.regionsTitle : "Side"}</SectionTitle>
-                  {profile.regions.length > 0 && (
-                    <div className="grid grid-cols-2 gap-x-2 gap-y-1">
-                      {profile.regions.map((r) => (
-                        <CheckRow key={r.key} checked={st.region[r.key] !== false} onChange={(v) => engineRef.current?.setRegion(r.key, v)}>
-                          {r.label}
-                        </CheckRow>
-                      ))}
-                    </div>
-                  )}
-                  <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-                    {profile.sides && (
-                      <>
-                        <span className="text-zinc-500">Side</span>
-                        <CheckRow inline checked={st.side.L} onChange={(v) => engineRef.current?.setSide("L", v)}>
-                          Left
-                        </CheckRow>
-                        <CheckRow inline checked={st.side.R} onChange={(v) => engineRef.current?.setSide("R", v)}>
-                          Right
-                        </CheckRow>
-                      </>
-                    )}
-                    {profile.regions.length > 0 && (
-                      <span className="ml-auto flex gap-1">
-                        <button type="button" onClick={() => engineRef.current?.setAllRegions(true)} className={buttonClass("secondary", "sm", "h-8")}>
-                          All
-                        </button>
-                        <button type="button" onClick={() => engineRef.current?.setAllRegions(false)} className={buttonClass("secondary", "sm", "h-8")}>
-                          None
-                        </button>
-                      </span>
-                    )}
-                  </div>
-                </section>
-              )}
-              {profile.structures && (
-                <section>
-                  <div className="mb-2 flex items-center justify-between gap-2">
-                    <SectionTitle icon={ListTree}>{profile.structures.title}</SectionTitle>
-                    <span className="-mt-2 flex gap-1">
-                      <button type="button" onClick={() => engineRef.current?.setAllParts(true)} className={buttonClass("secondary", "sm", "h-7 px-2 text-xs")}>
-                        All
-                      </button>
-                      <button type="button" onClick={() => engineRef.current?.setAllParts(false)} className={buttonClass("secondary", "sm", "h-7 px-2 text-xs")}>
-                        None
-                      </button>
-                    </span>
-                  </div>
-                  <p className="mb-2 text-xs text-zinc-400">Tick to show or hide. Click a name to show only that structure and zoom to it.</p>
-                  {profile.structures.groups.map((g) => {
-                    const variantOff = profile.variants?.options.find((o) => o.key === st.variant)?.hideParts ?? [];
-                    const items = profile.structures!.items.filter((i) => i.group === g.key && !variantOff.includes(i.key));
-                    if (!items.length) return null;
-                    return (
-                      <div key={g.key} className="mb-3">
-                        <p className="mb-1 px-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-400">{g.label}</p>
-                        {items.map((i) => (
-                          <div key={i.key} className="flex items-center gap-2 rounded-lg px-2 py-1 text-sm hover:bg-zinc-50 dark:hover:bg-zinc-800">
-                            <input
-                              type="checkbox"
-                              aria-label={`Show ${i.label}`}
-                              checked={!st.hiddenParts[i.key]}
-                              onChange={(e) => engineRef.current?.setPartVisible(i.key, e.target.checked)}
-                              className="h-4 w-4 accent-teal-600"
-                            />
-                            <span className="h-3 w-3 shrink-0 rounded-sm border border-black/10" style={{ background: i.color ?? profile.layers.find((l) => l.key === i.group)?.color ?? "#ccc" }} />
-                            <button type="button" onClick={() => engineRef.current?.isolatePart(i.key)} className="min-w-0 flex-1 truncate text-left text-zinc-700 hover:text-(--accent-text) dark:text-zinc-300" title={`Show only ${i.label} and zoom to it`}>
-                              {i.label}
-                            </button>
-                            {countByPart[i.key] ? (
-                              <span className="rounded-full bg-amber-100 px-1.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-950 dark:text-amber-300" title="Findings on this structure">
-                                {countByPart[i.key]}
-                              </span>
-                            ) : null}
-                          </div>
-                        ))}
-                      </div>
-                    );
-                  })}
-                </section>
-              )}
-            </div>
+            <LayersPanel profile={profile} st={st} engine={() => engineRef.current} items={profile.structures?.fromModel ? modelItems : (profile.structures?.items ?? [])} countByPart={countByPart} query={query} onQuery={setQuery} />
           )}
 
           {tab === "sections" && st && (
@@ -1048,23 +1023,6 @@ function PanelTab({ active, onClick, icon: Icon, label, badge, alert, fit }: { /
         </span>
       )}
     </button>
-  );
-}
-
-function SectionTitle({ icon: Icon, children }: { icon: React.ComponentType<{ className?: string }>; children: React.ReactNode }) {
-  return (
-    <h3 className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">
-      <Icon className="h-3.5 w-3.5" /> {children}
-    </h3>
-  );
-}
-
-function CheckRow({ checked, onChange, children, inline }: { checked: boolean; onChange: (v: boolean) => void; children: React.ReactNode; inline?: boolean }) {
-  return (
-    <label className={cn("flex cursor-pointer items-center gap-2 rounded-lg text-sm text-zinc-700 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-zinc-800", inline ? "px-1.5 py-1" : "px-2 py-1.5")}>
-      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="h-4 w-4 accent-teal-600" />
-      {children}
-    </label>
   );
 }
 

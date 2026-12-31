@@ -11,14 +11,22 @@ function meshes(organKey: string) {
 }
 
 describe("organ profiles", () => {
-  it("recognises every part of the kidney model file, and lists no part they lack", () => {
-    for (const key of ["kidney"] as const) {
+  it("recognises every part of the kidney, eye and respiratory model files, and lists no part they lack", () => {
+    for (const key of ["kidney", "eye", "lungs"] as const) {
       const p = ORGAN_PROFILES[key];
       const found = new Set(meshes(key).map((n) => p.classify(n.name, n.extras ?? {})?.partKey ?? `unknown: ${n.name}`));
       expect([...found].sort()).toEqual([...new Set(p.structures!.items.map((i) => i.key))].sort());
       const known = new Set(found);
       for (const v of p.customViews!) for (const k of [...v.target, ...(v.hideParts ?? []), ...(v.showParts ?? [])]) expect(known, `${key} ${v.key}`).toContain(k);
     }
+  });
+
+  it("reads the respiratory system from the nose to the lungs", () => {
+    const p = ORGAN_PROFILES.lungs;
+    expect(p.classify("x", { source: "Lateral basal segmental bronchus of left lung (BIX)" })).toMatchObject({ label: "Lateral basal segmental bronchus B9 (Left)", layer: "airway" });
+    expect(p.classify("x", { source: "Inferior nasal concha bone.r" })).toMatchObject({ label: "Inferior turbinate (Right)", layer: "nose" });
+    expect(p.conditions({ layer: "larynx", region: "", partKey: "epiglottis", structure: "Epiglottis" })).toContain("Epiglottitis");
+    for (const i of p.structures!.items) expect(p.conditions({ layer: i.group, region: "", partKey: i.key, structure: i.label }).length, i.key).toBeGreaterThan(3);
   });
 
   it("has one profile per organ, each with the shared viewer settings", () => {
@@ -31,9 +39,10 @@ describe("organ profiles", () => {
     }
   });
 
-  it("opens the dental chart with the gums fully see-through, and only that one", () => {
+  it("opens the dental chart with the gums fully see-through, and immunology with a see-through skeleton", () => {
     expect(ORGAN_PROFILES.dentistry.opacity).toMatchObject({ layer: "gum", min: 0, initial: 0 });
-    for (const [key, p] of Object.entries(ORGAN_PROFILES)) if (key !== "dentistry") expect(p.opacity?.initial).toBeUndefined();
+    expect(ORGAN_PROFILES.immunology.opacity).toMatchObject({ layer: "bone", also: ["cartilage"], initial: 25 });
+    for (const [key, p] of Object.entries(ORGAN_PROFILES)) if (key !== "dentistry" && key !== "immunology") expect(p.opacity?.initial).toBeUndefined();
   });
 
   it("reads musculoskeletal mesh names", () => {
@@ -108,15 +117,5 @@ describe("organ profiles", () => {
     expect(e.conditions({ layer: "middle", region: "", partKey: "incus", structure: "Incus (body)" })).toContain("Ossicular discontinuity");
     expect(e.classify("x", { part: "pinna", structure: "Helix" })!.label).toBe("Pinna – Helix");
     expect(structureWithSide(e, "Cochlea", "Bilateral")).toBe("Cochlea (Both ears)");
-  });
-
-  it("recognises every part of the eye model file, and lists no part they lack", () => {
-    for (const key of ["eye"] as const) {
-      const p = ORGAN_PROFILES[key];
-      const found = new Set(meshes(key).map((n) => p.classify(n.name, n.extras ?? {})?.partKey ?? `unknown: ${n.name}`));
-      expect([...found].sort()).toEqual([...new Set(p.structures!.items.map((i) => i.key))].sort());
-      const known = new Set(found);
-      for (const v of p.customViews!) for (const k of [...v.target, ...(v.hideParts ?? []), ...(v.showParts ?? [])]) expect(known, `${key} ${v.key}`).toContain(k);
-    }
   });
 });

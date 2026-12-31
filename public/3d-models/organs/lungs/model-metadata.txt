@@ -1,0 +1,14 @@
+Respiratory system (organ key: lungs) - reference anatomy model for the 3D chart.
+
+Source: Z-Anatomy (https://github.com/Z-Anatomy/Models-of-human-anatomy),
+CC BY-SA 4.0. The fine ends of the bronchi and pulmonary vessels are
+reconstructed, illustrative branches. Where neighbouring lobes overlapped at the
+fissures (up to about 1 mm), the lower lobe was moved back. The nose, pharynx
+and larynx come from the ENT model (organs/nose-tongue), which is in the same
+body position. Not in the source: vocal folds, hard palate, and the frontal,
+maxillary and sphenoid sinuses.
+
+Units: metres. Origin: body midline at sole level (same frame as the
+musculoskeletal model). Axes: +X patient left, +Y superior, +Z anterior.
+Node names keep the Z-Anatomy name in glTF extras { source }, read by
+features/models3d/respiratory-profile.ts. Draco-compressed.

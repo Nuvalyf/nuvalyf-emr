@@ -11,16 +11,18 @@
 import { REGIONS, REGION_KEYS, SYSTEM_TISSUES, TISSUES, TISSUE_KEYS, conditionsFor, parseMeshName, type RegionKey, type TissueKey } from "./msk-anatomy";
 import { DENTITIONS, DENTITION_LABEL, DENTITION_TEETH, dentalConditions, dentalPartKey, dentitionForAge, dentitionParts, isUpperTooth, parseDentalKey, toothName, toothOfPart, toothSide } from "./dental-anatomy";
 import type { OrganKey } from "./organ-catalog";
+import { keyOf, respiratory } from "./respiratory-profile";
+import { hematology, immunology, rheumatology } from "./specialty-profiles";
 
 export type Side = "L" | "R" | "M";
 export type LayerDef = { key: string; label: string; color: string; cap: string; def: boolean };
-export type PresetDef = { key: string; label: string; layers: string[] };
+export type PresetDef = { key: string; label: string; layers: string[]; /** Also turns the camera to what the set shows (the default set: to the whole model). */ frame?: boolean };
 export type ViewKey = "front" | "back" | "left" | "right" | "top" | "bottom" | "face";
 /** Side recorded with a finding. "Bilateral" is chosen by the doctor, never by the click. */
 export type SideChoice = "Left" | "Right" | "Midline" | "Bilateral";
 
 /** One entry of the per-structure list in the Layers tab (shows, hides or isolates every mesh with this part key). */
-export type StructureDef = { key: string; label: string; group: string; color?: string };
+export type StructureDef = { key: string; label: string; group: string; color?: string; /** Layer it belongs to, when the group is not the layer. */ layer?: string };
 
 /**
  * A clinical view: frames a set of structures from a direction, optionally
@@ -66,6 +68,8 @@ export type PartInfo = {
   region: string | null;
   /** Finer key used for condition lists (ENT part, heart structure). */
   partKey: string;
+  /** Group in the Structures list, for lists read from the model (default: its layer or region). */
+  group?: string;
   /** Own colour, when the model defines one per structure. */
   color?: string;
   /** Own colour of the cut face (default: the layer's). */
@@ -73,7 +77,7 @@ export type PartInfo = {
   /** A tube or sac: a cut shows its inside instead of filled tissue. */
   hollow?: boolean;
   /** Tissue grain (tissue-shader.ts), measured from origin in the mesh's own coordinates. */
-  tissue?: { kind: "cortex" | "pyramid" | "sclera" | "iris" | "fat"; origin?: [number, number, number]; axis?: [number, number, number] };
+  tissue?: { kind: "cortex" | "pyramid" | "sclera" | "iris" | "fat" | "lung" | "myocardium" | "atrium" | "vessel" | "papillary"; origin?: [number, number, number]; axis?: [number, number, number] };
 };
 
 export type OrganProfile = {
@@ -92,7 +96,7 @@ export type OrganProfile = {
   /** Left / right filters make sense for this model. */
   sides: boolean;
   /** A layer whose opacity can be lowered to see inside (muscles, heart walls). */
-  opacity: { layer: string; label: string; /** Lowest slider value, in percent (default 10). */ min?: number; /** Value the chart opens with and Reset returns to (default 100). */ initial?: number } | null;
+  opacity: { layer: string; /** Layers that fade with it. */ also?: string[]; /** The far walls fade too, so a thin shell (rib cage) does not hide what lies behind it. */ glass?: boolean; label: string; /** Lowest slider value, in percent (default 10). */ min?: number; /** Value the chart opens with and Reset returns to (default 100). */ initial?: number } | null;
   views: { key: ViewKey; label: string }[];
   sectionHints: { x: string; y: string; z: string };
   /** Model units to millimetres. */
@@ -105,11 +109,17 @@ export type OrganProfile = {
   /** Patient orientation of the raw model axes, or "detect" (MSK: from left/right bones). */
   orientation: { left: 1 | -1; ant: 1 | -1 } | "detect";
   ground: boolean;
+  /** Stage colours behind the model, where the usual dark ones give too little contrast. */
+  backdrop?: [string, string, string];
+  /** Opens this much closer than the usual framing. */
+  homeZoom?: number;
   classify: (meshName: string, extras: Record<string, unknown>) => PartInfo | null;
   /** Conditions offered for a structure, most specific first; "Other" is added by the panel. */
   conditions: (a: { layer: string; region: string; partKey: string; structure: string }) => string[];
   /** Per-structure list in the Layers tab, grouped. */
-  structures?: { title: string; groups: { key: string; label: string }[]; items: StructureDef[] };
+  structures?: { title: string; groups: { key: string; label: string }[]; items: StructureDef[]; /** Models with many parts: the list is read from the model, grouped by layer or region, and items stays empty. */ fromModel?: "layer" | "region" };
+  /** Key of a structure in that list, when the part key is coarser (MSK: bone / muscle / joint). */
+  listKey?: (a: { partKey: string; structure: string }) => string;
   /** Clinical views shown before the standard ones. */
   customViews?: CustomView[];
   /** Sides the doctor can record for a clicked structure (first is the default); none: the click decides. */
@@ -188,52 +198,57 @@ const msk: OrganProfile = {
     if (!info) return null;
     return { structure: info.base, label: info.label, side: info.side, layer: info.tissue, region: info.region, partKey: info.tag };
   },
+  structures: { title: "Structures", fromModel: "region", groups: REGION_KEYS.map((k) => ({ key: k, label: REGIONS[k] })), items: [] },
+  listKey: ({ partKey, structure }) => keyOf(`${partKey} ${structure}`),
   conditions: ({ layer, region }) => conditionsFor(layer as TissueKey, region as RegionKey).filter((c) => !/^Other/.test(c)),
 };
+
+/** The dark stage behind a model: centre, middle and edge. */
+export const STAGE_BACKDROP: [string, string, string] = ["#2a3342", "#141a24", "#0a0d13"];
 
 /* ------------------------------------------------------------ heart */
 
 /** Model node name (as three.js names it) → [structure, layer, colour]. From the approved heart prototype. */
 const HEART_PARTS: Record<string, [string, string, string]> = {
-  "Anterior_interventricular_artery": ["Anterior interventricular artery", "coronary_artery", "#ff4d3d"],
-  "Anterior_papillary_muscle_of_right_ventricle": ["Anterior papillary muscle of right ventricle", "valve", "#e3b48a"],
-  "Anterior_semilunar_leaflet_of_pulmonary_valve": ["Anterior semilunar leaflet of pulmonary valve", "valve", "#f5ecc4"],
-  "Aortic_arch": ["Aortic arch", "great_vessel", "#d6403f"],
-  "Ascending_aorta": ["Ascending aorta", "great_vessel", "#d6403f"],
-  "Bifurcation_of_pulmonary_trunk": ["Bifurcation of pulmonary trunk", "great_vessel", "#5b86e0"],
-  "Circumflex_artery_of_heart": ["Circumflex artery of heart", "coronary_artery", "#ff4d3d"],
-  "Coronary_sinus": ["Coronary sinus", "cardiac_vein", "#4b6fd1"],
-  "Great_cardiac_vein": ["Great cardiac vein", "cardiac_vein", "#4b6fd1"],
-  "Inferior_leaflet_of_right_atrioventricular_valve": ["Inferior leaflet of right atrioventricular valve", "valve", "#f5ecc4"],
-  "Inferior_papillary_muscle_of_left_ventricle": ["Inferior papillary muscle of left ventricle", "valve", "#e3b48a"],
-  "Inferior_papillary_muscle_of_right_ventricle": ["Inferior papillary muscle of right ventricle", "valve", "#e3b48a"],
-  "Inferior_vein_of_left_ventricle": ["Inferior vein of left ventricle", "cardiac_vein", "#4b6fd1"],
-  "Inferior_vena_cava_(thoracic_part)": ["Inferior vena cava (thoracic part)", "great_vessel", "#4a74d6"],
-  "Left_atrium": ["Left atrium", "chamber", "#e09aa6"],
-  "Left_coronary_artery": ["Left coronary artery", "coronary_artery", "#ff4d3d"],
-  "Left_coronary_leaflet": ["Left coronary leaflet", "valve", "#f5ecc4"],
-  "Left_inferior_pulmonary_vein": ["Left inferior pulmonary vein", "great_vessel", "#e4574f"],
-  "Left_pulmonary_artery": ["Left pulmonary artery", "great_vessel", "#5b86e0"],
-  "Left_semilunar_leaflet_of_pulmonary_valve": ["Left semilunar leaflet of pulmonary valve", "valve", "#f5ecc4"],
-  "Left_superior_pulmonary_vein": ["Left superior pulmonary vein", "great_vessel", "#e4574f"],
-  "Left_ventricle": ["Left ventricle", "chamber", "#b8455c"],
-  "Middle_cardiac_vein": ["Middle cardiac vein", "cardiac_vein", "#4b6fd1"],
-  "Non-coronary_leaflet": ["Non-coronary leaflet", "valve", "#f5ecc4"],
-  "Posterior_leaflet_of_left_atrioventricular_valve": ["Posterior leaflet of left atrioventricular valve", "valve", "#f5ecc4"],
-  "Pulmonary_trunk": ["Pulmonary trunk", "great_vessel", "#5b86e0"],
-  "Right_atrium": ["Right atrium", "chamber", "#eab5bd"],
-  "Right_coronary_artery": ["Right coronary artery", "coronary_artery", "#ff4d3d"],
-  "Right_coronary_leaflet": ["Right coronary leaflet", "valve", "#f5ecc4"],
-  "Right_inferior_pulmonary_vein": ["Right inferior pulmonary vein", "great_vessel", "#e4574f"],
-  "Right_inferolateral_branch_of_right_coronary_artery": ["Right inferolateral branch of right coronary artery", "coronary_artery", "#ff4d3d"],
-  "Right_pulmonary_artery": ["Right pulmonary artery", "great_vessel", "#5b86e0"],
-  "Right_semilunar_leaflet_of_pulmonary_valve": ["Right semilunar leaflet of pulmonary valve", "valve", "#f5ecc4"],
-  "Right_superior_pulmonary_vein": ["Right superior pulmonary vein", "great_vessel", "#e4574f"],
-  "Right_ventricle": ["Right ventricle", "chamber", "#dd7a8c"],
-  "Septal_branches_of_anterior_interventricular_artery": ["Septal branches of anterior interventricular artery", "coronary_artery", "#ff4d3d"],
-  "Septal_leaflet_of_right_atrioventricular_valve": ["Septal leaflet of right atrioventricular valve", "valve", "#f5ecc4"],
-  "Septal_papillary_muscle_of_right_ventricle": ["Septal papillary muscle of right ventricle", "valve", "#e3b48a"],
-  "Superior_vena_cava": ["Superior vena cava", "great_vessel", "#4a74d6"],
+  "Anterior_interventricular_artery": ["Anterior interventricular artery", "coronary_artery", "#b8262a"],
+  "Anterior_papillary_muscle_of_right_ventricle": ["Anterior papillary muscle of right ventricle", "valve", "#8a3a34"],
+  "Anterior_semilunar_leaflet_of_pulmonary_valve": ["Anterior semilunar leaflet of pulmonary valve", "valve", "#e2cfa6"],
+  "Aortic_arch": ["Aortic arch", "great_vessel", "#8e2026"],
+  "Ascending_aorta": ["Ascending aorta", "great_vessel", "#8e2026"],
+  "Bifurcation_of_pulmonary_trunk": ["Bifurcation of pulmonary trunk", "great_vessel", "#44548c"],
+  "Circumflex_artery_of_heart": ["Circumflex artery of heart", "coronary_artery", "#b8262a"],
+  "Coronary_sinus": ["Coronary sinus", "cardiac_vein", "#34518f"],
+  "Great_cardiac_vein": ["Great cardiac vein", "cardiac_vein", "#34518f"],
+  "Inferior_leaflet_of_right_atrioventricular_valve": ["Inferior leaflet of right atrioventricular valve", "valve", "#e2cfa6"],
+  "Inferior_papillary_muscle_of_left_ventricle": ["Inferior papillary muscle of left ventricle", "valve", "#8a3a34"],
+  "Inferior_papillary_muscle_of_right_ventricle": ["Inferior papillary muscle of right ventricle", "valve", "#8a3a34"],
+  "Inferior_vein_of_left_ventricle": ["Inferior vein of left ventricle", "cardiac_vein", "#34518f"],
+  "Inferior_vena_cava_(thoracic_part)": ["Inferior vena cava (thoracic part)", "great_vessel", "#2d477f"],
+  "Left_atrium": ["Left atrium", "chamber", "#5e1420"],
+  "Left_coronary_artery": ["Left coronary artery", "coronary_artery", "#b8262a"],
+  "Left_coronary_leaflet": ["Left coronary leaflet", "valve", "#e2cfa6"],
+  "Left_inferior_pulmonary_vein": ["Left inferior pulmonary vein", "great_vessel", "#963347"],
+  "Left_pulmonary_artery": ["Left pulmonary artery", "great_vessel", "#44548c"],
+  "Left_semilunar_leaflet_of_pulmonary_valve": ["Left semilunar leaflet of pulmonary valve", "valve", "#e2cfa6"],
+  "Left_superior_pulmonary_vein": ["Left superior pulmonary vein", "great_vessel", "#963347"],
+  "Left_ventricle": ["Left ventricle", "chamber", "#560e19"],
+  "Middle_cardiac_vein": ["Middle cardiac vein", "cardiac_vein", "#34518f"],
+  "Non-coronary_leaflet": ["Non-coronary leaflet", "valve", "#e2cfa6"],
+  "Posterior_leaflet_of_left_atrioventricular_valve": ["Posterior leaflet of left atrioventricular valve", "valve", "#e2cfa6"],
+  "Pulmonary_trunk": ["Pulmonary trunk", "great_vessel", "#44548c"],
+  "Right_atrium": ["Right atrium", "chamber", "#5e1420"],
+  "Right_coronary_artery": ["Right coronary artery", "coronary_artery", "#b8262a"],
+  "Right_coronary_leaflet": ["Right coronary leaflet", "valve", "#e2cfa6"],
+  "Right_inferior_pulmonary_vein": ["Right inferior pulmonary vein", "great_vessel", "#963347"],
+  "Right_inferolateral_branch_of_right_coronary_artery": ["Right inferolateral branch of right coronary artery", "coronary_artery", "#b8262a"],
+  "Right_pulmonary_artery": ["Right pulmonary artery", "great_vessel", "#44548c"],
+  "Right_semilunar_leaflet_of_pulmonary_valve": ["Right semilunar leaflet of pulmonary valve", "valve", "#e2cfa6"],
+  "Right_superior_pulmonary_vein": ["Right superior pulmonary vein", "great_vessel", "#963347"],
+  "Right_ventricle": ["Right ventricle", "chamber", "#560e19"],
+  "Septal_branches_of_anterior_interventricular_artery": ["Septal branches of anterior interventricular artery", "coronary_artery", "#b8262a"],
+  "Septal_leaflet_of_right_atrioventricular_valve": ["Septal leaflet of right atrioventricular valve", "valve", "#e2cfa6"],
+  "Septal_papillary_muscle_of_right_ventricle": ["Septal papillary muscle of right ventricle", "valve", "#8a3a34"],
+  "Superior_vena_cava": ["Superior vena cava", "great_vessel", "#2d477f"],
 };
 
 const HEART_CONDITIONS: Record<string, string[]> = {
@@ -248,17 +263,23 @@ const HEART_CONDITIONS: Record<string, string[]> = {
   vein: ["Venous obstruction / stenosis", "Thrombus", "Anomalous venous return"],
 };
 
+/** Long axis of the ventricles, base to apex: to the patient's left, down and forward. */
+const HEART_AXIS: [number, number, number] = [0.62, -0.64, 0.45];
+
 const heart: OrganProfile = {
   organKey: "heart",
   subject: "the heart",
-  draco: false,
+  draco: true,
+  // Lighter and cool, so the dark maroon muscle stands out.
+  backdrop: ["#93a6ba", "#3d4c5f", "#141b26"],
+  homeZoom: 1.3,
   layersTitle: "Visible structures",
   layers: [
-    { key: "chamber", label: "Chambers (walls)", color: "#dd7a8c", cap: "#a94b5e", def: true },
-    { key: "valve", label: "Valves & papillary muscles", color: "#f5ecc4", cap: "#d8c98f", def: true },
-    { key: "coronary_artery", label: "Coronary arteries", color: "#ff4d3d", cap: "#b8261a", def: true },
-    { key: "cardiac_vein", label: "Cardiac veins", color: "#4b6fd1", cap: "#2f4b9c", def: true },
-    { key: "great_vessel", label: "Great vessels", color: "#d6403f", cap: "#9c2a29", def: true },
+    { key: "chamber", label: "Chambers (walls)", color: "#560e19", cap: "#5a1019", def: true },
+    { key: "valve", label: "Valves & papillary muscles", color: "#e2cfa6", cap: "#d8c98f", def: true },
+    { key: "coronary_artery", label: "Coronary arteries", color: "#b8262a", cap: "#b8261a", def: true },
+    { key: "cardiac_vein", label: "Cardiac veins", color: "#34518f", cap: "#2f4b9c", def: true },
+    { key: "great_vessel", label: "Great vessels", color: "#8e2026", cap: "#9c2a29", def: true },
   ],
   presets: [],
   defaultPreset: null,
@@ -267,6 +288,18 @@ const heart: OrganProfile = {
   sides: false,
   opacity: { layer: "chamber", label: "Wall opacity" },
   views: [...STANDARD_VIEWS, { key: "bottom", label: "Inferior" }],
+  structures: {
+    title: "Structures",
+    fromModel: "layer",
+    groups: [
+      { key: "chamber", label: "Chambers (walls)" },
+      { key: "valve", label: "Valves & papillary muscles" },
+      { key: "coronary_artery", label: "Coronary arteries" },
+      { key: "cardiac_vein", label: "Cardiac veins" },
+      { key: "great_vessel", label: "Great vessels" },
+    ],
+    items: [],
+  },
   sectionHints: { x: "left ↔ right", y: "base ↔ apex", z: "front ↔ back" },
   mmPerUnit: 59.6,
   coordinateNote: "heart model centre",
@@ -278,7 +311,7 @@ const heart: OrganProfile = {
     const key = meshName.replace(/\s/g, "_");
     const p = HEART_PARTS[key];
     if (!p) return null;
-    return { structure: p[0], label: p[0], side: "M", layer: p[1], region: null, partKey: key, color: p[2] };
+    return { structure: p[0], label: p[0], side: "M", layer: p[1], region: null, partKey: key, color: p[2], tissue: { kind: /papillary/.test(p[0]) ? "papillary" : /ventricle$/.test(p[0]) ? "myocardium" : /atrium$/.test(p[0]) ? "atrium" : "vessel", origin: [0.33, -0.15, 0.04], axis: HEART_AXIS } };
   },
   conditions({ layer, structure }) {
     const s = structure.toLowerCase();
@@ -870,6 +903,10 @@ export const ORGAN_PROFILES: Record<OrganKey, OrganProfile> = {
   kidney,
   ear,
   dentistry,
+  lungs: respiratory,
+  hematology,
+  rheumatology,
+  immunology,
 };
 
 /** Condition list for a stored or new point, by the organ's rules. */

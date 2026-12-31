@@ -73,11 +73,11 @@ for (const group of profile.structures!.groups) {
     const row = el("div", "", "part");
     const box = Object.assign(el("input"), { type: "checkbox" });
     box.setAttribute("aria-label", `Show ${item.label}`);
-    box.onchange = () => engine.setPartVisible(item.key, box.checked);
+    box.onchange = () => engine.setPartsVisible([item.key], box.checked);
     const dot = el("span", "", "dot");
     dot.style.background = item.color ?? "#888";
     const name = Object.assign(el("button", item.label, "name"), { type: "button", title: "Show only this" });
-    name.onclick = () => engine.isolatePart(item.key);
+    name.onclick = () => engine.isolateParts([item.key]);
     row.append(box, dot, name);
     $("parts").append(row);
     sync.push((s) => {

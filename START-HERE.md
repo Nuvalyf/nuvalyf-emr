@@ -59,6 +59,8 @@ Main files for the 3D work:
 - `app/(clinic)/models-3d/[patientId]/anatomy-engine.ts`: 3D scene, picking, zoom (all organs)
 - `features/models3d/organ-profiles.ts`: one profile per organ (mesh names, layers, regions,
   units, condition lists). **To add a new organ model, add its GLB and a profile here.**
+- `features/models3d/specialty-profiles.ts`: hematology, rheumatology and immunology
+- `app/(clinic)/models-3d/[patientId]/LayersPanel.tsx`, `features/models3d/structure-search.ts`, `visibility.ts`: Layers tab, search and Invert
 - `features/models3d/dental-anatomy.ts`, `dental-rules.ts`, `dental.actions.ts` and
   `app/(clinic)/models-3d/[patientId]/DentalPanels.tsx`: the dental chart
 - `features/models3d/msk-anatomy.ts`: musculoskeletal regions, tissues, condition lists

@@ -14,8 +14,10 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { acceleratedRaycast, computeBoundsTree, disposeBoundsTree } from "three-mesh-bvh";
-import type { CustomView, OrganProfile, PartInfo, Side, ViewKey } from "@/features/models3d/organ-profiles";
-import { TISSUE_GLSL, TISSUE_KIND } from "./tissue-shader";
+import type { CustomView, OrganProfile, PartInfo, PresetDef, Side, StructureDef, ViewKey } from "@/features/models3d/organ-profiles";
+import { STAGE_BACKDROP } from "@/features/models3d/organ-profiles";
+import { invertVisibility } from "@/features/models3d/visibility";
+import { HEART_RELIEF_GLSL, TISSUE_GLSL, TISSUE_KIND } from "./tissue-shader";
 
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
 THREE.BufferGeometry.prototype.disposeBoundsTree = disposeBoundsTree;
@@ -33,7 +35,7 @@ export type EngineState = {
   layer: Record<string, boolean>;
   region: Record<string, boolean>;
   side: { L: boolean; R: boolean };
-  /** Part keys hidden from the Structures list. */
+  /** Structures hidden from the Structures list, by list key. */
   hiddenParts: Record<string, boolean>;
   /** The clinical view last applied, until the doctor changes something. */
   customView: string | null;
@@ -43,6 +45,8 @@ export type EngineState = {
   sections: Record<Axis, SectionState>;
   showPlanes: boolean;
   autoRotate: boolean;
+  /** Meshes shown now; 0 means the view is empty. */
+  shown: number;
 };
 
 export type PickHit = {
@@ -78,6 +82,8 @@ export type EngineCallbacks = {
   onReady: () => void;
   onError: (message: string) => void;
   onState: (state: EngineState) => void;
+  /** The Structures list of a profile that reads it from the model. */
+  onStructures?: (items: StructureDef[]) => void;
   onPick: (hit: PickHit) => void;
   onMarkerClick: (id: string) => void;
   /** A part was clicked outside the Mark tool (profiles with selectParts). */
@@ -92,6 +98,9 @@ type Part = {
   base: string;
   side: Side;
   partKey: string;
+  /** Key in the Structures list (the part key, unless the profile has a finer one). */
+  listKey: string;
+  group: string | undefined;
   layer: string;
   region: string;
   noRegion: boolean;
@@ -188,6 +197,7 @@ export class AnatomyEngine {
       },
       showPlanes: true,
       autoRotate: false,
+      shown: 0,
     };
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -361,6 +371,7 @@ export class AnatomyEngine {
       let unique = nm;
       for (let i = 2; seen.has(unique); i++) unique = `${nm}_${i}`;
       seen.add(unique);
+      if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals();
       const box = new THREE.Box3().setFromObject(o);
       const center = box.getCenter(new THREE.Vector3());
       const hl = { value: 0 };
@@ -380,6 +391,8 @@ export class AnatomyEngine {
         base: info.structure,
         side: info.side,
         partKey: info.partKey,
+        listKey: this.profile.listKey?.(info) ?? info.partKey,
+        group: info.group,
         layer: this.layerLabel[info.layer] ? info.layer : this.profile.layers[0].key,
         region: info.region ?? fallbackRegion,
         noRegion: !info.region,
@@ -428,6 +441,7 @@ export class AnatomyEngine {
         fy > 0.82 ? "head_neck" : ax > 0.105 && fy > 0.36 ? (fy > 0.66 ? "shoulder" : "forearm_hand") : fy > 0.54 ? "thorax_abdomen" : fy > 0.46 ? "pelvis_hip" : fy > 0.27 ? "thigh" : fy > 0.045 ? "knee_leg" : "ankle_foot";
     }
 
+    if (this.profile.structures?.fromModel) this.cb.onStructures?.(this.listStructures(this.profile.structures.fromModel));
     this.buildSectionHelpers();
     this.initSectionRanges();
     if (this.profile.variants?.exclusive) this.offVariant = new Set(this.variantHidden());
@@ -452,6 +466,26 @@ export class AnatomyEngine {
     this.loaded = true;
     this.syncMarkerObjects();
     this.cb.onReady();
+  }
+
+  /** One entry per structure (left and right together), in layer order and then by name. */
+  private listStructures(by: "layer" | "region"): StructureDef[] {
+    const items = new Map<string, StructureDef & { order: number }>();
+    for (const p of this.parts) {
+      if (items.has(p.listKey)) continue;
+      const order = this.profile.layers.findIndex((l) => l.key === p.layer);
+      const color = `#${mats(p.mesh)[0].color.getHexString()}`;
+      items.set(p.listKey, { key: p.listKey, label: p.base, group: p.group ?? (by === "layer" ? p.layer : p.region), layer: p.layer, color, order });
+    }
+    return [...items.values()]
+      .sort((a, b) => a.order - b.order || a.label.localeCompare(b.label, "en", { numeric: true }))
+      .map(({ key, label, group, layer, color }) => ({ key, label, group, layer, color }));
+  }
+
+  /** The layer (or its companions) that the opacity slider fades. */
+  private fades(layer: string | undefined) {
+    const o = this.profile.opacity;
+    return !!o && !!layer && (o.layer === layer || !!o.also?.includes(layer));
   }
 
   private makeMaterial(info: PartInfo, name: string, hl: { value: number }, mesh: THREE.Mesh) {
@@ -480,7 +514,18 @@ export class AnatomyEngine {
       envMapIntensity: mus ? 0.95 : 1.0,
       clippingPlanes: this.clipPlanes,
     });
-    if (this.profile.solidCut && (!info.hollow || info.tissue)) this.applyTissue(m, info.hollow ? null : (info.cap ?? def.cap), hl, info.tissue, mesh);
+    const heart = info.tissue && TISSUE_KIND[info.tissue.kind] >= 7;
+    if (heart) {
+      // Wet, dark tissue: the shape is drawn by highlights, so no velvet sheen over it.
+      m.color.set(own ?? def.color);
+      m.roughness = 0.46;
+      m.clearcoat = 0.6;
+      m.clearcoatRoughness = 0.24;
+      m.sheen = 0;
+      m.vertexColors = !!mesh.geometry.attributes.color;
+    }
+    if (this.profile.solidCut ? !info.hollow || info.tissue : heart && m.vertexColors)
+      this.applyTissue(m, info.hollow || !this.profile.solidCut ? null : (info.cap ?? def.cap), hl, info.tissue, mesh, !!this.profile.opacity?.glass && this.fades(layer));
     return m;
   }
 
@@ -512,7 +557,7 @@ export class AnatomyEngine {
    * cortex, pyramids, sclera, iris) also gets its grain, on the surface and on
    * the cut face.
    */
-  private applyTissue(m: THREE.MeshStandardMaterial, capColour: string | null, hl: { value: number }, tissue: PartInfo["tissue"], mesh: THREE.Mesh) {
+  private applyTissue(m: THREE.MeshStandardMaterial, capColour: string | null, hl: { value: number }, tissue: PartInfo["tissue"], mesh: THREE.Mesh, glass = false) {
     const cap = new THREE.Color(capColour ?? 0).convertLinearToSRGB();
     const kind = tissue ? TISSUE_KIND[tissue.kind] : 0;
     m.onBeforeCompile = (sh) => {
@@ -528,18 +573,19 @@ export class AnatomyEngine {
         head += TISSUE_GLSL;
         capExpr = "tissueCap(capColor)";
         sh.vertexShader = sh.vertexShader.replace("void main() {", "varying vec3 vTissue;\nvoid main() {").replace("#include <begin_vertex>", "#include <begin_vertex>\n vTissue = position;");
-        sh.fragmentShader = sh.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\n diffuseColor.rgb = tissueSurface(diffuseColor.rgb);");
+        sh.fragmentShader = sh.fragmentShader.replace("#include <color_fragment>", `${kind >= 7 ? "" : "#include <color_fragment>"}\n diffuseColor.rgb = tissueSurface(diffuseColor.rgb);`);
+        if (kind >= 7) sh.fragmentShader = sh.fragmentShader.replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${HEART_RELIEF_GLSL}`).replace("#include <clearcoat_normal_fragment_maps>", "#include <clearcoat_normal_fragment_maps>\n clearcoatNormal = normalize(mix(clearcoatNormal, normal, 0.75));");
       }
       sh.fragmentShader = sh.fragmentShader
         // After the clipping uniforms, which the cut face needs.
         .replace("void main() {", `${head}void main() {`);
-      if (capColour !== null) sh.fragmentShader = sh.fragmentShader.replace("#include <dithering_fragment>", `#include <dithering_fragment>\n if(!gl_FrontFacing){ gl_FragColor = vec4(mix(${capExpr}, vec3(1.0,0.8,0.35), uHL*0.85), 1.0); }`);
+      if (capColour !== null) sh.fragmentShader = sh.fragmentShader.replace("#include <dithering_fragment>", `#include <dithering_fragment>\n if(!gl_FrontFacing){ gl_FragColor = vec4(mix(${capExpr}, vec3(1.0,0.8,0.35), uHL*0.85), ${glass ? "diffuseColor.a" : "1.0"}); }`);
     };
     if (kind) {
       const own = m as THREE.Material & { defines?: Record<string, unknown> };
       own.defines = { ...own.defines, TISSUE: kind };
     }
-    m.customProgramCacheKey = () => `msk-cap-v2-${kind}-${capColour !== null}`;
+    m.customProgramCacheKey = () => `msk-cap-v2-${kind}-${capColour !== null}-${glass}`;
   }
 
   private addGround() {
@@ -588,12 +634,43 @@ export class AnatomyEngine {
     if (!preset) return;
     this.state.preset = key;
     for (const l of this.profile.layers) this.state.layer[l.key] = preset.layers.includes(l.key);
+    if (!preset.frame || !this.loaded) return this.applyVisibility();
+    // A framed set is a view of its own: it starts whole, without an earlier cut.
+    this.state.customView = null;
+    this.state.hiddenParts = this.defaultHidden();
+    this.state.side = { L: true, R: true };
+    this.resetSections();
     this.applyVisibility();
+    this.framePreset(preset);
+  }
+
+  /** The default set returns to the whole model; another turns to its own layers. */
+  private framePreset(preset: PresetDef) {
+    if (preset.key === this.profile.defaultPreset) return this.tweenTo(this.home.pos.clone(), this.home.tgt.clone());
+    const box = new THREE.Box3();
+    for (const p of this.parts) if (p.mesh.visible) box.expandByObject(p.mesh);
+    if (!box.isEmpty()) this.frameBox(box, new THREE.Vector3(0, 0, this.AX.ant), 0.95);
   }
 
   setLayer(k: string, on: boolean) {
     this.state.customView = null;
     this.state.layer[k] = on;
+    this.state.preset = null;
+    this.applyVisibility();
+  }
+
+  setAllLayers(on: boolean) {
+    for (const l of this.profile.layers) this.state.layer[l.key] = on;
+    this.layersChanged();
+  }
+
+  invertLayers() {
+    for (const l of this.profile.layers) this.state.layer[l.key] = this.state.layer[l.key] === false;
+    this.layersChanged();
+  }
+
+  private layersChanged() {
+    this.state.customView = null;
     this.state.preset = null;
     this.applyVisibility();
   }
@@ -608,33 +685,74 @@ export class AnatomyEngine {
     this.applyVisibility();
   }
 
+  invertRegions() {
+    for (const r of this.profile.regions) this.state.region[r.key] = this.state.region[r.key] === false;
+    this.applyVisibility();
+  }
+
   setSide(side: "L" | "R", on: boolean) {
     this.state.side[side] = on;
     this.applyVisibility();
   }
 
-  /** Shows or hides one structure (every mesh with this part key). */
-  setPartVisible(key: string, on: boolean) {
+  /** Shows or hides structures of the list (every mesh of each). */
+  setPartsVisible(keys: string[], on: boolean) {
     this.state.customView = null;
-    if (on) delete this.state.hiddenParts[key];
-    else this.state.hiddenParts[key] = true;
+    for (const key of keys) {
+      if (on) delete this.state.hiddenParts[key];
+      else this.state.hiddenParts[key] = true;
+    }
+    this.applyVisibility();
+  }
+
+  /** Swaps shown and hidden: the given structures, or all of them. */
+  invertParts(keys?: string[]) {
+    this.state.customView = null;
+    for (const key of new Set(keys ?? this.parts.map((p) => p.listKey))) {
+      if (this.state.hiddenParts[key]) delete this.state.hiddenParts[key];
+      else this.state.hiddenParts[key] = true;
+    }
+    this.applyVisibility();
+  }
+
+  /** Swaps what is on screen for what is not, through layers, regions and single structures; the side stays. */
+  invertView() {
+    const off = this.variantHidden();
+    const next = invertVisibility(this.parts.filter((p) => !off.includes(p.partKey)), this.state);
+    Object.assign(this.state.layer, next.layer);
+    Object.assign(this.state.region, next.region);
+    this.state.hiddenParts = next.hiddenParts;
+    this.layersChanged();
+  }
+
+  /** Back to what the chart shows when it opens; camera, cuts and opacity stay. */
+  showDefault() {
+    this.state.customView = null;
+    this.state.hiddenParts = this.defaultHidden();
+    this.state.side = { L: true, R: true };
+    for (const r of this.profile.regions) this.state.region[r.key] = true;
+    const preset = this.profile.presets.find((p) => p.key === this.profile.defaultPreset);
+    for (const l of this.profile.layers) this.state.layer[l.key] = preset ? preset.layers.includes(l.key) : l.def;
+    this.state.preset = this.profile.defaultPreset;
     this.applyVisibility();
   }
 
   setAllParts(on: boolean) {
     this.state.customView = null;
     this.state.hiddenParts = {};
-    if (!on) for (const p of this.parts) this.state.hiddenParts[p.partKey] = true;
+    if (!on) for (const p of this.parts) this.state.hiddenParts[p.listKey] = true;
     this.applyVisibility();
   }
 
-  /** Shows only this structure (its layer, region and side turned on) and frames it. */
-  isolatePart(key: string) {
-    const mine = this.parts.filter((p) => p.partKey === key);
+  /** Shows only these structures (their layers, regions and both sides turned on) and frames them. */
+  isolateParts(keys: string[]) {
+    const wanted = new Set(keys);
+    const off = this.variantHidden();
+    const mine = this.parts.filter((p) => wanted.has(p.listKey) && !off.includes(p.partKey));
     if (!mine.length) return;
     this.state.customView = null;
     this.state.hiddenParts = {};
-    for (const p of this.parts) if (p.partKey !== key) this.state.hiddenParts[p.partKey] = true;
+    for (const p of this.parts) if (!wanted.has(p.listKey)) this.state.hiddenParts[p.listKey] = true;
     for (const p of mine) {
       this.state.layer[p.layer] = true;
       if (this.profile.regions.length) this.state.region[p.region] = true;
@@ -644,6 +762,8 @@ export class AnatomyEngine {
     this.viewPlane = null;
     for (const a of AXES) this.state.sections[a].on = false;
     this.updateClip();
+    // Alone, a structure of the see-through layer would hardly show.
+    if (this.state.opacity < 60 && mine.every((p) => this.fades(p.layer))) this.setOpacity(100);
     this.applyVisibility();
     const box = new THREE.Box3();
     for (const p of mine) box.expandByObject(p.mesh);
@@ -662,7 +782,8 @@ export class AnatomyEngine {
     if (this.profile.defaultPreset) {
       const preset = this.profile.presets.find((p) => p.key === this.profile.defaultPreset);
       for (const l of this.profile.layers) this.state.layer[l.key] = preset ? preset.layers.includes(l.key) : l.def;
-      this.state.preset = this.profile.defaultPreset;
+      // A set with a view of its own is not the one shown now.
+      this.state.preset = preset?.frame ? null : this.profile.defaultPreset;
     } else for (const l of this.profile.layers) this.state.layer[l.key] = l.def;
     for (const k of v.hideLayers ?? []) this.state.layer[k] = false;
     for (const k of v.showLayers ?? []) this.state.layer[k] = true;
@@ -687,7 +808,8 @@ export class AnatomyEngine {
   }
 
   private frameView(v: CustomView) {
-    const targets = this.parts.filter((p) => (!v.target.length || v.target.includes(p.partKey)) && (!v.side || p.side === v.side) && !this.offVariant.has(p.partKey));
+    const off = this.variantHidden();
+    const targets = this.parts.filter((p) => (!v.target.length || v.target.includes(p.partKey)) && (!v.side || p.side === v.side) && !off.includes(p.partKey));
     const box = new THREE.Box3();
     for (const p of targets) box.expandByObject(p.mesh);
     if (box.isEmpty()) box.copy(this.bounds);
@@ -711,9 +833,8 @@ export class AnatomyEngine {
   setOpacity(pct: number) {
     this.state.opacity = pct;
     const o = pct / 100;
-    const layer = this.profile.opacity?.layer;
     for (const p of this.parts) {
-      if (p.layer !== layer) continue;
+      if (!this.fades(p.layer)) continue;
       for (const m of mats(p.mesh)) {
         // Materials that are see-through by design (eardrum) keep their own opacity at 100%.
         const base = (m.userData.baseOpacity ??= m.transparent ? m.opacity : 1) as number;
@@ -743,11 +864,12 @@ export class AnatomyEngine {
     const variantOff = this.variantHidden();
     for (const p of this.parts) {
       const sideOK = !this.profile.sides || (p.side === "M" ? side.L || side.R : side[p.side]);
-      const v = layer[p.layer] !== false && (!useRegions || region[p.region] !== false) && sideOK && !this.state.hiddenParts[p.partKey] && !variantOff.includes(p.partKey);
+      const v = layer[p.layer] !== false && (!useRegions || region[p.region] !== false) && sideOK && !this.state.hiddenParts[p.listKey] && !variantOff.includes(p.partKey);
       p.mesh.visible = v && this.markedVisible(p);
       if (p.mesh.visible) this.pickables.push(p.mesh);
     }
     if (this.hover && !this.hover.mesh.visible) this.clearHover();
+    this.state.shown = this.pickables.length;
     this.emit();
   }
 
@@ -875,7 +997,7 @@ export class AnatomyEngine {
     const d = (tall * 0.62) / Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)) * Math.max(1, 1.15 / Math.min(1, this.camera.aspect)) + size.z * 0.5;
     const c = this.center;
     this.home.tgt.copy(c);
-    this.home.pos.set(c.x, c.y + size.y * 0.04, c.z + this.AX.ant * d);
+    this.home.pos.set(c.x, c.y + size.y * 0.04, c.z + (this.AX.ant * d) / (this.profile.homeZoom ?? 1));
     this.camera.position.copy(this.home.pos);
     this.controls.target.copy(this.home.tgt);
     this.controls.update();
@@ -924,12 +1046,12 @@ export class AnatomyEngine {
     }
     if (part) {
       let changed = false;
-      if (this.state.hiddenParts[part.partKey]) {
-        delete this.state.hiddenParts[part.partKey];
+      if (this.state.hiddenParts[part.listKey]) {
+        delete this.state.hiddenParts[part.listKey];
         changed = true;
       }
       // A finding on tissue that is fully see-through: bring the tissue back.
-      if (part.layer === this.profile.opacity?.layer && this.state.opacity === 0) {
+      if (this.profile.opacity && this.fades(part.layer) && this.state.opacity === 0) {
         this.setOpacity(100);
         notes.push(`${this.profile.opacity.label.toLowerCase()} set to 100%`);
       }
@@ -971,11 +1093,11 @@ export class AnatomyEngine {
       const hits = this.raycaster.intersectObjects(this.pickables, false);
       const target = camPos.distanceTo(point);
       const hide = new Set<string>();
-      const seeThrough = this.profile.opacity && this.state.opacity < 60 ? this.profile.opacity.layer : null;
+      const seeThrough = !!this.profile.opacity && this.state.opacity < 60;
       for (const h of hits) {
         if (h.distance >= target - this.H * 0.001) break;
         const other = h.object.userData.part as Part | undefined;
-        if (other && other !== part && other.layer !== part.layer && other.layer !== seeThrough && !this.isClipped(h.point)) hide.add(other.layer);
+        if (other && other !== part && other.layer !== part.layer && !(seeThrough && this.fades(other.layer)) && !this.isClipped(h.point)) hide.add(other.layer);
       }
       if (hide.size) {
         for (const k of hide) this.state.layer[k] = false;
@@ -1024,9 +1146,8 @@ export class AnatomyEngine {
     this.raycaster.firstHitOnly = this.clipPlanes.length === 0;
     let hits = this.raycaster.intersectObjects(this.pickables, false);
     // With a see-through layer (thin heart walls, faded muscles), pick what lies inside it.
-    const seeThrough = this.profile.opacity && this.state.opacity < 60 ? this.profile.opacity.layer : null;
-    if (seeThrough) {
-      const inner = hits.filter((h) => (h.object.userData.part as Part | undefined)?.layer !== seeThrough);
+    if (this.profile.opacity && this.state.opacity < 60) {
+      const inner = hits.filter((h) => !this.fades((h.object.userData.part as Part | undefined)?.layer));
       // At 0% the layer cannot be seen, so it cannot be hovered or marked either.
       if (this.state.opacity === 0 || inner.some((h) => !this.isClipped(h.point))) hits = inner;
     }
@@ -1092,7 +1213,7 @@ export class AnatomyEngine {
       m.opacity = on ? 0.45 : 0;
       m.color.setHex(on ? 0xffd27a : 0xffffff);
     }
-    const chosen = !on && p.partKey === this.selectedPart && p.layer !== this.profile.opacity?.layer;
+    const chosen = !on && p.partKey === this.selectedPart && !this.fades(p.layer);
     m.emissive.setHex(on ? 0xff7a00 : chosen ? 0x1677d2 : 0x000000);
     m.emissiveIntensity = on ? 0.6 : chosen ? 0.45 : 0;
     p.hl.value = on ? 1 : 0;
@@ -1306,9 +1427,10 @@ export class AnatomyEngine {
     out.height = Math.round(src.height * scale);
     const g = out.getContext("2d")!;
     const bg = g.createRadialGradient(out.width / 2, out.height * 0.38, 0, out.width / 2, out.height * 0.38, Math.max(out.width, out.height) * 0.75);
-    bg.addColorStop(0, "#2a3342");
-    bg.addColorStop(0.55, "#141a24");
-    bg.addColorStop(1, "#0a0d13");
+    const [inner, middle, edge] = this.profile.backdrop ?? STAGE_BACKDROP;
+    bg.addColorStop(0, inner);
+    bg.addColorStop(0.55, middle);
+    bg.addColorStop(1, edge);
     g.fillStyle = bg;
     g.fillRect(0, 0, out.width, out.height);
     g.drawImage(src, 0, 0, out.width, out.height);

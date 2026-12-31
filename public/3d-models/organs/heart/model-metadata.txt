@@ -1,3 +1,9 @@
 Heart reference model (organ key: heart)
 Source: Z-Anatomy CardioVascular (CC BY-SA 4.0, attribution required), decimated in Blender for the approved heart chart prototype.
 39 named structures; node names are the structure names. 1 model unit = 59.6 mm, origin at the model centre.
+
+Refined by scripts/models3d/build-heart-model.mjs: surfaces subdivided along their
+curvature (original points, names and units unchanged), Draco-compressed. COLOR_0 is
+data for the viewer's shader: red = ambient light, green = epicardial fat. Muscle
+fibres, fat and fine surface vessels are illustrative. Look modelled on "Realistic
+Human Heart - Diagram" by ModoVIs (Sketchfab); no geometry from it is used.
