@@ -5,14 +5,14 @@
 //
 // Shared by server and client code: no imports.
 
-export const ORGAN_KEYS = ["msk", "heart", "dentistry", "ear", "nose-tongue", "eye", "kidney"] as const;
+export const ORGAN_KEYS = ["msk", "heart", "dentistry", "ear", "nose-tongue", "eye", "kidney", "endocrine", "neuro", "male-reproductive", "menstrual-cycle", "maxillofacial", "skin", "pregnancy"] as const;
 export type OrganKey = (typeof ORGAN_KEYS)[number];
 
 /**
  * Organs offered in the app, in tab order. A key left out here stays valid for
  * stored data but is not shown anywhere and cannot take new points.
  */
-export const SHOWN_ORGAN_KEYS: readonly OrganKey[] = ["msk", "heart", "kidney", "eye", "nose-tongue", "ear", "dentistry"];
+export const SHOWN_ORGAN_KEYS: readonly OrganKey[] = ["msk", "neuro", "heart", "kidney", "endocrine", "eye", "nose-tongue", "ear", "dentistry", "maxillofacial", "skin", "male-reproductive", "menstrual-cycle", "pregnancy"];
 
 export function isShownOrganKey(value: string): value is OrganKey {
   return (SHOWN_ORGAN_KEYS as readonly string[]).includes(value);
@@ -45,6 +45,14 @@ export const ORGAN_CATALOG: Record<OrganKey, OrganEntry> = {
   "nose-tongue": entry("nose-tongue", "ENT (nose & throat)"),
   eye: entry("eye", "Eye"),
   kidney: entry("kidney", "Kidney & urinary tract"),
+  endocrine: entry("endocrine", "Endocrine glands"),
+  neuro: entry("neuro", "Brain & nerves"),
+  "male-reproductive": entry("male-reproductive", "Male reproductive"),
+  // Drawn by its own code (cycle-model/) from the chart page's data file.
+  "menstrual-cycle": { ...entry("menstrual-cycle", "Menstrual cycle"), modelFile: "/3d-models/organs/menstrual-cycle/model.json" },
+  maxillofacial: entry("maxillofacial", "Maxillofacial"),
+  skin: entry("skin", "Skin"),
+  pregnancy: entry("pregnancy", "Pregnancy"),
 };
 
 export function isOrganKey(value: string): value is OrganKey {

@@ -14,7 +14,8 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { acceleratedRaycast, computeBoundsTree, disposeBoundsTree } from "three-mesh-bvh";
-import type { CustomView, OrganProfile, PartInfo, Side, ViewKey } from "@/features/models3d/organ-profiles";
+import { changeSelection, type SelectionChange } from "@/features/models3d/layer-selection";
+import type { CustomView, OrganProfile, PartInfo, PresetDef, Side, ViewKey } from "@/features/models3d/organ-profiles";
 import { TISSUE_GLSL, TISSUE_KIND } from "./tissue-shader";
 
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
@@ -61,7 +62,7 @@ export type PickHit = {
   mm: Vec3;
 };
 
-export type EngineMarker = { id: string; no: string; position: Vec3; normal: Vec3 | null; color: number; selected: boolean; pending?: boolean; partKey?: string | null };
+export type EngineMarker = { id: string; no: string; position: Vec3; normal: Vec3 | null; color: number; selected: boolean; pending?: boolean; partKey?: string | null; meshName?: string | null };
 
 /** How the chart wants some parts drawn (teeth: missing, replaced by an implant). */
 export type PartMarks = {
@@ -129,6 +130,7 @@ export class AnatomyEngine {
   private root = new THREE.Group();
   private markerRoot = new THREE.Group();
   private helperRoot = new THREE.Group();
+  private lights = new THREE.Group();
   private clipPlanes: THREE.Plane[] = [];
   private parts: Part[] = [];
   private byName = new Map<string, Part>();
@@ -208,7 +210,15 @@ export class AnatomyEngine {
     fill.position.set(-2.4, 1.0, 2.0);
     const rim = new THREE.DirectionalLight(0xffffff, 0.45);
     rim.position.set(0, 2.2, -3);
-    this.scene.add(key, fill, rim, this.root, this.markerRoot, this.helperRoot);
+    if (profile.evenLight) {
+      key.position.set(0, 2.8, 3);
+      fill.position.set(-2.6, 0.8, 1.6);
+      const other = fill.clone();
+      other.position.x = 2.6;
+      this.lights.add(other);
+    }
+    this.lights.add(key, fill, rim);
+    this.scene.add(this.lights, this.root, this.markerRoot, this.helperRoot);
 
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enableDamping = true;
@@ -361,6 +371,7 @@ export class AnatomyEngine {
       let unique = nm;
       for (let i = 2; seen.has(unique); i++) unique = `${nm}_${i}`;
       seen.add(unique);
+      if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals();
       const box = new THREE.Box3().setFromObject(o);
       const center = box.getCenter(new THREE.Vector3());
       const hl = { value: 0 };
@@ -458,7 +469,8 @@ export class AnatomyEngine {
     const { layer, color: own } = info;
     const def = this.profile.layers.find((l) => l.key === layer) ?? this.profile.layers[0];
     const c = new THREE.Color(own ?? def.color);
-    const h = hash(name);
+    // The left and right of a pair share one shade under even light.
+    const h = hash(this.profile.evenLight ? info.partKey : name);
     const hsl = { h: 0, s: 0, l: 0 };
     c.getHSL(hsl);
     c.setHSL(
@@ -466,7 +478,7 @@ export class AnatomyEngine {
       THREE.MathUtils.clamp(hsl.s * (0.9 + (((h >> 8) % 100) / 100) * 0.2), 0, 1),
       THREE.MathUtils.clamp(hsl.l + ((((h >> 16) % 100) - 50) / 100) * 0.07, 0, 1),
     );
-    const mus = layer === "muscle" || layer === "chamber";
+    const mus = layer === "muscle" || layer === "chamber" || info.tissue?.kind === "brain";
     const m = new THREE.MeshPhysicalMaterial({
       color: c,
       roughness: mus ? 0.4 : 0.56,
@@ -529,6 +541,7 @@ export class AnatomyEngine {
         capExpr = "tissueCap(capColor)";
         sh.vertexShader = sh.vertexShader.replace("void main() {", "varying vec3 vTissue;\nvoid main() {").replace("#include <begin_vertex>", "#include <begin_vertex>\n vTissue = position;");
         sh.fragmentShader = sh.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\n diffuseColor.rgb = tissueSurface(diffuseColor.rgb);");
+        if (tissue.kind === "brain") sh.fragmentShader = sh.fragmentShader.replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\n normal = tissueNormal(-vViewPosition, normal);");
       }
       sh.fragmentShader = sh.fragmentShader
         // After the clipping uniforms, which the cut face needs.
@@ -588,7 +601,22 @@ export class AnatomyEngine {
     if (!preset) return;
     this.state.preset = key;
     for (const l of this.profile.layers) this.state.layer[l.key] = preset.layers.includes(l.key);
+    if (!preset.frame || !this.loaded) return this.applyVisibility();
+    // A framed set is a view of its own: it starts whole, without an earlier cut.
+    this.state.customView = null;
+    this.state.hiddenParts = this.defaultHidden();
+    this.state.side = { L: true, R: true };
+    this.resetSections();
     this.applyVisibility();
+    this.framePreset(preset);
+  }
+
+  /** The default set returns to the whole model; another turns to its own layers. */
+  private framePreset(preset: PresetDef) {
+    if (preset.key === this.profile.defaultPreset) return this.tweenTo(this.home.pos.clone(), this.home.tgt.clone());
+    const box = new THREE.Box3();
+    for (const p of this.parts) if (p.mesh.visible) box.expandByObject(p.mesh);
+    if (!box.isEmpty()) this.frameBox(box, new THREE.Vector3(0, 0, this.AX.ant), 0.95);
   }
 
   setLayer(k: string, on: boolean) {
@@ -628,6 +656,14 @@ export class AnatomyEngine {
     this.applyVisibility();
   }
 
+  /** Shows, hides or inverts structures in a searchable Layers tab (keys: only these). */
+  changeParts(change: SelectionChange, keys?: string[]) {
+    Object.assign(this.state, changeSelection(this.profile.structures?.items ?? [], this.state, change, keys));
+    this.state.customView = null;
+    this.state.preset = null;
+    this.applyVisibility();
+  }
+
   /** Shows only this structure (its layer, region and side turned on) and frames it. */
   isolatePart(key: string) {
     const mine = this.parts.filter((p) => p.partKey === key);
@@ -662,7 +698,8 @@ export class AnatomyEngine {
     if (this.profile.defaultPreset) {
       const preset = this.profile.presets.find((p) => p.key === this.profile.defaultPreset);
       for (const l of this.profile.layers) this.state.layer[l.key] = preset ? preset.layers.includes(l.key) : l.def;
-      this.state.preset = this.profile.defaultPreset;
+      // A set with a view of its own is not the one shown now.
+      this.state.preset = preset?.frame ? null : this.profile.defaultPreset;
     } else for (const l of this.profile.layers) this.state.layer[l.key] = l.def;
     for (const k of v.hideLayers ?? []) this.state.layer[k] = false;
     for (const k of v.showLayers ?? []) this.state.layer[k] = true;
@@ -687,7 +724,8 @@ export class AnatomyEngine {
   }
 
   private frameView(v: CustomView) {
-    const targets = this.parts.filter((p) => (!v.target.length || v.target.includes(p.partKey)) && (!v.side || p.side === v.side) && !this.offVariant.has(p.partKey));
+    const off = this.variantHidden();
+    const targets = this.parts.filter((p) => (!v.target.length || v.target.includes(p.partKey)) && (!v.side || p.side === v.side) && !off.includes(p.partKey));
     const box = new THREE.Box3();
     for (const p of targets) box.expandByObject(p.mesh);
     if (box.isEmpty()) box.copy(this.bounds);
@@ -1266,6 +1304,10 @@ export class AnatomyEngine {
       if (k >= 1) this.tween = null;
     }
     this.controls.update();
+    if (this.profile.evenLight) {
+      this.lights.rotation.y = this.controls.getAzimuthalAngle();
+      this.scene.environmentRotation.y = this.lights.rotation.y;
+    }
     const w = this.stage.clientWidth;
     const h = this.stage.clientHeight;
     const v3 = new THREE.Vector3();
@@ -1362,6 +1404,6 @@ export function formatMm(c: Vec3) {
   return `x ${c.x.toFixed(1)} · y ${c.y.toFixed(1)} · z ${c.z.toFixed(1)} mm`;
 }
 
-function escapeHtml(s: string) {
+export function escapeHtml(s: string) {
   return s.replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]!);
 }

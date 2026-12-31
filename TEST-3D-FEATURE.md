@@ -65,7 +65,7 @@ Open any patient → **Open 3D model** → **Musculoskeletal** tab.
 There is no patient picker: the chart always belongs to the patient whose page
 is open. Findings are saved per patient on the server and audited.
 
-## Heart, Kidney, Eye, ENT and Ear charts (same viewer)
+## Brain & nerves, Heart, Kidney, Endocrine, Eye, ENT and Ear charts (same viewer)
 
 The **Heart**, **Kidney & urinary tract**, **ENT (nose & throat)** and **Ear**
 tabs use exactly the same viewer,
@@ -85,8 +85,6 @@ the model-specific parts differ:
   the left kidney): kidneys, collecting system, ureters, adrenals, bladder and
   renal vessels; views Kidneys / Left kidney cut / Right kidney cut / Bladder; a Male/Female toggle set
   from the patient's sex (prostate or female urethra); Left/Right per finding.
-  The two cut views open a kidney along its calyces: cortex, pyramids, calyces,
-  sinus fat and vessels, each markable.
 - **Ear** (P-000002 Priya Sharma has a demo central perforation of the eardrum):
   right-ear coronal cutaway, middle and inner ear enlarged 1.5×; views Outer
   ear / Middle ear / Inner ear; Right ear / Left ear / Both ears per finding.
@@ -99,6 +97,34 @@ the model-specific parts differ:
   lids and what lies under them; **Right fundus** and **Left fundus** show disc,
   macula and vessels; **Right section** and **Left section** cut the eye down the
   middle. The side (OD / OS) comes from the eye you click.
+- Kidney: **Left kidney cut** and **Right kidney cut** open the kidney along its
+  calyces: cortex, pyramids, calyces, sinus fat and vessels, each markable.
+- **Endocrine glands**: pituitary, hypothalamus, pineal, thyroid, parathyroids,
+  thymus, adrenals, pancreas and testes or ovaries, one view each, in a faint
+  skeleton. Male / Female is set from the patient's sex.
+- **Brain & nerves**: opens on the whole body. **Brain / Spinal cord / Nerves**
+  turn to that system; **Brain halved**, **Brain cut** and **Cord cut** open it.
+  The spine is see-through so the cord can be marked; raise the spine opacity
+  above 60% to mark a vertebra or disc.
+  In **Layers**, search the structures by name, and invert what is shown with
+  the button beside the search; while searching, only the found ones change.
+
+## Maxillofacial, Skin, Male reproductive, Menstrual cycle and Pregnancy charts (same viewer)
+
+- **Maxillofacial**: bones, teeth (FDI numbers), jaw joint, muscles, nerves,
+  vessels, glands and skin. The mandible is divided into condyle, coronoid
+  process, ramus, angle, body and symphysis, each with its own conditions.
+- **Skin**: 123 named skin regions. **Male / Female** is set from the patient's
+  sex.
+- **Male reproductive**: **Midline cut** and **Testis cut** open the organs;
+  **Pelvis** adds bones, pelvic floor and bowel.
+- **Menstrual cycle**: the chart page's own model. Choose **Menstrual /
+  Proliferative / Ovulation / Luteal**; turn on **Coronal** in **Sections** to see
+  the lining and follicles of that phase. **Layers** hides the pelvis or an organ.
+- **Pregnancy**: choose 8, 12, 20, 28, 36 or 40 weeks. The mother's body and the
+  amniotic sac are see-through, so what lies inside can be marked.
+- A finding belongs to the phase, week or body it was marked on; opening it
+  switches the model there.
 
 ## Dental chart (same viewer, one extra Dental tab)
 

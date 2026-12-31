@@ -1,7 +1,8 @@
 import { readFileSync } from "fs";
 import { describe, expect, it } from "vitest";
-import { ORGAN_KEYS } from "@/features/models3d/organ-catalog";
+import { ORGAN_CATALOG, ORGAN_KEYS } from "@/features/models3d/organ-catalog";
 import { ORGAN_PROFILES, structureWithSide } from "@/features/models3d/organ-profiles";
+import { CYCLE_DAYS, cycleStructure } from "@/features/models3d/specialty-profiles";
 
 /** Meshes of an installed model: name and glTF extras. */
 function meshes(organKey: string) {
@@ -11,14 +12,82 @@ function meshes(organKey: string) {
 }
 
 describe("organ profiles", () => {
-  it("recognises every part of the kidney model file, and lists no part they lack", () => {
-    for (const key of ["kidney"] as const) {
+  it("recognises every part of the kidney, eye, endocrine, neuro and specialty model files, and lists no part they lack", () => {
+    for (const key of ["kidney", "eye", "endocrine", "neuro", "male-reproductive", "maxillofacial", "skin", "pregnancy"] as const) {
       const p = ORGAN_PROFILES[key];
       const found = new Set(meshes(key).map((n) => p.classify(n.name, n.extras ?? {})?.partKey ?? `unknown: ${n.name}`));
       expect([...found].sort()).toEqual([...new Set(p.structures!.items.map((i) => i.key))].sort());
       const known = new Set(found);
       for (const v of p.customViews!) for (const k of [...v.target, ...(v.hideParts ?? []), ...(v.showParts ?? [])]) expect(known, `${key} ${v.key}`).toContain(k);
     }
+  });
+
+  it("reads endocrine names, sides and conditions", () => {
+    const { endocrine } = ORGAN_PROFILES;
+    expect(endocrine.classify("x", { source: "Suprarenal gland.l" })).toMatchObject({ label: "Adrenal gland (Left)", layer: "adrenal" });
+    expect(endocrine.classify("x", { source: "Right lobe of thymus" })).toMatchObject({ structure: "Lobe of thymus", side: "R" });
+    expect(endocrine.variants!.forSex("female")).toBe("female");
+    // Every structure offers its own conditions, not only the generic ones.
+    for (const p of [endocrine]) for (const i of p.structures!.items) expect(p.conditions({ layer: i.group, region: "", partKey: i.key, structure: i.label }).length, i.key).toBeGreaterThan(4);
+  });
+
+  it("reads brain and nerve names, sides and conditions, and opens on the whole body", () => {
+    const p = ORGAN_PROFILES.neuro;
+    expect(p.classify("x", { source: "Median nerve", side: "R" })).toMatchObject({ label: "Median nerve (Right)", side: "R", layer: "nerve" });
+    expect(p.classify("x", { source: "Lat_Fis-post", side: "L" })).toMatchObject({ structure: "Lateral fissure (posterior ramus)", layer: "sulci" });
+    expect(p.classify("x", { source: "Anterior occipital sulcus*", side: "L" })).toMatchObject({ structure: "Anterior occipital sulcus" });
+    expect(p.classify("x", { source: "Vagus nerve (X)", side: "L" })).toMatchObject({ layer: "cranial" });
+    expect(p.classify("x", { source: "Not a structure" })).toBeNull();
+    expect(p.presets.find((x) => x.key === p.defaultPreset)!.layers).toEqual(expect.arrayContaining(["cortex", "cord", "nerve", "spine"]));
+    const keys = p.structures!.items.map((i) => i.key);
+    for (const v of p.customViews!) for (const t of v.target) expect(keys, `${v.key}: ${t}`).toContain(t);
+    for (const i of p.structures!.items) expect(p.conditions({ layer: i.group, region: "", partKey: i.key, structure: i.label }).length, i.key).toBeGreaterThan(8);
+  });
+
+  it("shows only the parts of the chosen week or body, and offers conditions for every part", () => {
+    for (const key of ["pregnancy", "skin"] as const) {
+      const p = ORGAN_PROFILES[key];
+      const all = p.structures!.items.map((i) => i.key);
+      for (const o of p.variants!.options) {
+        const shown = all.filter((k) => !o.hideParts.includes(k));
+        expect(shown.length, `${key} ${o.key}`).toBeGreaterThan(10);
+        for (const k of shown) expect(k.split("__")[1] ?? o.key, k).toBe(o.key);
+      }
+      expect(p.variants!.options.map((o) => o.key)).toContain(p.variants!.forSex("female", 30));
+    }
+    for (const key of ["male-reproductive", "maxillofacial", "skin", "pregnancy"] as const) {
+      const p = ORGAN_PROFILES[key];
+      for (const i of p.structures!.items) {
+        const list = p.conditions({ layer: i.group, region: "", partKey: i.key, structure: i.label });
+        expect(list.length, `${key} ${i.key}`).toBeGreaterThan(4);
+        expect(new Set(list).size, `${key} ${i.key}`).toBe(list.length);
+      }
+    }
+    const face = ORGAN_PROFILES.maxillofacial;
+    expect(face.conditions({ layer: "facial_bones", region: "", partKey: "", structure: "Mandible, condyle" })[0]).toBe("Intracapsular (condylar head) fracture");
+    expect(ORGAN_PROFILES.pregnancy.classify("x", { structure: "Placenta", side: "M", variant: "w20" })).toMatchObject({ partKey: "placenta__w20", layer: "placenta" });
+  });
+
+  it("names everything the menstrual cycle model can report, and has its model file", () => {
+    const p = ORGAN_PROFILES["menstrual-cycle"];
+    expect(p.viewer).toBe("cycle");
+    expect(ORGAN_CATALOG["menstrual-cycle"].modelFile).toBe("/3d-models/organs/menstrual-cycle/model.json");
+    const model = JSON.parse(readFileSync("public/3d-models/organs/menstrual-cycle/model.json", "utf8"));
+    expect(Object.keys(model)).toEqual(expect.arrayContaining(["uterus", "vagina", "tubeL", "tubeR", "ovL", "ovR", "bone", "marrow"]));
+    const keys = ["Endometrium", "Myometrium", "Uterine cavity", "Cervical canal", "Cervix", "Fundus of uterus", "Body of uterus", "Vagina", "isthmus", "ampulla", "fimbriae", "Dominant follicle", "Growing follicle", "Egg in cumulus", "Antral follicle", "Ruptured follicle", "Corpus luteum", "Corpus albicans", "Ovarian tissue", "ovary", "Released egg", "olig", "ofim", "meso", "sacrum", "coccyx", "ilium", "ischium", "pubis"];
+    for (const key of keys) {
+      const part = p.classify("", { structure: cycleStructure(key), side: "L" })!;
+      expect(part, key).not.toBeNull();
+      const list = p.conditions({ layer: part.layer, region: "", partKey: part.partKey, structure: part.structure });
+      expect(list.length, key).toBeGreaterThan(4);
+      expect(new Set(list).size, key).toBe(list.length);
+    }
+    expect(p.variants!.options.map((o) => CYCLE_DAYS[o.key])).toEqual([2, 12.6, 14.4, 21]);
+    const follicle = p.classify("", { structure: "Corpus luteum", side: "L", variant: "luteal" })!;
+    expect(follicle.partKey).toBe("corpus_luteum__luteal");
+    expect(p.conditions({ layer: follicle.layer, region: "", partKey: follicle.partKey, structure: follicle.structure })[0]).toBe("Corpus luteum cyst");
+    expect(p.classify("", { structure: "Ovary", side: "L", variant: "luteal" })!.partKey).toBe("ovary");
+    expect(p.classify("", { structure: cycleStructure("ampulla"), side: "R" })).toMatchObject({ label: "Fallopian tube, ampulla (Right)", layer: "tube" });
   });
 
   it("has one profile per organ, each with the shared viewer settings", () => {
@@ -31,9 +100,10 @@ describe("organ profiles", () => {
     }
   });
 
-  it("opens the dental chart with the gums fully see-through, and only that one", () => {
+  it("opens the dental chart with the gums fully see-through, and the skeleton around the glands faint", () => {
     expect(ORGAN_PROFILES.dentistry.opacity).toMatchObject({ layer: "gum", min: 0, initial: 0 });
-    for (const [key, p] of Object.entries(ORGAN_PROFILES)) if (key !== "dentistry") expect(p.opacity?.initial).toBeUndefined();
+    for (const [key, p] of Object.entries(ORGAN_PROFILES)) if (!["dentistry", "endocrine", "neuro", "pregnancy"].includes(key)) expect(p.opacity?.initial).toBeUndefined();
+    expect(ORGAN_PROFILES.endocrine.opacity).toMatchObject({ layer: "bone", initial: 14 });
   });
 
   it("reads musculoskeletal mesh names", () => {
@@ -108,15 +178,5 @@ describe("organ profiles", () => {
     expect(e.conditions({ layer: "middle", region: "", partKey: "incus", structure: "Incus (body)" })).toContain("Ossicular discontinuity");
     expect(e.classify("x", { part: "pinna", structure: "Helix" })!.label).toBe("Pinna – Helix");
     expect(structureWithSide(e, "Cochlea", "Bilateral")).toBe("Cochlea (Both ears)");
-  });
-
-  it("recognises every part of the eye model file, and lists no part they lack", () => {
-    for (const key of ["eye"] as const) {
-      const p = ORGAN_PROFILES[key];
-      const found = new Set(meshes(key).map((n) => p.classify(n.name, n.extras ?? {})?.partKey ?? `unknown: ${n.name}`));
-      expect([...found].sort()).toEqual([...new Set(p.structures!.items.map((i) => i.key))].sort());
-      const known = new Set(found);
-      for (const v of p.customViews!) for (const k of [...v.target, ...(v.hideParts ?? []), ...(v.showParts ?? [])]) expect(known, `${key} ${v.key}`).toContain(k);
-    }
   });
 });

@@ -11,10 +11,13 @@
 import { REGIONS, REGION_KEYS, SYSTEM_TISSUES, TISSUES, TISSUE_KEYS, conditionsFor, parseMeshName, type RegionKey, type TissueKey } from "./msk-anatomy";
 import { DENTITIONS, DENTITION_LABEL, DENTITION_TEETH, dentalConditions, dentalPartKey, dentitionForAge, dentitionParts, isUpperTooth, parseDentalKey, toothName, toothOfPart, toothSide } from "./dental-anatomy";
 import type { OrganKey } from "./organ-catalog";
+import { endocrine } from "./atlas-profiles";
+import { neuro } from "./neuro-profile";
+import { maleReproductive, maxillofacial, menstrualCycle, pregnancy, skin } from "./specialty-profiles";
 
 export type Side = "L" | "R" | "M";
 export type LayerDef = { key: string; label: string; color: string; cap: string; def: boolean };
-export type PresetDef = { key: string; label: string; layers: string[] };
+export type PresetDef = { key: string; label: string; layers: string[]; /** Also turns the camera to what the set shows (the default set: to the whole model). */ frame?: boolean };
 export type ViewKey = "front" | "back" | "left" | "right" | "top" | "bottom" | "face";
 /** Side recorded with a finding. "Bilateral" is chosen by the doctor, never by the click. */
 export type SideChoice = "Left" | "Right" | "Midline" | "Bilateral";
@@ -73,11 +76,13 @@ export type PartInfo = {
   /** A tube or sac: a cut shows its inside instead of filled tissue. */
   hollow?: boolean;
   /** Tissue grain (tissue-shader.ts), measured from origin in the mesh's own coordinates. */
-  tissue?: { kind: "cortex" | "pyramid" | "sclera" | "iris" | "fat"; origin?: [number, number, number]; axis?: [number, number, number] };
+  tissue?: { kind: "cortex" | "pyramid" | "sclera" | "iris" | "fat" | "lung" | "gland" | "brain"; origin?: [number, number, number]; axis?: [number, number, number] };
 };
 
 export type OrganProfile = {
   organKey: OrganKey;
+  /** The model is drawn by code of its own (cycle-model/) instead of the shared viewer. */
+  viewer?: "cycle";
   /** Short noun for messages: "the body", "the heart". */
   subject: string;
   /** The model file is Draco-compressed. */
@@ -105,11 +110,15 @@ export type OrganProfile = {
   /** Patient orientation of the raw model axes, or "detect" (MSK: from left/right bones). */
   orientation: { left: 1 | -1; ant: 1 | -1 } | "detect";
   ground: boolean;
+  /** Light that follows the camera, so left and right look the same from their own side. */
+  evenLight?: boolean;
   classify: (meshName: string, extras: Record<string, unknown>) => PartInfo | null;
   /** Conditions offered for a structure, most specific first; "Other" is added by the panel. */
   conditions: (a: { layer: string; region: string; partKey: string; structure: string }) => string[];
   /** Per-structure list in the Layers tab, grouped. */
   structures?: { title: string; groups: { key: string; label: string }[]; items: StructureDef[] };
+  /** Search and invert in the Layers tab, for a long list. Needs structures grouped by layer. */
+  layerSearch?: boolean;
   /** Clinical views shown before the standard ones. */
   customViews?: CustomView[];
   /** Sides the doctor can record for a clicked structure (first is the default); none: the click decides. */
@@ -126,7 +135,7 @@ export type OrganProfile = {
    * share no parts, so findings show only on their own variant and opening one
    * switches to it.
    */
-  variants?: { title: string; chosenFrom?: string; options: { key: string; label: string; hideParts: string[] }[]; forSex: (sex: string, age?: number | null) => string; exclusive?: boolean };
+  variants?: { title: string; /** What the first choice follows (default the sex); null: the doctor chooses (cycle phase, week). */ chosenFrom?: string | null; options: { key: string; label: string; hideParts: string[] }[]; forSex: (sex: string, age?: number | null) => string; exclusive?: boolean };
   /** Layers shown only for the parts the chart asks for (implants). */
   onRequestLayers?: string[];
   /** How a part marked absent is drawn: layers faded, and layers left out (a missing tooth). */
@@ -870,6 +879,13 @@ export const ORGAN_PROFILES: Record<OrganKey, OrganProfile> = {
   kidney,
   ear,
   dentistry,
+  endocrine,
+  neuro,
+  "male-reproductive": maleReproductive,
+  "menstrual-cycle": menstrualCycle,
+  maxillofacial,
+  skin,
+  pregnancy,
 };
 
 /** Condition list for a stored or new point, by the organ's rules. */
